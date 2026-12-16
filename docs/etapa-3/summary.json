@@ -1,0 +1,187 @@
+{
+  "fonts": {
+    "status": "loaded",
+    "checks": {
+      "sans": true,
+      "mono": true,
+      "sans600": true,
+      "mono500": true
+    },
+    "responses": [
+      {
+        "url": "/assets/Geist-Variable-BNK-hTUD.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      },
+      {
+        "url": "/assets/GeistMono-Variable-BoRIzn25.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "overflow": {
+    "320": {
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflow": 0
+    },
+    "390": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0
+    },
+    "1024": {
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0
+    }
+  },
+  "captures": [
+    {
+      "file": "docs/etapa-3/landing-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "Hero e início do palco, 1440x900"
+    },
+    {
+      "file": "docs/etapa-3/landing-1440-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "note": "Landing completa, 1440x900"
+    },
+    {
+      "file": "docs/etapa-3/landing-1440-como.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "Como funciona, 1440x900"
+    },
+    {
+      "file": "docs/etapa-3/landing-1440-estruturas.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "Bento de estruturas, 1440x900"
+    },
+    {
+      "file": "docs/etapa-3/landing-1440-fecho.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "Fecho e CTA, 1440x900"
+    },
+    {
+      "file": "docs/etapa-3/landing-1024.png",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "fullPage": true,
+      "note": "Landing completa, 1024x768"
+    },
+    {
+      "file": "docs/etapa-3/landing-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "fullPage": true,
+      "note": "Landing completa, 768x1024"
+    },
+    {
+      "file": "docs/etapa-3/landing-390-viewport.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "note": "Hero mobile, 390x844"
+    },
+    {
+      "file": "docs/etapa-3/landing-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "fullPage": false,
+      "note": "Landing em 320x800"
+    },
+    {
+      "file": "docs/etapa-3/landing-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "note": "Landing completa, 390x844"
+    },
+    {
+      "file": "docs/etapa-3/landing-390-como.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "note": "Como funciona, 390x844"
+    },
+    {
+      "file": "docs/etapa-3/landing-390-estruturas.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "note": "Bento, 390x844"
+    },
+    {
+      "file": "docs/etapa-3/landing-390-fecho.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "note": "Fecho, 390x844"
+    },
+    {
+      "file": "docs/etapa-3/landing-390-footer.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "note": "Rodapé, 390x844"
+    }
+  ],
+  "notes": "Cada navega??o parte de localStorage limpo; screenshots com prefers-reduced-motion: reduce.",
+  "detector": {
+    "total": 33,
+    "warnings": 14,
+    "advisories": 19,
+    "note": "A maior parte ? d?vida do DESIGN.md ainda ?mbar/Segoe ou pain?is t?cnicos edge-to-edge intencionais."
+  }
+}
