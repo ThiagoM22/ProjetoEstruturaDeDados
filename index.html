@@ -77,7 +77,7 @@
       <a class="nav-button nav-button-fill" href="visualizador.html">Abrir o Visualizador</a>
     </div>
     <details class="site-menu">
-      <summary aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="#hp-menu"></use></svg></summary>
+      <summary aria-label="Abrir menu"><svg class="icon ico-menu" aria-hidden="true"><use href="#hp-menu"></use></svg><svg class="icon ico-close" aria-hidden="true"><use href="#hp-close"></use></svg></summary>
       <nav class="site-menu-panel" aria-label="Menu principal">
         <a href="#estruturas">Estruturas</a>
         <a href="#como-funciona">Como funciona</a>
@@ -228,39 +228,41 @@
             <p>Cada linha executada, variável e chamada vira um passo real do trace. Se algo não é suportado, o erro aparece em português, na linha certa.</p>
           </div>
           <div class="feature-media fv-media-code" data-reveal="media" aria-hidden="true">
-            <div class="fv-editor">
-              <div class="fv-editor-head">
-                <span class="fv-editor-file"><svg class="fv-file-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-file"></use></svg>arvore-busca.js</span>
-                <span class="fv-editor-state"><span class="fv-dot"></span>executando</span>
+            <div class="fv-card">
+              <div class="fv-editor">
+                <div class="fv-editor-head">
+                  <span class="fv-editor-file"><svg class="fv-file-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-file"></use></svg>arvore-busca.js</span>
+                  <span class="fv-editor-state"><span class="fv-dot"></span>executando</span>
+                </div>
+                <div class="fv-editor-body">
+                  <div class="fv-line"><span class="fv-ln">18</span><span class="fv-lt"><span class="tok-kw">function</span> <span class="tok-fn">buscar</span>(no, alvo) {</span></div>
+                  <div class="fv-line"><span class="fv-ln">19</span><span class="fv-lt">  <span class="tok-kw">let</span> atual = no;</span></div>
+                  <div class="fv-line"><span class="fv-ln">20</span><span class="fv-lt"> </span></div>
+                  <div class="fv-line"><span class="fv-ln">21</span><span class="fv-lt">  <span class="tok-ctrl">while</span> (atual !== <span class="tok-kw">null</span>) {</span></div>
+                  <div class="fv-line"><span class="fv-ln">22</span><span class="fv-lt">    console.<span class="tok-fn">log</span>(<span class="tok-str">'Visitando'</span>, atual.valor);</span></div>
+                  <div class="fv-line"><span class="fv-ln">23</span><span class="fv-lt"> </span></div>
+                  <div class="fv-line"><span class="fv-ln">24</span><span class="fv-lt">    <span class="tok-ctrl">if</span> (atual.valor === alvo) {</span></div>
+                  <div class="fv-line"><span class="fv-ln">25</span><span class="fv-lt">      <span class="tok-ctrl">return</span> atual;</span></div>
+                  <div class="fv-line"><span class="fv-ln">26</span><span class="fv-lt">    }</span></div>
+                  <div class="fv-line"><span class="fv-ln">27</span><span class="fv-lt"> </span></div>
+                  <div class="fv-line"><span class="fv-ln">28</span><span class="fv-lt">    <span class="tok-ctrl">if</span> (alvo &lt; atual.valor) {</span></div>
+                  <div class="fv-line is-current"><span class="fv-ln">29</span><span class="fv-lt">      atual = atual.esquerda;</span></div>
+                  <div class="fv-line"><span class="fv-ln">30</span><span class="fv-lt">    } <span class="tok-ctrl">else</span> {</span></div>
+                  <div class="fv-line"><span class="fv-ln">31</span><span class="fv-lt">      atual = atual.direita;</span></div>
+                  <div class="fv-line"><span class="fv-ln">32</span><span class="fv-lt">    }</span></div>
+                  <div class="fv-line"><span class="fv-ln">33</span><span class="fv-lt">  }</span></div>
+                  <div class="fv-line"><span class="fv-ln">34</span><span class="fv-lt"> </span></div>
+                  <div class="fv-line"><span class="fv-ln">35</span><span class="fv-lt">  <span class="tok-ctrl">return</span> <span class="tok-kw">null</span>;</span></div>
+                  <div class="fv-line"><span class="fv-ln">36</span><span class="fv-lt">}</span></div>
+                </div>
               </div>
-              <div class="fv-editor-body">
-                <div class="fv-line"><span class="fv-ln">18</span><span class="fv-lt"><span class="tok-kw">function</span> <span class="tok-fn">buscar</span>(no, alvo) {</span></div>
-                <div class="fv-line"><span class="fv-ln">19</span><span class="fv-lt">  <span class="tok-kw">let</span> atual = no;</span></div>
-                <div class="fv-line"><span class="fv-ln">20</span><span class="fv-lt"> </span></div>
-                <div class="fv-line"><span class="fv-ln">21</span><span class="fv-lt">  <span class="tok-ctrl">while</span> (atual !== <span class="tok-kw">null</span>) {</span></div>
-                <div class="fv-line"><span class="fv-ln">22</span><span class="fv-lt">    console.<span class="tok-fn">log</span>(<span class="tok-str">'Visitando'</span>, atual.valor);</span></div>
-                <div class="fv-line"><span class="fv-ln">23</span><span class="fv-lt"> </span></div>
-                <div class="fv-line"><span class="fv-ln">24</span><span class="fv-lt">    <span class="tok-ctrl">if</span> (atual.valor === alvo) {</span></div>
-                <div class="fv-line"><span class="fv-ln">25</span><span class="fv-lt">      <span class="tok-ctrl">return</span> atual;</span></div>
-                <div class="fv-line"><span class="fv-ln">26</span><span class="fv-lt">    }</span></div>
-                <div class="fv-line"><span class="fv-ln">27</span><span class="fv-lt"> </span></div>
-                <div class="fv-line"><span class="fv-ln">28</span><span class="fv-lt">    <span class="tok-ctrl">if</span> (alvo &lt; atual.valor) {</span></div>
-                <div class="fv-line is-current"><span class="fv-ln">29</span><span class="fv-lt">      atual = atual.esquerda;</span></div>
-                <div class="fv-line"><span class="fv-ln">30</span><span class="fv-lt">    } <span class="tok-ctrl">else</span> {</span></div>
-                <div class="fv-line"><span class="fv-ln">31</span><span class="fv-lt">      atual = atual.direita;</span></div>
-                <div class="fv-line"><span class="fv-ln">32</span><span class="fv-lt">    }</span></div>
-                <div class="fv-line"><span class="fv-ln">33</span><span class="fv-lt">  }</span></div>
-                <div class="fv-line"><span class="fv-ln">34</span><span class="fv-lt"> </span></div>
-                <div class="fv-line"><span class="fv-ln">35</span><span class="fv-lt">  <span class="tok-ctrl">return</span> <span class="tok-kw">null</span>;</span></div>
-                <div class="fv-line"><span class="fv-ln">36</span><span class="fv-lt">}</span></div>
+              <div class="fv-output">
+                <div class="fv-output-head"><span>Saída</span><span class="fv-output-src">console.log</span></div>
+                <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 50</div>
+                <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 30</div>
+                <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 40</div>
+                <div class="fv-output-line is-final"><span class="fv-prompt"></span>Encontrado: 40<span class="fv-caret"></span></div>
               </div>
-            </div>
-            <div class="fv-output">
-              <div class="fv-output-head"><span>Saída</span><span class="fv-output-src">console.log</span></div>
-              <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 50</div>
-              <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 30</div>
-              <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 40</div>
-              <div class="fv-output-line is-final"><span class="fv-prompt"></span>Encontrado: 40<span class="fv-caret"></span></div>
             </div>
           </div>
         </article>
@@ -272,55 +274,57 @@
             <p>Volte, avance, arraste a trilha ou dê zoom: o desenho continua fiel ao mesmo trace, sem animação de mentirinha.</p>
           </div>
           <div class="feature-media fv-media-steps" data-reveal="media" aria-hidden="true">
-            <div class="fv-steps">
-              <div class="fv-steps-head">
-                <span class="fv-steps-name">Pilha</span>
-                <span class="fv-steps-ops">push(20) · push(30) · pop()</span>
-              </div>
-              <div class="fv-frames">
-                <div class="fv-frame">
-                  <span class="fv-frame-tag">passo 4</span>
-                  <div class="fv-stack">
-                    <div class="fv-cell is-active"><span class="fv-idx">[1]</span><span class="fv-val">20</span><span class="fv-top">← topo</span></div>
-                    <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+            <div class="fv-card">
+              <div class="fv-steps">
+                <div class="fv-steps-head">
+                  <span class="fv-steps-name">Pilha</span>
+                  <span class="fv-steps-ops">push(20) · push(30) · pop()</span>
+                </div>
+                <div class="fv-frames">
+                  <div class="fv-frame">
+                    <span class="fv-frame-tag">passo 4</span>
+                    <div class="fv-stack">
+                      <div class="fv-cell is-active"><span class="fv-idx">[1]</span><span class="fv-val">20</span><span class="fv-top">← topo</span></div>
+                      <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                    </div>
+                    <p class="fv-caption">20 entrou</p>
                   </div>
-                  <p class="fv-caption">20 entrou</p>
-                </div>
-                <div class="fv-frame">
-                  <span class="fv-frame-tag">passo 5</span>
-                  <div class="fv-stack">
-                    <div class="fv-cell is-active"><span class="fv-idx">[2]</span><span class="fv-val">30</span><span class="fv-top">← topo</span></div>
-                    <div class="fv-cell"><span class="fv-idx">[1]</span><span class="fv-val">20</span></div>
-                    <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                  <div class="fv-frame">
+                    <span class="fv-frame-tag">passo 5</span>
+                    <div class="fv-stack">
+                      <div class="fv-cell is-active"><span class="fv-idx">[2]</span><span class="fv-val">30</span><span class="fv-top">← topo</span></div>
+                      <div class="fv-cell"><span class="fv-idx">[1]</span><span class="fv-val">20</span></div>
+                      <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                    </div>
+                    <p class="fv-caption">30 entrou</p>
                   </div>
-                  <p class="fv-caption">30 entrou</p>
-                </div>
-                <div class="fv-frame">
-                  <span class="fv-frame-tag">passo 8</span>
-                  <div class="fv-stack">
-                    <div class="fv-cell is-ghost"><span class="fv-val">30 saiu</span></div>
-                    <div class="fv-cell is-active"><span class="fv-idx">[1]</span><span class="fv-val">20</span><span class="fv-top">← topo</span></div>
-                    <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                  <div class="fv-frame">
+                    <span class="fv-frame-tag">passo 8</span>
+                    <div class="fv-stack">
+                      <div class="fv-cell is-ghost"><span class="fv-val">30 saiu</span></div>
+                      <div class="fv-cell is-active"><span class="fv-idx">[1]</span><span class="fv-val">20</span><span class="fv-top">← topo</span></div>
+                      <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                    </div>
+                    <p class="fv-caption">topo voltou a 20</p>
                   </div>
-                  <p class="fv-caption">topo voltou a 20</p>
                 </div>
-              </div>
-              <div class="fv-transport">
-                <div class="fv-tbtns">
-                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-first"></use></svg></span>
-                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-prev"></use></svg></span>
-                  <span class="fv-tbtn fv-tplay"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-play"></use></svg></span>
-                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-next"></use></svg></span>
-                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-last"></use></svg></span>
+                <div class="fv-transport">
+                  <div class="fv-tbtns">
+                    <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-first"></use></svg></span>
+                    <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-prev"></use></svg></span>
+                    <span class="fv-tbtn fv-tplay"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-play"></use></svg></span>
+                    <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-next"></use></svg></span>
+                    <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-last"></use></svg></span>
+                  </div>
+                  <div class="fv-track">
+                    <span class="fv-track-fill" style="--p: 77.78%"></span>
+                    <span class="fv-track-dot" style="--p: 33.33%"></span>
+                    <span class="fv-track-dot" style="--p: 44.44%"></span>
+                    <span class="fv-track-dot is-current" style="--p: 77.78%"></span>
+                  </div>
+                  <span class="fv-tstep">8 / 10</span>
+                  <span class="fv-tspeed">1×</span>
                 </div>
-                <div class="fv-track">
-                  <span class="fv-track-fill" style="--p: 77.78%"></span>
-                  <span class="fv-track-dot" style="--p: 33.33%"></span>
-                  <span class="fv-track-dot" style="--p: 44.44%"></span>
-                  <span class="fv-track-dot is-current" style="--p: 77.78%"></span>
-                </div>
-                <span class="fv-tstep">8 / 10</span>
-                <span class="fv-tspeed">1×</span>
               </div>
             </div>
           </div>
@@ -333,56 +337,58 @@
             <p>São 16 exemplos executáveis, do primeiro <code>push</code> à remoção em árvore, para estudar ou projetar na aula.</p>
           </div>
           <div class="feature-media fv-media-collection" data-reveal="media" aria-hidden="true">
-            <div class="fv-collection">
-              <div class="fv-piece fv-piece-array">
-                <div class="fv-array-row">
-                  <span class="fv-acell">10</span><span class="fv-acell">20</span><span class="fv-acell is-active">30</span><span class="fv-acell">40</span><span class="fv-acell">50</span>
+            <div class="fv-card">
+              <div class="fv-collection">
+                <div class="fv-piece fv-piece-array">
+                  <div class="fv-array-row">
+                    <span class="fv-acell">10</span><span class="fv-acell">20</span><span class="fv-acell is-active">30</span><span class="fv-acell">40</span><span class="fv-acell">50</span>
+                  </div>
+                  <div class="fv-array-index"><span>0</span><span>1</span><span class="is-active">2</span><span>3</span><span>4</span></div>
+                  <div class="fv-piece-meta"><span class="fv-piece-name">Array</span><span class="fv-piece-note">índice 2</span></div>
                 </div>
-                <div class="fv-array-index"><span>0</span><span>1</span><span class="is-active">2</span><span>3</span><span>4</span></div>
-                <div class="fv-piece-meta"><span class="fv-piece-name">Array</span><span class="fv-piece-note">índice 2</span></div>
-              </div>
-              <div class="fv-piece fv-piece-stack">
-                <div class="fv-mini-stack">
-                  <span class="fv-mcell is-active"><span class="fv-midx">2</span>30</span>
-                  <span class="fv-mcell"><span class="fv-midx">1</span>20</span>
-                  <span class="fv-mcell"><span class="fv-midx">0</span>10</span>
+                <div class="fv-piece fv-piece-stack">
+                  <div class="fv-mini-stack">
+                    <span class="fv-mcell is-active"><span class="fv-midx">2</span>30</span>
+                    <span class="fv-mcell"><span class="fv-midx">1</span>20</span>
+                    <span class="fv-mcell"><span class="fv-midx">0</span>10</span>
+                  </div>
+                  <div class="fv-piece-meta"><span class="fv-piece-name">Pilha</span><span class="fv-piece-note">topo 30</span></div>
                 </div>
-                <div class="fv-piece-meta"><span class="fv-piece-name">Pilha</span><span class="fv-piece-note">topo 30</span></div>
-              </div>
-              <div class="fv-piece fv-piece-queue">
-                <div class="fv-queue-row">
-                  <span class="fv-qcell is-active">A</span><span class="fv-qcell">B</span><span class="fv-qcell">C</span>
+                <div class="fv-piece fv-piece-queue">
+                  <div class="fv-queue-row">
+                    <span class="fv-qcell is-active">A</span><span class="fv-qcell">B</span><span class="fv-qcell">C</span>
+                  </div>
+                  <div class="fv-queue-ends"><span class="is-active">frente</span><span>fim</span></div>
+                  <div class="fv-piece-meta"><span class="fv-piece-name">Fila</span><span class="fv-piece-note">3 itens</span></div>
                 </div>
-                <div class="fv-queue-ends"><span class="is-active">frente</span><span>fim</span></div>
-                <div class="fv-piece-meta"><span class="fv-piece-name">Fila</span><span class="fv-piece-note">3 itens</span></div>
-              </div>
-              <div class="fv-piece fv-piece-list">
-                <div class="fv-mini-list">
-                  <span class="fv-lnode is-active"><span class="fv-lval">10</span><span class="fv-lptr"><i></i></span></span>
-                  <svg viewBox="0 0 24 10" class="fv-larrow"><path d="M1 5h20M17 1.5 20.5 5 17 8.5"/></svg>
-                  <span class="fv-lnode"><span class="fv-lval">20</span><span class="fv-lptr"><i></i></span></span>
-                  <svg viewBox="0 0 24 10" class="fv-larrow"><path d="M1 5h20M17 1.5 20.5 5 17 8.5"/></svg>
-                  <span class="fv-lnode"><span class="fv-lval">30</span><span class="fv-lptr"><i></i></span></span>
-                  <span class="fv-null">null</span>
+                <div class="fv-piece fv-piece-list">
+                  <div class="fv-mini-list">
+                    <span class="fv-lnode is-active"><span class="fv-lval">10</span><span class="fv-lptr"><i></i></span></span>
+                    <svg viewBox="0 0 24 10" class="fv-larrow"><path d="M1 5h20M17 1.5 20.5 5 17 8.5"/></svg>
+                    <span class="fv-lnode"><span class="fv-lval">20</span><span class="fv-lptr"><i></i></span></span>
+                    <svg viewBox="0 0 24 10" class="fv-larrow"><path d="M1 5h20M17 1.5 20.5 5 17 8.5"/></svg>
+                    <span class="fv-lnode"><span class="fv-lval">30</span><span class="fv-lptr"><i></i></span></span>
+                    <span class="fv-null">null</span>
+                  </div>
+                  <div class="fv-piece-meta"><span class="fv-piece-name">Lista encadeada</span><span class="fv-piece-note">3 nós</span></div>
                 </div>
-                <div class="fv-piece-meta"><span class="fv-piece-name">Lista encadeada</span><span class="fv-piece-note">3 nós</span></div>
-              </div>
-              <div class="fv-piece fv-piece-tree">
-                <svg class="fv-mini-tree" viewBox="0 0 176 114">
-                  <path class="fv-tedge is-active" d="M88 22 46 60M46 60l24 40"/>
-                  <path class="fv-tedge" d="M88 22l42 38M46 60l-24 40"/>
-                  <circle class="fv-tnode is-active" cx="88" cy="22" r="15"/>
-                  <circle class="fv-tnode is-active" cx="46" cy="60" r="13.5"/>
-                  <circle class="fv-tnode" cx="130" cy="60" r="13.5"/>
-                  <circle class="fv-tnode" cx="22" cy="100" r="11"/>
-                  <circle class="fv-tnode is-active" cx="70" cy="100" r="11"/>
-                  <text class="is-active" x="88" y="25.5">50</text>
-                  <text class="is-active" x="46" y="63.5">30</text>
-                  <text x="130" y="63.5">70</text>
-                  <text x="22" y="103.5">20</text>
-                  <text class="is-active" x="70" y="103.5">40</text>
-                </svg>
-                <div class="fv-piece-meta"><span class="fv-piece-name">Árvore binária</span><span class="fv-piece-note">busca por 40</span></div>
+                <div class="fv-piece fv-piece-tree">
+                  <svg class="fv-mini-tree" viewBox="0 0 176 114">
+                    <path class="fv-tedge is-active" d="M88 22 46 60M46 60l24 40"/>
+                    <path class="fv-tedge" d="M88 22l42 38M46 60l-24 40"/>
+                    <circle class="fv-tnode is-active" cx="88" cy="22" r="15"/>
+                    <circle class="fv-tnode is-active" cx="46" cy="60" r="13.5"/>
+                    <circle class="fv-tnode" cx="130" cy="60" r="13.5"/>
+                    <circle class="fv-tnode" cx="22" cy="100" r="11"/>
+                    <circle class="fv-tnode is-active" cx="70" cy="100" r="11"/>
+                    <text class="is-active" x="88" y="25.5">50</text>
+                    <text class="is-active" x="46" y="63.5">30</text>
+                    <text x="130" y="63.5">70</text>
+                    <text x="22" y="103.5">20</text>
+                    <text class="is-active" x="70" y="103.5">40</text>
+                  </svg>
+                  <div class="fv-piece-meta"><span class="fv-piece-name">Árvore binária</span><span class="fv-piece-note">busca por 40</span></div>
+                </div>
               </div>
             </div>
           </div>
@@ -395,46 +401,48 @@
             <p>Reprodução pelo teclado, zoom e desenho legível de longe: funciona no estudo sozinho e na projeção para a turma.</p>
           </div>
           <div class="feature-media fv-media-lesson" data-reveal="media" aria-hidden="true">
-            <div class="fv-classroom">
-              <div class="fv-stage">
-                <div class="fv-stage-head">
-                  <span class="fv-stage-title">Árvore binária</span>
-                  <span class="fv-stage-sub">5 nós</span>
-                  <span class="fv-stage-zoom">
-                    <span class="fv-zbtn fv-zminus"></span>
-                    <span class="fv-zval">100%</span>
-                    <span class="fv-zbtn fv-zplus"></span>
-                  </span>
+            <div class="fv-card">
+              <div class="fv-classroom">
+                <div class="fv-stage">
+                  <div class="fv-stage-head">
+                    <span class="fv-stage-title">Árvore binária</span>
+                    <span class="fv-stage-sub">5 nós</span>
+                    <span class="fv-stage-zoom">
+                      <span class="fv-zbtn fv-zminus"></span>
+                      <span class="fv-zval">100%</span>
+                      <span class="fv-zbtn fv-zplus"></span>
+                    </span>
+                  </div>
+                  <div class="fv-stage-canvas">
+                    <svg class="fv-stage-tree" viewBox="0 0 220 148">
+                      <path class="fv-sedge" d="M102 28 52 78M102 28l56 50M52 78 26 118M52 78l28 40"/>
+                      <circle class="fv-snode is-active" cx="102" cy="28" r="18"/>
+                      <circle class="fv-snode" cx="52" cy="78" r="15"/>
+                      <circle class="fv-snode" cx="158" cy="78" r="15"/>
+                      <circle class="fv-snode" cx="26" cy="118" r="12"/>
+                      <circle class="fv-snode" cx="80" cy="118" r="12"/>
+                      <text class="is-active" x="102" y="32">50</text>
+                      <text x="52" y="82">30</text>
+                      <text x="158" y="82">70</text>
+                      <text x="26" y="122">20</text>
+                      <text x="80" y="122">40</text>
+                      <path class="fv-sleader" d="M124 28h6"/>
+                      <text class="fv-slabel" x="134" y="28">atual</text>
+                    </svg>
+                  </div>
                 </div>
-                <div class="fv-stage-canvas">
-                  <svg class="fv-stage-tree" viewBox="0 0 220 148">
-                    <path class="fv-sedge" d="M102 28 52 78M102 28l56 50M52 78 26 118M52 78l28 40"/>
-                    <circle class="fv-snode is-active" cx="102" cy="28" r="18"/>
-                    <circle class="fv-snode" cx="52" cy="78" r="15"/>
-                    <circle class="fv-snode" cx="158" cy="78" r="15"/>
-                    <circle class="fv-snode" cx="26" cy="118" r="12"/>
-                    <circle class="fv-snode" cx="80" cy="118" r="12"/>
-                    <text class="is-active" x="102" y="32">50</text>
-                    <text x="52" y="82">30</text>
-                    <text x="158" y="82">70</text>
-                    <text x="26" y="122">20</text>
-                    <text x="80" y="122">40</text>
-                    <path class="fv-sleader" d="M124 28h6"/>
-                    <text class="fv-slabel" x="134" y="28">atual</text>
-                  </svg>
-                </div>
-              </div>
-              <div class="fv-lesson">
-                <div class="fv-lesson-head">
-                  <span class="fv-lesson-label">Legenda do passo</span>
-                  <span class="fv-lesson-step">26 / 39</span>
-                </div>
-                <p class="fv-lesson-text"><span class="fv-lesson-op">Busca</span> No nó 50: 40 &lt; 50 — a busca segue para a esquerda.</p>
-                <div class="fv-keys">
-                  <div class="fv-key-row"><kbd>Espaço</kbd><span>reproduzir e pausar</span></div>
-                  <div class="fv-key-row"><kbd>←</kbd><kbd>→</kbd><span>passo a passo</span></div>
-                  <div class="fv-key-row"><kbd>Home</kbd><kbd>End</kbd><span>primeiro e último</span></div>
-                  <div class="fv-key-row"><kbd>F10</kbd><span>depuração linha a linha</span></div>
+                <div class="fv-lesson">
+                  <div class="fv-lesson-head">
+                    <span class="fv-lesson-label">Legenda do passo</span>
+                    <span class="fv-lesson-step">26 / 39</span>
+                  </div>
+                  <p class="fv-lesson-text"><span class="fv-lesson-op">Busca</span> No nó 50: 40 &lt; 50 — a busca segue para a esquerda.</p>
+                  <div class="fv-keys">
+                    <div class="fv-key-row"><kbd>Espaço</kbd><span>reproduzir e pausar</span></div>
+                    <div class="fv-key-row"><kbd>←</kbd><kbd>→</kbd><span>passo a passo</span></div>
+                    <div class="fv-key-row"><kbd>Home</kbd><kbd>End</kbd><span>primeiro e último</span></div>
+                    <div class="fv-key-row"><kbd>F10</kbd><span>depuração linha a linha</span></div>
+                  </div>
                 </div>
               </div>
             </div>

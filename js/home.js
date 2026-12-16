@@ -212,8 +212,11 @@ import './views.js';
       var viewRect = els.codeView.getBoundingClientRect();
       var lineRect = lineEl.getBoundingClientRect();
       var lineTop = lineRect.top - viewRect.top + els.codeView.scrollTop;
-      var target = lineTop - (els.codeView.clientHeight - lineRect.height) / 2;
-      els.codeView.scrollTop = Math.max(0, target);
+      var lineHeight = lineRect.height || 22;
+      var padTop = parseFloat(window.getComputedStyle(els.codeView).paddingTop) || 0;
+      var target = lineTop - (els.codeView.clientHeight - lineHeight) / 2;
+      var snapped = padTop + Math.round((target - padTop) / lineHeight) * lineHeight;
+      els.codeView.scrollTop = Math.max(0, snapped);
       els.codeView.scrollLeft = 0;
     }
     els.lineLabel.textContent = 'linha ' + step.line;
@@ -513,6 +516,144 @@ import './views.js';
     }
   }
 
+  function initFeatureTilt() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.feature-media'));
+    if (!cards.length) return;
+    var fine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var MAX_TILT = 8;
+    var states = cards.map(function (el) {
+      return { el: el, curX: 0, curY: 0, goalX: 0, goalY: 0, raf: 0, last: 0, hovered: false };
+    });
+
+    function enabled() {
+      return (!fine || fine.matches) && !(reduce && reduce.matches);
+    }
+
+    function apply(s) {
+      s.el.style.setProperty('--tilt-x', s.curX.toFixed(2) + 'deg');
+      s.el.style.setProperty('--tilt-y', s.curY.toFixed(2) + 'deg');
+    }
+
+    function clearCard(s) {
+      if (s.raf) {
+        window.cancelAnimationFrame(s.raf);
+        s.raf = 0;
+      }
+      s.curX = 0;
+      s.curY = 0;
+      s.goalX = 0;
+      s.goalY = 0;
+      s.hovered = false;
+      s.last = 0;
+      s.el.classList.remove('is-tilting');
+      s.el.style.removeProperty('--tilt-x');
+      s.el.style.removeProperty('--tilt-y');
+    }
+
+    function loop(s, ts) {
+      var dt = s.last ? Math.min(64, ts - s.last) : 16;
+      s.last = ts;
+      var k = 1 - Math.exp(-dt / 70);
+      s.curX += (s.goalX - s.curX) * k;
+      s.curY += (s.goalY - s.curY) * k;
+      var done = true;
+      if (Math.abs(s.goalX - s.curX) < 0.02) s.curX = s.goalX;
+      else done = false;
+      if (Math.abs(s.goalY - s.curY) < 0.02) s.curY = s.goalY;
+      else done = false;
+      if (s.curX === 0 && s.curY === 0 && s.goalX === 0 && s.goalY === 0) {
+        s.el.classList.remove('is-tilting');
+        s.el.style.removeProperty('--tilt-x');
+        s.el.style.removeProperty('--tilt-y');
+        s.raf = 0;
+        s.last = 0;
+        return;
+      }
+      apply(s);
+      if (done) {
+        s.raf = 0;
+        s.last = 0;
+        return;
+      }
+      s.raf = window.requestAnimationFrame(function (next) { loop(s, next); });
+    }
+
+    function kick(s) {
+      if (s.raf) return;
+      s.raf = window.requestAnimationFrame(function (ts) { loop(s, ts); });
+    }
+
+    function setGoal(s, ev) {
+      var rect = s.el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width)) - 0.5;
+      var py = Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height)) - 0.5;
+      s.goalY = px * 2 * MAX_TILT;
+      s.goalX = -py * 2 * MAX_TILT;
+    }
+
+    function release(s) {
+      if (!s.hovered && !s.raf) return;
+      s.hovered = false;
+      s.goalX = 0;
+      s.goalY = 0;
+      kick(s);
+    }
+
+    function sync() {
+      var on = enabled();
+      states.forEach(function (s) {
+        if (on) {
+          s.el.classList.add('tilt-ready');
+        } else {
+          s.el.classList.remove('tilt-ready');
+          clearCard(s);
+        }
+      });
+    }
+
+    states.forEach(function (s) {
+      s.el.addEventListener('pointerenter', function (ev) {
+        if (!s.el.classList.contains('tilt-ready') || ev.pointerType === 'touch') return;
+        s.hovered = true;
+        s.el.classList.add('is-tilting');
+        setGoal(s, ev);
+        kick(s);
+      });
+      s.el.addEventListener('pointermove', function (ev) {
+        if (!s.el.classList.contains('tilt-ready') || ev.pointerType === 'touch') return;
+        if (!s.hovered) {
+          s.hovered = true;
+          s.el.classList.add('is-tilting');
+        }
+        setGoal(s, ev);
+        kick(s);
+      });
+      s.el.addEventListener('pointerleave', function () { release(s); });
+      s.el.addEventListener('pointercancel', function () { release(s); });
+    });
+
+    function releaseAll() {
+      states.forEach(release);
+    }
+
+    window.addEventListener('blur', releaseAll);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) releaseAll();
+    });
+
+    function watch(mq) {
+      if (!mq) return;
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', sync);
+      else if (typeof mq.addListener === 'function') mq.addListener(sync);
+    }
+
+    watch(fine);
+    watch(reduce);
+    sync();
+  }
+
   if (els.menu) {
     var menuSummary = els.menu.querySelector('summary');
     var syncMenuLabel = function () {
@@ -580,5 +721,6 @@ import './views.js';
   }
 
   initScrollReveal();
+  initFeatureTilt();
   selectDemo('arvore-busca');
 })();
