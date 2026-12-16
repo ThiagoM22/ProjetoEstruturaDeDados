@@ -14,6 +14,20 @@ test('home: demonstração interativa renderiza e reproduz passos reais', async 
   await expect(page.locator('.demo-cline.is-current')).toHaveAttribute('data-line', '24');
   await expect(page.locator('#demoOpen')).toHaveAttribute('href', 'visualizador.html?exemplo=arvore-busca&passo=26');
 
+  const editor = await page.evaluate(() => {
+    const view = document.querySelector('.demo-code-view');
+    const current = document.querySelector('.demo-cline.is-current');
+    const viewRect = view.getBoundingClientRect();
+    const lineRect = current.getBoundingClientRect();
+    const padTop = parseFloat(getComputedStyle(view).paddingTop) || 0;
+    return {
+      offset: (view.scrollTop - padTop) % lineRect.height,
+      visible: lineRect.top >= viewRect.top && lineRect.bottom <= viewRect.bottom
+    };
+  });
+  expect(Math.abs(editor.offset)).toBeLessThan(0.51);
+  expect(editor.visible).toBe(true);
+
   await page.click('#demoNext');
   await expect(page.locator('#demoStep')).toHaveText('27 / 39');
   await expect(page.locator('#demoState')).toHaveText('pausado');
@@ -99,8 +113,12 @@ test('home: menu móvel e demonstração cabem na largura', async ({ page }) => 
   await page.click('.site-menu summary');
   await expect(page.locator('.site-menu-panel')).toBeVisible();
   await expect(page.locator('.site-menu-panel a')).toHaveCount(4);
+  await expect(page.locator('.site-menu summary .ico-close')).toBeVisible();
+  await expect(page.locator('.site-menu summary .ico-menu')).toBeHidden();
   await page.click('.site-menu-panel a[href="#estruturas"]');
   await expect(page.locator('.site-menu')).not.toHaveAttribute('open', '');
+  await expect(page.locator('.site-menu summary .ico-menu')).toBeVisible();
+  await expect(page.locator('.site-menu summary .ico-close')).toBeHidden();
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBe(0);
@@ -188,6 +206,118 @@ test('home: com movimento reduzido o conteúdo aparece sem depender de rolagem',
   await page.evaluate(() => window.scrollTo(0, 400));
   await expect(page.locator('.site-header')).toHaveClass(/is-scrolled/);
   await expect.poll(async () => page.evaluate(() => Math.round(document.querySelector('.site-header .header-inner').getBoundingClientRect().top))).toBe(0);
+});
+
+test('home: cards de como funciona inclinam em 3D com o ponteiro', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('#demo')).toHaveAttribute('data-demo-ready', 'true');
+  await expect(page.locator('html')).toHaveClass(/motion-ready/);
+
+  const cards = page.locator('.feature-media');
+  await expect(cards).toHaveCount(4);
+  await expect(page.locator('.feature-media.tilt-ready')).toHaveCount(4);
+
+  const card = cards.first();
+  await card.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    window.scrollTo({ top: r.top + window.scrollY - 140, behavior: 'instant' });
+  });
+  await expect(card).toHaveClass(/is-revealed/);
+  await page.waitForTimeout(1200);
+
+  const box = await card.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.12, box.y + box.height * 0.12, { steps: 4 });
+  await expect.poll(async () => card.evaluate((el) => el.classList.contains('is-tilting'))).toBe(true);
+  await expect.poll(async () => card.evaluate((el) => parseFloat(el.style.getPropertyValue('--tilt-x'))), { timeout: 3000 }).toBeGreaterThan(4);
+  const superiorEsquerdo = await card.evaluate((el) => ({
+    x: parseFloat(el.style.getPropertyValue('--tilt-x')),
+    y: parseFloat(el.style.getPropertyValue('--tilt-y')),
+    matrix: getComputedStyle(el.querySelector('.fv-card')).transform,
+    layerZ: new DOMMatrixReadOnly(getComputedStyle(el.querySelector('.fv-editor')).transform).m43
+  }));
+  expect(superiorEsquerdo.x).toBeGreaterThan(4);
+  expect(superiorEsquerdo.y).toBeLessThan(-4);
+  expect(superiorEsquerdo.matrix).toContain('matrix3d');
+  expect(superiorEsquerdo.layerZ).toBeCloseTo(22, 1);
+
+  await page.mouse.move(box.x + box.width * 0.88, box.y + box.height * 0.88, { steps: 4 });
+  await expect.poll(async () => card.evaluate((el) => parseFloat(el.style.getPropertyValue('--tilt-x'))), { timeout: 3000 }).toBeLessThan(-4);
+  const inferiorDireito = await card.evaluate((el) => ({
+    x: parseFloat(el.style.getPropertyValue('--tilt-x')),
+    y: parseFloat(el.style.getPropertyValue('--tilt-y'))
+  }));
+  expect(inferiorDireito.y).toBeGreaterThan(4);
+
+  await page.mouse.move(box.x - 40, box.y + box.height / 2, { steps: 4 });
+  await expect.poll(async () => card.evaluate((el) => el.classList.contains('is-tilting')), { timeout: 3000 }).toBe(false);
+  const repouso = await card.evaluate((el) => ({
+    x: el.style.getPropertyValue('--tilt-x'),
+    y: el.style.getPropertyValue('--tilt-y'),
+    matrix: getComputedStyle(el.querySelector('.fv-card')).transform
+  }));
+  expect(repouso.x).toBe('');
+  expect(repouso.y).toBe('');
+  expect(repouso.matrix === 'none' || repouso.matrix === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.feature-media.tilt-ready')).toHaveCount(0);
+  await expect(card).not.toHaveClass(/is-tilting/);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBe(0);
+});
+
+test('home: trilha da prancha de passos termina preenchida após a revelação', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('#demo')).toHaveAttribute('data-demo-ready', 'true');
+  const card = page.locator('.fv-media-steps');
+  await card.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    window.scrollTo({ top: r.top + window.scrollY - 140, behavior: 'instant' });
+  });
+  await expect(card).toHaveClass(/is-revealed/);
+  await page.waitForTimeout(1200);
+  const estado = await card.evaluate((el) => {
+    const fill = el.querySelector('.fv-track-fill');
+    const track = el.querySelector('.fv-track');
+    return {
+      transform: getComputedStyle(fill).transform,
+      ratio: fill.getBoundingClientRect().width / track.getBoundingClientRect().width
+    };
+  });
+  expect(estado.transform).not.toBe('matrix(0, 0, 0, 1, 0, 0)');
+  expect(estado.ratio).toBeCloseTo(0.7778, 2);
+});
+
+test('home: valores das árvores ilustradas ficam centrados nos nós', async ({ page }) => {
+  await page.goto('/');
+  const desvios = await page.evaluate(() => {
+    const out = [];
+    for (const svg of document.querySelectorAll('.fv-mini-tree, .fv-stage-tree')) {
+      for (const text of svg.querySelectorAll('text')) {
+        if (!/^\d+$/.test(text.textContent.trim())) continue;
+        const cx = parseFloat(text.getAttribute('x'));
+        const node = Array.from(svg.querySelectorAll('circle')).find((c) => (
+          parseFloat(c.getAttribute('cx')) === cx &&
+          Math.abs(parseFloat(c.getAttribute('cy')) - parseFloat(text.getAttribute('y'))) < 22
+        ));
+        if (!node) continue;
+        const box = text.getBBox();
+        out.push({
+          texto: text.textContent.trim(),
+          dx: box.x + box.width / 2 - cx,
+          dy: box.y + box.height / 2 - parseFloat(node.getAttribute('cy'))
+        });
+      }
+    }
+    return out;
+  });
+  expect(desvios).toHaveLength(10);
+  for (const d of desvios) {
+    expect(Math.abs(d.dx)).toBeLessThan(0.8);
+    expect(Math.abs(d.dy)).toBeLessThan(0.8);
+  }
 });
 
 test('home: acessibilidade sem violações críticas ou sérias', async ({ page }) => {
