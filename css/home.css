@@ -311,7 +311,7 @@ summary:focus-visible {
   line-height: 1.06;
   letter-spacing: -0.036em;
   text-wrap: balance;
-  animation: hero-rise 640ms var(--ease-out) both;
+  animation: hero-rise 900ms var(--ease-reveal) backwards;
 }
 
 .hero-sub {
@@ -319,7 +319,7 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: hero-rise 640ms var(--ease-out) 70ms both;
+  animation: hero-rise 900ms var(--ease-reveal) 90ms backwards;
 }
 
 .hero-sub p {
@@ -351,7 +351,7 @@ summary:focus-visible {
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition: background-color 140ms var(--ease-out);
-  animation: hero-rise 640ms var(--ease-out) 150ms both;
+  animation: hero-rise 840ms var(--ease-reveal) 180ms backwards;
 }
 
 .hero-cta .icon { width: 16px; height: 16px; stroke-width: 1.8; }
@@ -364,7 +364,7 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: hero-stage-in 720ms var(--ease-out) 220ms both;
+  animation: hero-stage-in 960ms var(--ease-reveal) 280ms backwards;
 }
 
 .demo-window {
@@ -2850,21 +2850,21 @@ summary:focus-visible {
 
 .motion-ready [data-reveal="lines"].is-revealed .reveal-line > span {
   transform: none;
-  animation: land-line-in 760ms var(--ease-out) backwards;
+  animation: land-line-in 900ms var(--ease-reveal) backwards;
 }
 
 .motion-ready [data-reveal="lines"].is-revealed .reveal-line:nth-child(2) > span {
-  animation-delay: 100ms;
+  animation-delay: 130ms;
 }
 
 .feature {
-  --copy-x: -22px;
-  --media-x: 24px;
+  --copy-x: -20px;
+  --media-x: 22px;
 }
 
 .feature.is-media-first {
-  --copy-x: 22px;
-  --media-x: -24px;
+  --copy-x: 20px;
+  --media-x: -22px;
 }
 
 .motion-ready [data-reveal="copy"] > * {
@@ -2873,11 +2873,11 @@ summary:focus-visible {
 
 .motion-ready [data-reveal="copy"].is-revealed > * {
   opacity: 1;
-  animation: land-copy-in 680ms var(--ease-out) backwards;
+  animation: land-copy-in 840ms var(--ease-reveal) backwards;
 }
 
-.motion-ready [data-reveal="copy"].is-revealed > :nth-child(2) { animation-delay: 70ms; }
-.motion-ready [data-reveal="copy"].is-revealed > :nth-child(3) { animation-delay: 130ms; }
+.motion-ready [data-reveal="copy"].is-revealed > :nth-child(2) { animation-delay: 90ms; }
+.motion-ready [data-reveal="copy"].is-revealed > :nth-child(3) { animation-delay: 170ms; }
 
 .motion-ready [data-reveal="media"] {
   opacity: 0;
@@ -2885,7 +2885,7 @@ summary:focus-visible {
 
 .motion-ready [data-reveal="media"].is-revealed {
   opacity: 1;
-  animation: land-plate-in 760ms var(--ease-out) 40ms backwards;
+  animation: land-plate-in 920ms var(--ease-reveal) 30ms backwards;
 }
 
 .motion-ready [data-reveal="media"] .fv-editor,
@@ -2920,61 +2920,61 @@ summary:focus-visible {
 .motion-ready [data-reveal="media"].is-revealed .fv-editor {
   --lift-y: 16px;
   --lift-scale: 0.985;
-  animation: land-lift-in 680ms var(--ease-out) 110ms backwards;
+  animation: land-lift-in 740ms var(--ease-reveal) 110ms backwards;
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-output {
   --lift-y: 18px;
   --lift-scale: 0.97;
-  animation: land-lift-in 620ms var(--ease-out) 240ms backwards;
+  animation: land-lift-in 700ms var(--ease-reveal) 240ms backwards;
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-steps-head {
   --lift-y: 10px;
-  animation: land-lift-in 540ms var(--ease-out) 90ms backwards;
+  animation: land-lift-in 620ms var(--ease-reveal) 90ms backwards;
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-frame {
   --lift-y: 14px;
-  animation: land-lift-in 560ms var(--ease-out) 140ms backwards;
+  animation: land-lift-in 660ms var(--ease-reveal) 140ms backwards;
 }
 
-.motion-ready [data-reveal="media"].is-revealed .fv-frame:nth-child(2) { animation-delay: 200ms; }
-.motion-ready [data-reveal="media"].is-revealed .fv-frame:nth-child(3) { animation-delay: 260ms; }
+.motion-ready [data-reveal="media"].is-revealed .fv-frame:nth-child(2) { animation-delay: 210ms; }
+.motion-ready [data-reveal="media"].is-revealed .fv-frame:nth-child(3) { animation-delay: 280ms; }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-transport {
   --lift-y: 10px;
-  animation: land-lift-in 540ms var(--ease-out) 320ms backwards;
+  animation: land-lift-in 620ms var(--ease-reveal) 310ms backwards;
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-track-fill {
   transform: scaleX(1);
-  animation: land-track-draw 600ms var(--ease-out) 320ms backwards;
+  animation: land-track-draw 700ms var(--ease-reveal) 330ms backwards;
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-track-dot {
-  animation: land-fade-in 340ms var(--ease-out) 420ms backwards;
+  animation: land-fade-in 460ms var(--ease-reveal) 460ms backwards;
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-piece {
   --lift-y: 14px;
-  animation: land-lift-in 560ms var(--ease-out) 90ms backwards;
+  animation: land-lift-in 660ms var(--ease-reveal) 90ms backwards;
 }
 
-.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(2) { animation-delay: 145ms; }
-.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(3) { animation-delay: 200ms; }
-.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(4) { animation-delay: 255ms; }
-.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(5) { animation-delay: 310ms; }
+.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(2) { animation-delay: 150ms; }
+.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(3) { animation-delay: 210ms; }
+.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(4) { animation-delay: 270ms; }
+.motion-ready [data-reveal="media"].is-revealed .fv-piece:nth-child(5) { animation-delay: 330ms; }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-stage {
   --lift-y: 14px;
   --lift-scale: 0.985;
-  animation: land-lift-in 660ms var(--ease-out) 90ms backwards;
+  animation: land-lift-in 740ms var(--ease-reveal) 90ms backwards;
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-lesson {
   --lift-y: 18px;
-  animation: land-lift-in 640ms var(--ease-out) 220ms backwards;
+  animation: land-lift-in 740ms var(--ease-reveal) 220ms backwards;
 }
 
 .motion-ready [data-reveal="lead"],
@@ -2984,7 +2984,7 @@ summary:focus-visible {
 
 .motion-ready [data-reveal="lead"].is-revealed {
   opacity: 1;
-  animation: land-focus-in 620ms var(--ease-out) 120ms backwards;
+  animation: land-focus-in 840ms var(--ease-reveal) 110ms backwards;
 }
 
 .motion-ready [data-reveal="card"] {
@@ -2992,16 +2992,16 @@ summary:focus-visible {
   opacity: 0;
 }
 
-.motion-ready .estrutura-item:nth-child(2) { --card-delay: 55ms; }
-.motion-ready .estrutura-item:nth-child(3) { --card-delay: 95ms; }
-.motion-ready .estrutura-item:nth-child(4) { --card-delay: 135ms; }
-.motion-ready .estrutura-item:nth-child(5) { --card-delay: 175ms; }
+.motion-ready .estrutura-item:nth-child(2) { --card-delay: 65ms; }
+.motion-ready .estrutura-item:nth-child(3) { --card-delay: 120ms; }
+.motion-ready .estrutura-item:nth-child(4) { --card-delay: 175ms; }
+.motion-ready .estrutura-item:nth-child(5) { --card-delay: 230ms; }
 
 .motion-ready [data-reveal="card"].is-revealed {
-  --lift-y: 26px;
-  --lift-scale: 0.985;
+  --lift-y: 24px;
+  --lift-scale: 0.988;
   opacity: 1;
-  animation: land-lift-in 620ms var(--ease-out) var(--card-delay) backwards;
+  animation: land-lift-in 840ms var(--ease-reveal) var(--card-delay) backwards;
 }
 
 .motion-ready [data-reveal="card"] .estrutura-art svg,
@@ -3011,23 +3011,23 @@ summary:focus-visible {
 
 .motion-ready [data-reveal="card"].is-revealed .estrutura-art svg {
   --lift-y: 10px;
-  --lift-scale: 0.96;
+  --lift-scale: 0.97;
   opacity: 1;
-  animation: land-lift-in 620ms var(--ease-out) calc(var(--card-delay) + 80ms) backwards;
+  animation: land-lift-in 720ms var(--ease-reveal) calc(var(--card-delay) + 90ms) backwards;
 }
 
 .motion-ready [data-reveal="card"].is-revealed .estrutura-info > * {
   --lift-y: 12px;
   opacity: 1;
-  animation: land-lift-in 500ms var(--ease-out) calc(var(--card-delay) + 70ms) backwards;
+  animation: land-lift-in 620ms var(--ease-reveal) calc(var(--card-delay) + 80ms) backwards;
 }
 
 .motion-ready [data-reveal="card"].is-revealed .estrutura-info > :nth-child(2) {
-  animation-delay: calc(var(--card-delay) + 110ms);
+  animation-delay: calc(var(--card-delay) + 130ms);
 }
 
 .motion-ready [data-reveal="card"].is-revealed .estrutura-info > :nth-child(3) {
-  animation-delay: calc(var(--card-delay) + 150ms);
+  animation-delay: calc(var(--card-delay) + 180ms);
 }
 
 .motion-ready [data-reveal="closing"] .closing-mark,
@@ -3038,24 +3038,24 @@ summary:focus-visible {
 
 .motion-ready [data-reveal="closing"].is-revealed .closing-mark {
   opacity: 1;
-  animation: land-mark-in 760ms var(--ease-out) backwards;
+  animation: land-mark-in 900ms var(--ease-reveal) backwards;
 }
 
 .motion-ready [data-reveal="closing"].is-revealed .reveal-line > span {
   transform: none;
-  animation: land-line-in 720ms var(--ease-out) 100ms backwards;
+  animation: land-line-in 880ms var(--ease-reveal) 120ms backwards;
 }
 
 .motion-ready [data-reveal="closing"].is-revealed .closing-actions {
   --lift-y: 14px;
   opacity: 1;
-  animation: land-lift-in 560ms var(--ease-out) 200ms backwards;
+  animation: land-lift-in 720ms var(--ease-reveal) 250ms backwards;
 }
 
 .motion-ready [data-reveal="closing"].is-revealed .closing-link {
   --lift-y: 10px;
   opacity: 1;
-  animation: land-lift-in 520ms var(--ease-out) 280ms backwards;
+  animation: land-lift-in 660ms var(--ease-reveal) 340ms backwards;
 }
 
 .motion-ready [data-reveal="footer"] > * {
@@ -3063,20 +3063,20 @@ summary:focus-visible {
 }
 
 .motion-ready [data-reveal="footer"].is-revealed > * {
-  --lift-y: 16px;
+  --lift-y: 14px;
   opacity: 1;
-  animation: land-lift-in 580ms var(--ease-out) backwards;
+  animation: land-lift-in 720ms var(--ease-reveal) backwards;
 }
 
-.motion-ready [data-reveal="footer"].is-revealed > :nth-child(2) { animation-delay: 40ms; }
-.motion-ready [data-reveal="footer"].is-revealed > :nth-child(3) { animation-delay: 80ms; }
-.motion-ready [data-reveal="footer"].is-revealed > :nth-child(4) { animation-delay: 120ms; }
-.motion-ready [data-reveal="footer"].is-revealed > :nth-child(5) { animation-delay: 160ms; }
+.motion-ready [data-reveal="footer"].is-revealed > :nth-child(2) { animation-delay: 60ms; }
+.motion-ready [data-reveal="footer"].is-revealed > :nth-child(3) { animation-delay: 120ms; }
+.motion-ready [data-reveal="footer"].is-revealed > :nth-child(4) { animation-delay: 180ms; }
+.motion-ready [data-reveal="footer"].is-revealed > :nth-child(5) { animation-delay: 240ms; }
 
 .motion-ready [data-reveal="footer-base"].is-revealed {
   --lift-y: 10px;
   opacity: 1;
-  animation: land-lift-in 520ms var(--ease-out) 80ms backwards;
+  animation: land-lift-in 680ms var(--ease-reveal) 100ms backwards;
 }
 
 @keyframes land-line-in {
@@ -3085,17 +3085,17 @@ summary:focus-visible {
 }
 
 @keyframes land-copy-in {
-  from { opacity: 0; transform: translate3d(var(--copy-x, -22px), 14px, 0); filter: blur(6px); }
+  from { opacity: 0; transform: translate3d(var(--copy-x, -20px), 14px, 0); filter: blur(4px); }
   to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
 }
 
 @keyframes land-focus-in {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(5px); }
+  from { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(4px); }
   to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
 }
 
 @keyframes land-plate-in {
-  from { opacity: 0; transform: translate3d(var(--media-x, 24px), 14px, 0) scale(0.975); clip-path: inset(7% 0 7% 0); }
+  from { opacity: 0; transform: translate3d(var(--media-x, 22px), 16px, 0) scale(0.985); clip-path: inset(4% 0 4% 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0 0 0 0); }
 }
 
@@ -3115,18 +3115,18 @@ summary:focus-visible {
 }
 
 @keyframes land-mark-in {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.84); filter: blur(7px); }
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.9); filter: blur(5px); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
 }
 
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes hero-stage-in {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 1023px) {
