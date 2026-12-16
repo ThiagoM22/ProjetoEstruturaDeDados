@@ -2948,6 +2948,7 @@ summary:focus-visible {
 }
 
 .motion-ready [data-reveal="media"].is-revealed .fv-track-fill {
+  transform: scaleX(1);
   animation: land-track-draw 600ms var(--ease-out) 320ms backwards;
 }
 

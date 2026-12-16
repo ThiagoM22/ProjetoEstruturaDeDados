@@ -267,6 +267,29 @@ test('home: cards de como funciona inclinam em 3D com o ponteiro', async ({ page
   expect(overflow).toBe(0);
 });
 
+test('home: trilha da prancha de passos termina preenchida após a revelação', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('#demo')).toHaveAttribute('data-demo-ready', 'true');
+  const card = page.locator('.fv-media-steps');
+  await card.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    window.scrollTo({ top: r.top + window.scrollY - 140, behavior: 'instant' });
+  });
+  await expect(card).toHaveClass(/is-revealed/);
+  await page.waitForTimeout(1200);
+  const estado = await card.evaluate((el) => {
+    const fill = el.querySelector('.fv-track-fill');
+    const track = el.querySelector('.fv-track');
+    return {
+      transform: getComputedStyle(fill).transform,
+      ratio: fill.getBoundingClientRect().width / track.getBoundingClientRect().width
+    };
+  });
+  expect(estado.transform).not.toBe('matrix(0, 0, 0, 1, 0, 0)');
+  expect(estado.ratio).toBeCloseTo(0.7778, 2);
+});
+
 test('home: valores das árvores ilustradas ficam centrados nos nós', async ({ page }) => {
   await page.goto('/');
   const desvios = await page.evaluate(() => {
