@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ED Viz — protótipo dark | System 7</title>
+  <meta name="description" content="Protótipo visual da home do ED Viz na estética Mac clássico/System 7, em tema escuro.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="menubar">
+    <div class="menubar-inner">
+      <a class="brand" href="#topo" aria-label="ED Viz, início">
+        <svg class="brand-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M8 3v3M8 6 4 9M8 6l4 3M4 9v3M12 9v3" fill="none" stroke="currentColor" stroke-width="1"/>
+          <rect x="6" y="1" width="4" height="3" fill="currentColor"/>
+          <rect x="2" y="11" width="4" height="3" fill="currentColor"/>
+          <rect x="10" y="11" width="4" height="3" fill="currentColor"/>
+        </svg>
+        <span>ED Viz</span>
+      </a>
+
+      <nav class="menubar-nav" aria-label="Principal">
+        <a href="#trilha">Estruturas</a>
+        <a href="../../../guia/index.html">Guia</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+
+      <div class="menubar-right">
+        <a class="menubar-cta" href="../../../visualizador.html?exemplo=arvore-bst&amp;passo=121">Visualizador</a>
+        <span class="clock" aria-hidden="true">21:04</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="desktop" id="topo">
+    <section class="mac-window hero" aria-labelledby="hero-title">
+      <div class="titlebar">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="window-title">ED Viz — leia-me</span>
+        <span class="zoom-box" aria-hidden="true"></span>
+      </div>
+
+      <div class="window-body hero-body">
+        <h1 id="hero-title">
+          <span class="line">Entenda a estrutura</span>
+          <span class="line">vendo o <span class="hero-code"><span class="cursor" aria-hidden="true"></span>código</span></span>
+          <span class="line">rodar.</span>
+        </h1>
+
+        <p class="lead">Escreva JavaScript e veja o desenho seguir seu código. Trace real, não uma animação pronta.</p>
+
+        <div class="actions">
+          <a class="mac-button primary" href="../../../visualizador.html?exemplo=pilha-array">Começar pela pilha</a>
+          <a class="mac-button" href="#desafio">Testar um passo</a>
+        </div>
+      </div>
+
+      <div class="statusbar hero-status">
+        <span>5 estruturas</span>
+        <span>16 exemplos</span>
+        <span>0 instalação</span>
+        <span class="status-version">ED Viz 1.0</span>
+      </div>
+    </section>
+
+    <section class="mac-window app-window" aria-labelledby="app-title">
+      <div class="titlebar">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="window-title" id="app-title">Visualizador — arvore-bst.js</span>
+        <span class="zoom-box" aria-hidden="true"></span>
+      </div>
+
+      <div class="window-body app-body">
+        <a class="app-shot" href="../../../visualizador.html?exemplo=arvore-bst&amp;passo=121" aria-label="Abrir o Visualizador no passo 121, com a busca de 99 na árvore binária">
+          <picture>
+            <source media="(max-width: 700px)" type="image/avif" srcset="../../img/home-visualizador-mobile.avif">
+            <source media="(max-width: 700px)" type="image/webp" srcset="../../img/home-visualizador-mobile.webp">
+            <source media="(max-width: 700px)" type="image/png" srcset="../../img/home-visualizador-mobile.png">
+            <source media="(max-width: 1023px)" type="image/avif" srcset="../../img/home-visualizador-tablet.avif">
+            <source media="(max-width: 1023px)" type="image/webp" srcset="../../img/home-visualizador-tablet.webp">
+            <source media="(max-width: 1023px)" type="image/png" srcset="../../img/home-visualizador-tablet.png">
+            <source type="image/avif" srcset="../../img/home-visualizador.avif">
+            <source type="image/webp" srcset="../../img/home-visualizador.webp">
+            <img src="../../img/home-visualizador.png" width="1280" height="674" alt="Tela do Visualizador do ED Viz no passo 121: o código da busca, a árvore binária com o nó 70 ativo e a Régua de reprodução." loading="eager" decoding="async">
+          </picture>
+        </a>
+      </div>
+
+      <div class="statusbar">
+        <span>captura real · passo 121</span>
+        <a class="status-link" href="../../../visualizador.html?exemplo=arvore-bst&amp;passo=121">Abrir no Visualizador →</a>
+      </div>
+    </section>
+
+    <section class="mac-window challenge" id="desafio" aria-labelledby="desafio-title">
+      <div class="titlebar">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="window-title">Desafio — pilha-array.js</span>
+        <span class="zoom-box" aria-hidden="true"></span>
+      </div>
+
+      <div class="window-body challenge-body">
+        <div class="challenge-head">
+          <h2 id="desafio-title">Um pop.<br>Sem abrir o app.</h2>
+          <p>A pilha abaixo é o exemplo <code>pilha-array</code> depois dos três <code>push</code>. Escolha o que acontece ao executar <code>pilha.pop()</code>.</p>
+        </div>
+
+        <div class="challenge-board">
+          <div class="challenge-visual">
+            <div class="code-card" aria-label="Trecho do exemplo pilha-array">
+              <div class="code-card-title">pilha-array.js</div>
+              <pre><code><span class="code-ln">1</span>const pilha = [<span class="code-num">10</span>, <span class="code-num">20</span>, <span class="code-num">30</span>];
+<span class="code-ln">2</span>
+<span class="code-ln">3</span>pilha.<span class="code-fn">pop</span>();</code></pre>
+            </div>
+
+            <div class="stack-stage">
+              <div class="stack-tag">TOPO</div>
+              <div class="stack stack-before">
+                <div class="stack-cell is-top"><span>30</span><span class="stack-index">2</span></div>
+                <div class="stack-cell"><span>20</span><span class="stack-index">1</span></div>
+                <div class="stack-cell"><span>10</span><span class="stack-index">0</span></div>
+              </div>
+              <div class="stack stack-after">
+                <div class="stack-cell is-top"><span>20</span><span class="stack-index">1</span></div>
+                <div class="stack-cell"><span>10</span><span class="stack-index">0</span></div>
+              </div>
+              <div class="stack-caption stack-caption-before">estado antes do pop · passo 5</div>
+              <div class="stack-caption stack-caption-after">estado depois do pop · passo 8</div>
+            </div>
+          </div>
+
+          <form class="challenge-form">
+            <fieldset>
+              <legend>O que acontece ao executar <code>pilha.pop()</code>?</legend>
+
+              <label class="radio-row">
+                <input type="radio" name="pop" id="pop-10">
+                <span class="radio-letter">A</span>
+                <span>O 10 sai; o 20 vira o topo.</span>
+              </label>
+
+              <label class="radio-row">
+                <input type="radio" name="pop" id="pop-20">
+                <span class="radio-letter">B</span>
+                <span>O 30 sai; o 20 vira o topo.</span>
+              </label>
+
+              <label class="radio-row">
+                <input type="radio" name="pop" id="pop-none">
+                <span class="radio-letter">C</span>
+                <span>Os três elementos saem.</span>
+              </label>
+            </fieldset>
+
+            <p class="feedback feedback-correct" role="status">Certo. <code>pop()</code> remove o último que entrou: o 30 sai e o 20 assume o topo. <a href="../../../visualizador.html?exemplo=pilha-array&amp;passo=8">Ver o passo 8 →</a></p>
+            <p class="feedback feedback-wrong" role="status">Ainda não. O topo é o último que entrou; o pop remove só ele. <a href="../../../visualizador.html?exemplo=pilha-array&amp;passo=5">Ver o passo 5 →</a></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <span class="status-before">exemplo pilha-array · passo 5</span>
+        <span class="status-after">exemplo pilha-array · passo 8</span>
+        <a class="status-link" href="../../../visualizador.html?exemplo=pilha-array&amp;passo=5">Abrir a pilha no Visualizador →</a>
+      </div>
+    </section>
+
+    <section class="mac-window track" id="trilha" aria-labelledby="trilha-title">
+      <div class="titlebar">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="window-title" id="trilha-title">Trilha — 6 itens</span>
+        <span class="zoom-box" aria-hidden="true"></span>
+      </div>
+
+      <div class="finder-head" aria-hidden="true">
+        <span>Nome</span>
+        <span>Exemplos</span>
+        <span>Tipo</span>
+      </div>
+
+      <ul class="finder-list">
+        <li>
+          <a class="finder-row" href="../../../visualizador.html?exemplo=meu-array">
+            <span class="finder-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" shape-rendering="crispEdges"><rect x="2" y="5" width="4" height="10"/><rect x="8" y="5" width="4" height="10"/><rect x="14" y="5" width="4" height="10"/></svg>
+            </span>
+            <span class="finder-name">Array</span>
+            <span class="finder-examples">5 exemplos</span>
+            <span class="finder-type">Linear</span>
+            <span class="finder-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="finder-row is-selected" href="../../../visualizador.html?exemplo=pilha-array" aria-current="true">
+            <span class="finder-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" shape-rendering="crispEdges"><rect x="4" y="3" width="12" height="4"/><rect x="4" y="8" width="12" height="4"/><rect x="4" y="13" width="12" height="4"/></svg>
+            </span>
+            <span class="finder-name">Pilha <span class="finder-flag">comece aqui</span></span>
+            <span class="finder-examples">2 exemplos</span>
+            <span class="finder-type">LIFO</span>
+            <span class="finder-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="finder-row" href="../../../visualizador.html?exemplo=fila-array">
+            <span class="finder-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" shape-rendering="crispEdges"><rect x="1" y="5" width="4" height="10"/><rect x="8" y="5" width="4" height="10"/><rect x="15" y="5" width="4" height="10"/></svg>
+            </span>
+            <span class="finder-name">Fila</span>
+            <span class="finder-examples">3 exemplos</span>
+            <span class="finder-type">FIFO</span>
+            <span class="finder-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="finder-row" href="../../../visualizador.html?exemplo=lista-encadeada">
+            <span class="finder-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" shape-rendering="crispEdges"><rect x="1" y="6" width="5" height="8"/><rect x="13" y="6" width="5" height="8"/><path d="M6 10h7"/><path d="m10 7 3 3-3 3"/></svg>
+            </span>
+            <span class="finder-name">Lista encadeada</span>
+            <span class="finder-examples">3 exemplos</span>
+            <span class="finder-type">Nós</span>
+            <span class="finder-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="finder-row" href="../../../visualizador.html?exemplo=arvore-bst">
+            <span class="finder-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" shape-rendering="crispEdges"><rect x="7" y="2" width="6" height="4"/><rect x="2" y="13" width="4" height="4"/><rect x="14" y="13" width="4" height="4"/><path d="M10 6v3M10 9 4 13M10 9l6 4" fill="none" stroke="currentColor"/></svg>
+            </span>
+            <span class="finder-name">Árvore binária</span>
+            <span class="finder-examples">3 exemplos</span>
+            <span class="finder-type">Hierarquia</span>
+            <span class="finder-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <span class="finder-row is-soon">
+            <span class="finder-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" shape-rendering="crispEdges"><path d="M10 3 17 7v6l-7 4-7-4V7z"/><path d="M3 7l7 4 7-4M10 11v6"/></svg>
+            </span>
+            <span class="finder-name">Grafos</span>
+            <span class="finder-examples">0 exemplos</span>
+            <span class="finder-type">indisponível</span>
+            <span class="finder-go" aria-hidden="true"></span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="statusbar">
+        <span>6 itens · 5 disponíveis</span>
+        <span>16 exemplos</span>
+        <a class="status-link" href="../../../guia/index.html">Abrir o Guia →</a>
+      </div>
+    </section>
+
+    <section class="mac-window closing" id="sobre" aria-labelledby="closing-title">
+      <div class="titlebar">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="window-title">Sobre o ED Viz</span>
+        <span class="zoom-box" aria-hidden="true"></span>
+      </div>
+
+      <div class="window-body closing-body">
+        <div>
+          <h2 id="closing-title">O desenho<br>nunca mente.</h2>
+          <p class="closing-lead">Cada quadro vem do estado real do seu código. Sem playback falso, sem mockup.</p>
+          <a class="mac-button primary" href="../../../visualizador.html?exemplo=pilha-array">Abrir o Visualizador</a>
+        </div>
+        <div class="closing-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="144" height="144" shape-rendering="crispEdges">
+            <path d="M24 12v8M24 20 12 30M24 20l12 10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="18" y="4" width="12" height="8" fill="currentColor"/>
+            <rect x="5" y="32" width="14" height="10" fill="currentColor"/>
+            <rect x="29" y="32" width="14" height="10" fill="currentColor"/>
+          </svg>
+          <span>trace real<br>passo a passo</span>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <span>ED Viz 1.0</span>
+        <span>feito para aprender</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="desktop-footer">
+    <span>protótipo de direção · tema escuro</span>
+    <span>referência: hank.bond · ChicagoFLF / Espy Sans Revived / Cozette</span>
+  </footer>
+</body>
+</html>
