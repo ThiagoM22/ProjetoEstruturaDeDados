@@ -1,10 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" role="img" aria-label="ED Viz">
-  <!-- ED Viz — grafo de 4 nós ligados em corrente: topo → esquerda → direita → base -->
-  <g fill="#e5a66a" stroke="#e5a66a" stroke-width="7.6" stroke-linecap="round">
-    <path d="M21 29h41M43 15 21 29M62 29 43 65"/>
-    <circle cx="21" cy="29" r="8.1"/>
-    <circle cx="62" cy="29" r="8.1"/>
-    <circle cx="43" cy="15" r="8.1"/>
-    <circle cx="43" cy="65" r="8.1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ED Viz">
+  <rect width="64" height="64" rx="14" fill="#0B252A"/>
+  <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#35B8C8" stroke-opacity=".28"/>
+  <g transform="translate(5.1 5.1) scale(.21)">
+    <g fill="none" stroke="#1D7E8D" stroke-width="20" stroke-linecap="round">
+      <path d="M56 82v86"/>
+      <path d="m82.5 66 83.4 44.1"/>
+      <path d="m84.3 185.1 81.6-43.2"/>
+    </g>
+    <circle cx="56" cy="52" r="23" fill="none" stroke="#35B8C8" stroke-width="14"/>
+    <circle cx="56" cy="52" r="7" fill="#9CE6ED"/>
+    <path fill="#35B8C8" fill-rule="evenodd" d="M56 168a32 32 0 0 1 0 64 32 32 0 0 1 0-64Zm0 20a12 12 0 0 0 0 24 12 12 0 0 0 0-24Z"/>
+    <circle cx="196" cy="126" r="34" fill="#35B8C8"/>
   </g>
 </svg>
