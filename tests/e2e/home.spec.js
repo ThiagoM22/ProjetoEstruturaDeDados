@@ -267,6 +267,36 @@ test('home: cards de como funciona inclinam em 3D com o ponteiro', async ({ page
   expect(overflow).toBe(0);
 });
 
+test('home: valores das árvores ilustradas ficam centrados nos nós', async ({ page }) => {
+  await page.goto('/');
+  const desvios = await page.evaluate(() => {
+    const out = [];
+    for (const svg of document.querySelectorAll('.fv-mini-tree, .fv-stage-tree')) {
+      for (const text of svg.querySelectorAll('text')) {
+        if (!/^\d+$/.test(text.textContent.trim())) continue;
+        const cx = parseFloat(text.getAttribute('x'));
+        const node = Array.from(svg.querySelectorAll('circle')).find((c) => (
+          parseFloat(c.getAttribute('cx')) === cx &&
+          Math.abs(parseFloat(c.getAttribute('cy')) - parseFloat(text.getAttribute('y'))) < 22
+        ));
+        if (!node) continue;
+        const box = text.getBBox();
+        out.push({
+          texto: text.textContent.trim(),
+          dx: box.x + box.width / 2 - cx,
+          dy: box.y + box.height / 2 - parseFloat(node.getAttribute('cy'))
+        });
+      }
+    }
+    return out;
+  });
+  expect(desvios).toHaveLength(10);
+  for (const d of desvios) {
+    expect(Math.abs(d.dx)).toBeLessThan(0.8);
+    expect(Math.abs(d.dy)).toBeLessThan(0.8);
+  }
+});
+
 test('home: acessibilidade sem violações críticas ou sérias', async ({ page }) => {
   await page.goto('/');
   const inicial = await new AxeBuilder({ page })
