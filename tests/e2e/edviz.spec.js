@@ -307,7 +307,7 @@ test('topbar: menu Mais agrupa Guia e Como usar e fecha com Esc', async ({ page 
   await page.click('#btnTopMenu');
   await expect(page.locator('#linkGuia')).toBeVisible();
   await expect(page.locator('#btnHelp')).toBeVisible();
-  await expect(page.locator('#linkGuia')).toHaveAttribute('href', 'guia/pilha.html');
+  await expect(page.locator('#linkGuia')).toHaveAttribute('href', 'index.html#estruturas');
 
   await page.keyboard.press('Escape');
   await expect(page.locator('#linkGuia')).toBeHidden();

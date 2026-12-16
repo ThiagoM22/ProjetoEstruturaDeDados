@@ -22,14 +22,12 @@ const root = path.join(__dirname, '..');
 const DSV = globalThis.DSV;
 
 const PAGINAS = {
-  array: 'guia/array.html',
-  pilha: 'guia/pilha.html',
-  fila: 'guia/fila.html',
-  lista: 'guia/lista-encadeada.html',
-  arvore: 'guia/arvore-binaria.html'
+  array: 'visualizador.html',
+  pilha: 'visualizador.html',
+  fila: 'visualizador.html',
+  lista: 'visualizador.html',
+  arvore: 'visualizador.html'
 };
-
-const SECOES = ['o-que-e', 'como-funciona', 'custo', 'quando-usar', 'erros-comuns', 'veja-em-acao', 'referencias'];
 
 let passed = 0;
 let failed = 0;
@@ -54,10 +52,7 @@ function read(rel) {
 }
 
 function paginas() {
-  const guia = fs.readdirSync(path.join(root, 'guia'))
-    .filter((f) => f.endsWith('.html'))
-    .map((f) => 'guia/' + f);
-  return ['index.html', 'visualizador.html'].concat(guia);
+  return ['index.html', 'visualizador.html'];
 }
 
 const traces = Object.create(null);
@@ -180,16 +175,6 @@ test('todo link ?exemplo= existe e todo ?passo= cabe no trace', () => {
   assert(problemas.length === 0, problemas.join('; '));
 });
 
-test('as páginas do guia seguem o template', () => {
-  Object.keys(PAGINAS).forEach((id) => {
-    const html = read(PAGINAS[id]);
-    SECOES.forEach((sec) => {
-      assert(html.indexOf('id="' + sec + '"') >= 0, PAGINAS[id] + ': falta a seção ' + sec);
-    });
-    assert(html.indexOf('class="pager"') >= 0, PAGINAS[id] + ': falta a navegação anterior/próxima');
-    assert(html.indexOf('class="guide-aside"') >= 0, PAGINAS[id] + ': falta o índice da página');
-  });
-});
 
 test('todo snippet marcado como executável roda no interpretador', () => {
   const problemas = [];

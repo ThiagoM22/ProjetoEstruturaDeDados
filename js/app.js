@@ -170,14 +170,12 @@
     inspectorTab: 'vars'
   };
 
-  /* Cada estrutura tem uma página no guia; o link da barra superior aponta
-   * para a página da estrutura do exemplo ativo. */
   var GUIA = {
-    array:  { pagina: 'guia/array.html',           nome: 'Array' },
-    pilha:  { pagina: 'guia/pilha.html',           nome: 'Pilha' },
-    fila:   { pagina: 'guia/fila.html',            nome: 'Fila' },
-    lista:  { pagina: 'guia/lista-encadeada.html', nome: 'Lista encadeada' },
-    arvore: { pagina: 'guia/arvore-binaria.html',  nome: 'Árvore binária' }
+    array:  { pagina: 'index.html#estruturas', nome: 'Array' },
+    pilha:  { pagina: 'index.html#estruturas', nome: 'Pilha' },
+    fila:   { pagina: 'index.html#estruturas', nome: 'Fila' },
+    lista:  { pagina: 'index.html#estruturas', nome: 'Lista encadeada' },
+    arvore: { pagina: 'index.html#estruturas', nome: 'Árvore binária' }
   };
 
   var state = {
@@ -974,7 +972,7 @@
     if (!els.linkGuia) return;
     var ex = state.activeTab ? exampleById(state.activeTab) : null;
     var est = ex && ex.estrutura ? GUIA[ex.estrutura] : null;
-    els.linkGuia.href = est ? est.pagina : 'guia/index.html';
+    els.linkGuia.href = est ? est.pagina : 'index.html';
     els.linkGuia.title = est ? 'Ler sobre ' + est.nome : 'Guia de estruturas de dados';
     els.linkGuia.setAttribute('aria-label', est ? 'Guia: ' + est.nome : 'Guia de estruturas de dados');
   }
