@@ -3,247 +3,692 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17191d">
+<meta name="theme-color" content="#09090D">
 <title>ED Viz — veja seu código de estrutura de dados rodar</title>
 <meta name="description" content="Array, pilha, fila, lista ou árvore em JavaScript: acompanhe cada linha, ponteiro e mudança no desenho em um visualizador que interpreta o seu código.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ED Viz">
+<meta property="og:title" content="ED Viz — veja seu código de estrutura de dados rodar">
+<meta property="og:description" content="Array, pilha, fila, lista ou árvore em JavaScript: acompanhe cada linha, ponteiro e mudança no desenho em um visualizador que interpreta o seu código.">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/conteudo.css">
+<link rel="stylesheet" href="css/estruturas.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
-<body class="site">
-
+<body class="site landing">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="hp-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#0B252A"/>
+    <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#35B8C8" stroke-opacity=".28"/>
+    <g transform="translate(5.1 5.1) scale(.21)">
+      <g fill="none" stroke="#1D7E8D" stroke-width="20" stroke-linecap="round">
+        <path d="M56 82v86"/>
+        <path d="m82.5 66 83.4 44.1"/>
+        <path d="m84.3 185.1 81.6-43.2"/>
+      </g>
+      <circle cx="56" cy="52" r="23" fill="none" stroke="#35B8C8" stroke-width="14"/>
+      <circle cx="56" cy="52" r="7" fill="#9CE6ED"/>
+      <path fill="#35B8C8" fill-rule="evenodd" d="M56 168a32 32 0 0 1 0 64 32 32 0 0 1 0-64Zm0 20a12 12 0 0 0 0 24 12 12 0 0 0 0-24Z"/>
+      <circle cx="196" cy="126" r="34" fill="#35B8C8"/>
+    </g>
+  </symbol>
+  <symbol id="hp-play" viewBox="0 0 16 16"><path d="M5 3.2 13 8l-8 4.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-pause" viewBox="0 0 16 16"><path d="M5 3.4v9.2M11 3.4v9.2" stroke-width="2.2"/></symbol>
+  <symbol id="hp-first" viewBox="0 0 16 16"><path d="M4 3.5v9"/><path d="M12.5 4 6.3 8l6.2 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-prev" viewBox="0 0 16 16"><path d="M11 3.8 4.8 8l6.2 4.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-next" viewBox="0 0 16 16"><path d="M5 3.8 11.2 8 5 12.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-last" viewBox="0 0 16 16"><path d="M12 3.5v9"/><path d="M3.5 4 9.7 8l-6.2 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-arrow-right" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="hp-arrow-up-right" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></symbol>
+  <symbol id="hp-chevron-right" viewBox="0 0 16 16"><path d="M6 3.8 10.2 8 6 12.2"/></symbol>
+  <symbol id="hp-menu" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></symbol>
+  <symbol id="hp-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="hp-code" viewBox="0 0 16 16"><path d="M5.6 4.4 2 8l3.6 3.6M10.4 4.4 14 8l-3.6 3.6"/></symbol>
+  <symbol id="hp-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4Z"/><path d="M9 2.5v3h3"/></symbol>
+  <symbol id="hp-tree" viewBox="0 0 16 16"><path d="M8 5.6v2.2M4.3 12.6V9.7L8 7.8l3.7 1.9v2.9"/><circle cx="8" cy="4.1" r="1.5"/><circle cx="4.3" cy="12.9" r="1.4"/><circle cx="11.7" cy="12.9" r="1.4"/></symbol>
+  <symbol id="hp-stack" viewBox="0 0 16 16"><rect x="3.2" y="2.8" width="9.6" height="2.9" rx=".6"/><rect x="3.2" y="6.55" width="9.6" height="2.9" rx=".6"/><rect x="3.2" y="10.3" width="9.6" height="2.9" rx=".6"/></symbol>
+  <symbol id="hp-queue" viewBox="0 0 16 16"><rect x="2.2" y="4.4" width="3.1" height="7.2" rx=".6"/><rect x="6.45" y="4.4" width="3.1" height="7.2" rx=".6"/><rect x="10.7" y="4.4" width="3.1" height="7.2" rx=".6"/></symbol>
+  <symbol id="hp-list" viewBox="0 0 16 16"><rect x="2" y="5.7" width="3.4" height="4.6" rx=".6"/><rect x="7.1" y="5.7" width="3.4" height="4.6" rx=".6"/><path d="M5.4 8h1.7M10.5 8h1.8M11.2 6.9 12.5 8l-1.3 1.1"/></symbol>
+  <symbol id="hp-array" viewBox="0 0 16 16"><rect x="2.2" y="4.8" width="11.6" height="6.4" rx=".8"/><path d="M6.1 4.8v6.4M10 4.8v6.4"/></symbol>
+  <symbol id="hp-book" viewBox="0 0 16 16"><path d="M2.5 3.5h4A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5h-4ZM13.5 3.5h-4A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h4Z"/></symbol>
+  <symbol id="hp-keyboard" viewBox="0 0 16 16"><rect x="1.8" y="3.8" width="12.4" height="8.4" rx="1.4"/><path d="M4.2 6.4h.01M6.7 6.4h.01M9.2 6.4h.01M11.7 6.4h.01M4.2 9.5h.01M6.7 9.5h4.5"/></symbol>
+</svg>
+
 <header class="site-header">
-  <div class="site-wrap">
+  <div class="site-wrap header-inner">
     <a class="site-brand" href="index.html" aria-label="ED Viz — página inicial">
-      <span class="site-mark" aria-hidden="true">
-        <svg viewBox="0 0 84 84" width="20" height="20">
-          <g fill="currentColor" stroke="currentColor" stroke-width="7.6" stroke-linecap="round">
-            <path d="M21 29h41M43 15 21 29M62 29 43 65"/>
-            <circle cx="21" cy="29" r="8.1"/>
-            <circle cx="62" cy="29" r="8.1"/>
-            <circle cx="43" cy="15" r="8.1"/>
-            <circle cx="43" cy="65" r="8.1"/>
-          </g>
-        </svg>
-      </span>
-      <span class="site-name">ED Viz</span>
-      <span class="site-sub">Estruturas de Dados</span>
+      <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#hp-mark"></use></svg>
+      <span>ED Viz</span>
     </a>
     <nav class="site-nav" aria-label="Principal">
-      <a href="guia/index.html">Guia</a>
-      <a href="visualizador.html">Visualizador</a>
+      <a href="#estruturas">Estruturas</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sala">Sala de aula</a>
     </nav>
+    <div class="header-actions">
+      <a class="nav-button nav-button-fill" href="visualizador.html">Abrir o Visualizador</a>
+    </div>
+    <details class="site-menu">
+      <summary aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="#hp-menu"></use></svg></summary>
+      <nav class="site-menu-panel" aria-label="Menu principal">
+        <a href="#estruturas">Estruturas</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#sala">Sala de aula</a>
+        <a href="visualizador.html">Abrir o Visualizador</a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main id="conteudo">
-  <div class="site-wrap">
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Entenda a estrutura rodando.</h1>
+      <div class="hero-sub">
+        <p>O ED Viz interpreta seu JavaScript e desenha cada passo.</p>
+        <p>Pilha, fila, lista, árvore e array. Sem instalar nada.</p>
+      </div>
+      <a class="hero-cta" href="visualizador.html?exemplo=pilha-array">
+        <svg class="icon" aria-hidden="true"><use href="#hp-play"></use></svg>
+        <span>Começar pela pilha</span>
+      </a>
+    </div>
 
-    <section class="hero">
-      <div class="hero-intro">
-        <div class="hero-title">
-          <h1>Entenda a estrutura vendo o seu código rodar.</h1>
-        </div>
-        <div class="hero-aside">
-          <p class="lead">Array, pilha, fila, lista ou árvore: escreva em JavaScript e veja cada linha, ponteiro e mudança no desenho. O ED Viz interpreta o seu código — não reproduz uma animação pronta.</p>
-          <div class="actions">
-            <a class="btn-site primary" href="guia/index.html">Começar pelo guia</a>
-            <a class="btn-site" href="visualizador.html">Abrir o visualizador</a>
+    <figure class="hero-stage">
+      <figcaption class="sr-only">Demonstração interativa do ED Viz: escolha uma estrutura na barra lateral, execute o exemplo, avance os passos ou arraste a trilha de progresso.</figcaption>
+      <div class="demo-window" id="demo" data-demo-ready="false">
+        <aside class="demo-side" aria-label="Estruturas da demonstração">
+          <div class="demo-side-brand">
+            <svg class="brand-mark" width="20" height="20" aria-hidden="true"><use href="#hp-mark"></use></svg>
+            <span class="demo-side-name">ED Viz</span>
+            <span class="demo-side-tag">demo</span>
           </div>
-          <p class="note"><span>Sem instalação e sem conta.</span> <span class="note-count">5 estruturas · 16 exemplos executáveis</span></p>
-        </div>
-      </div>
-
-      <figure class="proof">
-        <div class="proof-frame">
-          <picture>
-            <source media="(max-width: 900px)" type="image/avif" srcset="docs/img/arvore-prova-mobile.avif 1x, docs/img/arvore-prova-mobile@2x.avif 2x">
-            <source media="(max-width: 900px)" type="image/webp" srcset="docs/img/arvore-prova-mobile.webp 1x, docs/img/arvore-prova-mobile@2x.webp 2x">
-            <source type="image/avif" srcset="docs/img/arvore-prova.avif 1x, docs/img/arvore-prova@2x.avif 2x">
-            <source type="image/webp" srcset="docs/img/arvore-prova.webp 1x, docs/img/arvore-prova@2x.webp 2x">
-            <img src="docs/img/arvore-prova.png" width="1070" height="420" alt="Visualizador aberto na busca de uma árvore binária: linha 53 destacada no código e o nó 70 em âmbar no desenho." fetchpriority="high" decoding="async">
-          </picture>
-        </div>
-        <div class="proof-step">
-          <span class="proof-op">Busca</span>
-          <p>No nó 70: 99 &gt; 70 — a busca segue para a direita.</p>
-          <span class="proof-count">passo 121/370</span>
-        </div>
-        <figcaption>
-          <span>Captura real · BST com 7 nós</span>
-          <a class="btn-site proof-cta" href="visualizador.html?exemplo=arvore-bst&amp;passo=121">Abrir este passo <span aria-hidden="true">→</span></a>
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <div class="section-label">
-        <h2>Como funciona</h2>
-        <span>ler → ver → escrever</span>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">01</span>
-          <h3>Leia o conceito</h3>
-          <p>O guia explica a estrutura, o custo das operações e os erros comuns — sem pular direto para o código.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">02</span>
-          <h3>Veja no passo a passo</h3>
-          <p>Abra um exemplo e acompanhe a linha em execução, os ponteiros e o desenho mudando juntos.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">03</span>
-          <h3>Escreva o seu</h3>
-          <p>Troque o exemplo pelo seu código, execute e veja onde ele para. O erro aparece na linha certa.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="passo">
-      <div class="section-label">
-        <h2>Um passo, por dentro</h2>
-        <span>exemplo · pilha-array.js</span>
-      </div>
-      <div class="demo-grid">
-        <div class="demo-copy">
-          <p>A miniatura usa o exemplo da pilha: a linha acesa, o topo mudando e a explicação andam juntos. Na ferramenta, isso acontece com o seu código — e você pode pausar, voltar e inspecionar.</p>
-          <a class="btn-site" href="visualizador.html?exemplo=pilha-array">Abrir o exemplo da pilha</a>
-          <p class="note">Push e pop em 6 linhas · o mesmo exemplo do guia</p>
-        </div>
-
-        <figure class="mini" id="miniDemo" aria-label="Miniatura do ED Viz: push e pop em uma pilha. O 30 entra por último no topo e sai primeiro.">
-          <div class="mini-head">
-            <span class="mini-title">exemplo · pilha-array.js</span>
-            <span class="mini-tag">LIFO</span>
-            <button type="button" class="mini-toggle" id="miniToggle" aria-label="Pausar animação" hidden>Pausar</button>
+          <div class="demo-side-label" id="demoTabsLabel">Estruturas</div>
+          <div class="demo-list" role="tablist" aria-labelledby="demoTabsLabel" aria-orientation="vertical">
+            <button type="button" class="demo-pick is-active" id="demoTab-arvore-busca" role="tab" aria-selected="true" aria-controls="demoPanel" tabindex="0" data-demo="arvore-busca">
+              <svg class="icon" aria-hidden="true"><use href="#hp-tree"></use></svg>
+              <span class="demo-pick-copy"><span class="demo-pick-name">Árvore binária</span><span class="demo-pick-sub">Busca por 40 na BST</span></span>
+            </button>
+            <button type="button" class="demo-pick" id="demoTab-pilha-array" role="tab" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-demo="pilha-array">
+              <svg class="icon" aria-hidden="true"><use href="#hp-stack"></use></svg>
+              <span class="demo-pick-copy"><span class="demo-pick-name">Pilha</span><span class="demo-pick-sub">push e pop no topo</span></span>
+            </button>
+            <button type="button" class="demo-pick" id="demoTab-fila-array" role="tab" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-demo="fila-array">
+              <svg class="icon" aria-hidden="true"><use href="#hp-queue"></use></svg>
+              <span class="demo-pick-copy"><span class="demo-pick-name">Fila</span><span class="demo-pick-sub">entra no fim, sai da frente</span></span>
+            </button>
+            <button type="button" class="demo-pick" id="demoTab-lista-encadeada" role="tab" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-demo="lista-encadeada">
+              <svg class="icon" aria-hidden="true"><use href="#hp-list"></use></svg>
+              <span class="demo-pick-copy"><span class="demo-pick-name">Lista encadeada</span><span class="demo-pick-sub">nós ligados por próximo</span></span>
+            </button>
+            <button type="button" class="demo-pick" id="demoTab-meu-array" role="tab" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-demo="meu-array">
+              <svg class="icon" aria-hidden="true"><use href="#hp-array"></use></svg>
+              <span class="demo-pick-copy"><span class="demo-pick-name">Array</span><span class="demo-pick-sub">tamanho controlado à mão</span></span>
+            </button>
           </div>
-          <div class="mini-body" aria-hidden="true">
-            <div class="mini-code">
-              <span class="mini-line" data-line="1"><span class="kw">const</span> pilha = [];</span>
-              <span class="mini-line" data-line="2">pilha.<span class="fn">push</span>(<span class="num">10</span>);</span>
-              <span class="mini-line" data-line="3">pilha.<span class="fn">push</span>(<span class="num">20</span>);</span>
-              <span class="mini-line is-current" data-line="4">pilha.<span class="fn">push</span>(<span class="num">30</span>);</span>
-              <span class="mini-line" data-line="5"><span class="fn">console</span>.<span class="fn">log</span>(pilha.<span class="fn">pop</span>()); <span class="com">// 30</span></span>
-              <span class="mini-line" data-line="6"><span class="fn">console</span>.<span class="fn">log</span>(pilha.<span class="fn">pop</span>()); <span class="com">// 20</span></span>
+          <div class="demo-side-foot">
+            <span>5 estruturas · 16 exemplos</span>
+            <span>roda no seu navegador</span>
+          </div>
+        </aside>
+
+        <div class="demo-main" id="demoPanel" role="tabpanel" aria-labelledby="demoTab-arvore-busca" tabindex="-1">
+          <div class="demo-topbar">
+            <div class="demo-file">
+              <svg class="icon" aria-hidden="true"><use href="#hp-file"></use></svg>
+              <span id="demoFileName">arvore-busca.js</span>
+              <span class="demo-state" id="demoState" data-state="prévia">prévia</span>
             </div>
-            <div class="mini-stack">
-              <span class="mini-stack-label top">topo</span>
-              <div class="mini-cells">
-                <div class="mini-cell is-on" data-value="10" style="--i:0">10</div>
-                <div class="mini-cell is-on" data-value="20" style="--i:1">20</div>
-                <div class="mini-cell is-on is-top" data-value="30" style="--i:2">30</div>
+            <div class="demo-top-actions">
+              <button class="demo-run" id="demoRun" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#hp-play"></use></svg>
+                <span>Executar</span>
+              </button>
+              <a class="demo-open" id="demoOpen" href="visualizador.html?exemplo=arvore-busca&amp;passo=26" aria-label="Abrir no Visualizador">
+                <span class="demo-open-long">Abrir no Visualizador</span>
+                <span class="demo-open-short">Abrir</span>
+                <svg class="icon" aria-hidden="true"><use href="#hp-arrow-up-right"></use></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <section class="demo-code" aria-label="Código do exemplo">
+              <div class="demo-code-head">
+                <span>JavaScript</span>
+                <span id="demoLineLabel">linha 24</span>
               </div>
-              <span class="mini-stack-label bottom">base</span>
+              <pre class="demo-code-view" id="demoCodeView" tabindex="0" aria-label="Código do exemplo com a linha em execução destacada"><code id="demoCode"></code></pre>
+            </section>
+
+            <section class="demo-viz" aria-label="Palco da estrutura">
+              <div class="demo-viz-head">
+                <span class="demo-viz-title" id="demoTitle">Árvore binária</span>
+                <span class="demo-viz-sub" id="demoSub">5 nós</span>
+              </div>
+              <div class="demo-mobile-code" role="group" aria-label="Linha atual do código">
+                <span class="demo-mobile-ln" id="demoMobileLn">24</span>
+                <code id="demoMobileCode"></code>
+              </div>
+              <div id="demoStructure" class="structure demo-structure"></div>
+              <div class="demo-explain" aria-live="polite">
+                <span class="demo-op" id="demoOp">Busca</span>
+                <span class="demo-text" id="demoText">No nó 50: 40 &lt; 50 — a busca segue para a esquerda.</span>
+              </div>
+              <div class="demo-transport" role="group" aria-label="Reprodução da demonstração">
+                <div class="demo-btns">
+                  <button type="button" class="demo-tbtn" id="demoFirst" aria-label="Primeiro passo" title="Primeiro passo"><svg class="icon" aria-hidden="true"><use href="#hp-first"></use></svg></button>
+                  <button type="button" class="demo-tbtn" id="demoPrev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="demo-tbtn demo-play" id="demoPlay" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false">
+                    <svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg>
+                    <svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg>
+                  </button>
+                  <button type="button" class="demo-tbtn" id="demoNext" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <button type="button" class="demo-tbtn" id="demoLast" aria-label="Último passo" title="Último passo"><svg class="icon" aria-hidden="true"><use href="#hp-last"></use></svg></button>
+                </div>
+                <div class="demo-timeline">
+                  <input id="demoSlider" type="range" min="0" max="38" value="25" step="1" aria-label="Progresso da execução">
+                </div>
+                <span class="demo-step" id="demoStep">26 / 39</span>
+                <select class="demo-speed" id="demoSpeed" aria-label="Velocidade de reprodução">
+                  <option value="0.5">0,5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="2">2×</option>
+                  <option value="4">4×</option>
+                </select>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="demo-noscript">Ative o JavaScript para usar a demonstração interativa. O <a href="visualizador.html">Visualizador</a> também precisa dele.</p></noscript>
+    </figure>
+  </section>
+
+  <section class="capabilities" id="como-funciona" aria-labelledby="capabilities-title">
+    <div class="site-wrap">
+      <h2 class="capabilities-title" id="capabilities-title" data-reveal="lines">
+        <span class="reveal-line"><span>O código roda.</span></span>
+        <span class="reveal-line"><span>O desenho acompanha.</span></span>
+      </h2>
+
+      <div class="feature-list">
+        <article class="feature">
+          <div class="feature-copy" data-reveal="copy">
+            <h3>O código roda de verdade.</h3>
+            <p>O ED Viz interpreta o seu JavaScript com um interpretador didático próprio — nada de simulação, instrumentação ou <code>eval</code>.</p>
+            <p>Cada linha executada, variável e chamada vira um passo real do trace. Se algo não é suportado, o erro aparece em português, na linha certa.</p>
+          </div>
+          <div class="feature-media fv-media-code" data-reveal="media" aria-hidden="true">
+            <div class="fv-editor">
+              <div class="fv-editor-head">
+                <span class="fv-editor-file"><svg class="fv-file-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-file"></use></svg>arvore-busca.js</span>
+                <span class="fv-editor-state"><span class="fv-dot"></span>executando</span>
+              </div>
+              <div class="fv-editor-body">
+                <div class="fv-line"><span class="fv-ln">18</span><span class="fv-lt"><span class="tok-kw">function</span> <span class="tok-fn">buscar</span>(no, alvo) {</span></div>
+                <div class="fv-line"><span class="fv-ln">19</span><span class="fv-lt">  <span class="tok-kw">let</span> atual = no;</span></div>
+                <div class="fv-line"><span class="fv-ln">20</span><span class="fv-lt"> </span></div>
+                <div class="fv-line"><span class="fv-ln">21</span><span class="fv-lt">  <span class="tok-ctrl">while</span> (atual !== <span class="tok-kw">null</span>) {</span></div>
+                <div class="fv-line"><span class="fv-ln">22</span><span class="fv-lt">    console.<span class="tok-fn">log</span>(<span class="tok-str">'Visitando'</span>, atual.valor);</span></div>
+                <div class="fv-line"><span class="fv-ln">23</span><span class="fv-lt"> </span></div>
+                <div class="fv-line"><span class="fv-ln">24</span><span class="fv-lt">    <span class="tok-ctrl">if</span> (atual.valor === alvo) {</span></div>
+                <div class="fv-line"><span class="fv-ln">25</span><span class="fv-lt">      <span class="tok-ctrl">return</span> atual;</span></div>
+                <div class="fv-line"><span class="fv-ln">26</span><span class="fv-lt">    }</span></div>
+                <div class="fv-line"><span class="fv-ln">27</span><span class="fv-lt"> </span></div>
+                <div class="fv-line"><span class="fv-ln">28</span><span class="fv-lt">    <span class="tok-ctrl">if</span> (alvo &lt; atual.valor) {</span></div>
+                <div class="fv-line is-current"><span class="fv-ln">29</span><span class="fv-lt">      atual = atual.esquerda;</span></div>
+                <div class="fv-line"><span class="fv-ln">30</span><span class="fv-lt">    } <span class="tok-ctrl">else</span> {</span></div>
+                <div class="fv-line"><span class="fv-ln">31</span><span class="fv-lt">      atual = atual.direita;</span></div>
+                <div class="fv-line"><span class="fv-ln">32</span><span class="fv-lt">    }</span></div>
+                <div class="fv-line"><span class="fv-ln">33</span><span class="fv-lt">  }</span></div>
+                <div class="fv-line"><span class="fv-ln">34</span><span class="fv-lt"> </span></div>
+                <div class="fv-line"><span class="fv-ln">35</span><span class="fv-lt">  <span class="tok-ctrl">return</span> <span class="tok-kw">null</span>;</span></div>
+                <div class="fv-line"><span class="fv-ln">36</span><span class="fv-lt">}</span></div>
+              </div>
+            </div>
+            <div class="fv-output">
+              <div class="fv-output-head"><span>Saída</span><span class="fv-output-src">console.log</span></div>
+              <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 50</div>
+              <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 30</div>
+              <div class="fv-output-line"><span class="fv-prompt"></span>Visitando 40</div>
+              <div class="fv-output-line is-final"><span class="fv-prompt"></span>Encontrado: 40<span class="fv-caret"></span></div>
             </div>
           </div>
-          <div class="mini-bar">
-            <span class="mini-op" id="miniOp">push</span>
-            <span class="mini-text" id="miniText">Topo = 30: o 30 foi o último a entrar.</span>
+        </article>
+
+        <article class="feature is-media-first">
+          <div class="feature-copy" data-reveal="copy">
+            <h3>O desenho nunca mente.</h3>
+            <p>Cada quadro é calculado a partir do estado real daquele passo. A linha em execução, os ponteiros e a estrutura mudam juntos.</p>
+            <p>Volte, avance, arraste a trilha ou dê zoom: o desenho continua fiel ao mesmo trace, sem animação de mentirinha.</p>
           </div>
-        </figure>
-      </div>
-    </section>
+          <div class="feature-media fv-media-steps" data-reveal="media" aria-hidden="true">
+            <div class="fv-steps">
+              <div class="fv-steps-head">
+                <span class="fv-steps-name">Pilha</span>
+                <span class="fv-steps-ops">push(20) · push(30) · pop()</span>
+              </div>
+              <div class="fv-frames">
+                <div class="fv-frame">
+                  <span class="fv-frame-tag">passo 4</span>
+                  <div class="fv-stack">
+                    <div class="fv-cell is-active"><span class="fv-idx">[1]</span><span class="fv-val">20</span><span class="fv-top">← topo</span></div>
+                    <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                  </div>
+                  <p class="fv-caption">20 entrou</p>
+                </div>
+                <div class="fv-frame">
+                  <span class="fv-frame-tag">passo 5</span>
+                  <div class="fv-stack">
+                    <div class="fv-cell is-active"><span class="fv-idx">[2]</span><span class="fv-val">30</span><span class="fv-top">← topo</span></div>
+                    <div class="fv-cell"><span class="fv-idx">[1]</span><span class="fv-val">20</span></div>
+                    <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                  </div>
+                  <p class="fv-caption">30 entrou</p>
+                </div>
+                <div class="fv-frame">
+                  <span class="fv-frame-tag">passo 8</span>
+                  <div class="fv-stack">
+                    <div class="fv-cell is-ghost"><span class="fv-val">30 saiu</span></div>
+                    <div class="fv-cell is-active"><span class="fv-idx">[1]</span><span class="fv-val">20</span><span class="fv-top">← topo</span></div>
+                    <div class="fv-cell"><span class="fv-idx">[0]</span><span class="fv-val">10</span></div>
+                  </div>
+                  <p class="fv-caption">topo voltou a 20</p>
+                </div>
+              </div>
+              <div class="fv-transport">
+                <div class="fv-tbtns">
+                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-first"></use></svg></span>
+                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-prev"></use></svg></span>
+                  <span class="fv-tbtn fv-tplay"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-play"></use></svg></span>
+                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-next"></use></svg></span>
+                  <span class="fv-tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hp-last"></use></svg></span>
+                </div>
+                <div class="fv-track">
+                  <span class="fv-track-fill" style="--p: 77.78%"></span>
+                  <span class="fv-track-dot" style="--p: 33.33%"></span>
+                  <span class="fv-track-dot" style="--p: 44.44%"></span>
+                  <span class="fv-track-dot is-current" style="--p: 77.78%"></span>
+                </div>
+                <span class="fv-tstep">8 / 10</span>
+                <span class="fv-tspeed">1×</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-    <section class="section">
-      <div class="section-label">
-        <h2>Estruturas</h2>
-        <span>5 estruturas</span>
-      </div>
-      <ul class="rows">
-        <li>
-          <a class="row" href="guia/array.html">
-            <span class="row-index">01</span>
-            <span>
-              <span class="row-name">Array <span class="row-tag">comece aqui</span></span>
-              <span class="row-desc">Posições indexadas em memória contígua. Acesso O(1); inserir no meio desloca os vizinhos.</span>
-            </span>
-            <span class="row-meta">1 exemplo</span>
-            <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="guia/pilha.html">
-            <span class="row-index">02</span>
-            <span>
-              <span class="row-name">Pilha</span>
-              <span class="row-desc">LIFO: o último que entra é o primeiro que sai. Tudo acontece no topo.</span>
-            </span>
-            <span class="row-meta">2 exemplos</span>
-            <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="guia/fila.html">
-            <span class="row-index">03</span>
-            <span>
-              <span class="row-name">Fila</span>
-              <span class="row-desc">FIFO: entra no fim, sai da frente. Com índices, a janela viva evita o shift.</span>
-            </span>
-            <span class="row-meta">4 exemplos</span>
-            <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="guia/lista-encadeada.html">
-            <span class="row-index">04</span>
-            <span>
-              <span class="row-name">Lista encadeada</span>
-              <span class="row-desc">Nós ligados por referências. Inserir no início é O(1); chegar ao meio exige caminhar.</span>
-            </span>
-            <span class="row-meta">3 exemplos</span>
-            <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="guia/arvore-binaria.html">
-            <span class="row-index">05</span>
-            <span>
-              <span class="row-name">Árvore binária</span>
-              <span class="row-desc">Até dois filhos por nó. Na BST, a comparação descarta um lado inteiro do caminho.</span>
-            </span>
-            <span class="row-meta">6 exemplos</span>
-            <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </a>
-        </li>
-      </ul>
-    </section>
+        <article class="feature">
+          <div class="feature-copy" data-reveal="copy">
+            <h3>Cinco estruturas, detectadas sozinhas.</h3>
+            <p>Pilha, fila, lista, árvore binária e array são reconhecidos pelos nomes e formas que você já escreve na faculdade — sem anotações.</p>
+            <p>São 16 exemplos executáveis, do primeiro <code>push</code> à remoção em árvore, para estudar ou projetar na aula.</p>
+          </div>
+          <div class="feature-media fv-media-collection" data-reveal="media" aria-hidden="true">
+            <div class="fv-collection">
+              <div class="fv-piece fv-piece-array">
+                <div class="fv-array-row">
+                  <span class="fv-acell">10</span><span class="fv-acell">20</span><span class="fv-acell is-active">30</span><span class="fv-acell">40</span><span class="fv-acell">50</span>
+                </div>
+                <div class="fv-array-index"><span>0</span><span>1</span><span class="is-active">2</span><span>3</span><span>4</span></div>
+                <div class="fv-piece-meta"><span class="fv-piece-name">Array</span><span class="fv-piece-note">índice 2</span></div>
+              </div>
+              <div class="fv-piece fv-piece-stack">
+                <div class="fv-mini-stack">
+                  <span class="fv-mcell is-active"><span class="fv-midx">2</span>30</span>
+                  <span class="fv-mcell"><span class="fv-midx">1</span>20</span>
+                  <span class="fv-mcell"><span class="fv-midx">0</span>10</span>
+                </div>
+                <div class="fv-piece-meta"><span class="fv-piece-name">Pilha</span><span class="fv-piece-note">topo 30</span></div>
+              </div>
+              <div class="fv-piece fv-piece-queue">
+                <div class="fv-queue-row">
+                  <span class="fv-qcell is-active">A</span><span class="fv-qcell">B</span><span class="fv-qcell">C</span>
+                </div>
+                <div class="fv-queue-ends"><span class="is-active">frente</span><span>fim</span></div>
+                <div class="fv-piece-meta"><span class="fv-piece-name">Fila</span><span class="fv-piece-note">3 itens</span></div>
+              </div>
+              <div class="fv-piece fv-piece-list">
+                <div class="fv-mini-list">
+                  <span class="fv-lnode is-active"><span class="fv-lval">10</span><span class="fv-lptr"><i></i></span></span>
+                  <svg viewBox="0 0 24 10" class="fv-larrow"><path d="M1 5h20M17 1.5 20.5 5 17 8.5"/></svg>
+                  <span class="fv-lnode"><span class="fv-lval">20</span><span class="fv-lptr"><i></i></span></span>
+                  <svg viewBox="0 0 24 10" class="fv-larrow"><path d="M1 5h20M17 1.5 20.5 5 17 8.5"/></svg>
+                  <span class="fv-lnode"><span class="fv-lval">30</span><span class="fv-lptr"><i></i></span></span>
+                  <span class="fv-null">null</span>
+                </div>
+                <div class="fv-piece-meta"><span class="fv-piece-name">Lista encadeada</span><span class="fv-piece-note">3 nós</span></div>
+              </div>
+              <div class="fv-piece fv-piece-tree">
+                <svg class="fv-mini-tree" viewBox="0 0 176 114">
+                  <path class="fv-tedge is-active" d="M88 22 46 60M46 60l24 40"/>
+                  <path class="fv-tedge" d="M88 22l42 38M46 60l-24 40"/>
+                  <circle class="fv-tnode is-active" cx="88" cy="22" r="15"/>
+                  <circle class="fv-tnode is-active" cx="46" cy="60" r="13.5"/>
+                  <circle class="fv-tnode" cx="130" cy="60" r="13.5"/>
+                  <circle class="fv-tnode" cx="22" cy="100" r="11"/>
+                  <circle class="fv-tnode is-active" cx="70" cy="100" r="11"/>
+                  <text class="is-active" x="88" y="25.5">50</text>
+                  <text class="is-active" x="46" y="63.5">30</text>
+                  <text x="130" y="63.5">70</text>
+                  <text x="22" y="103.5">20</text>
+                  <text class="is-active" x="70" y="103.5">40</text>
+                </svg>
+                <div class="fv-piece-meta"><span class="fv-piece-name">Árvore binária</span><span class="fv-piece-note">busca por 40</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
 
-    <section class="section">
-      <div class="section-label">
-        <h2>Por que não é só uma animação</h2>
+        <article class="feature is-media-first" id="sala">
+          <div class="feature-copy" data-reveal="copy">
+            <h3>Feito para explicar. E para a sala de aula.</h3>
+            <p>A legenda de cada passo diz o que acabou de acontecer em linguagem direta, sem esconder a linha que causou a mudança.</p>
+            <p>Reprodução pelo teclado, zoom e desenho legível de longe: funciona no estudo sozinho e na projeção para a turma.</p>
+          </div>
+          <div class="feature-media fv-media-lesson" data-reveal="media" aria-hidden="true">
+            <div class="fv-classroom">
+              <div class="fv-stage">
+                <div class="fv-stage-head">
+                  <span class="fv-stage-title">Árvore binária</span>
+                  <span class="fv-stage-sub">5 nós</span>
+                  <span class="fv-stage-zoom">
+                    <span class="fv-zbtn fv-zminus"></span>
+                    <span class="fv-zval">100%</span>
+                    <span class="fv-zbtn fv-zplus"></span>
+                  </span>
+                </div>
+                <div class="fv-stage-canvas">
+                  <svg class="fv-stage-tree" viewBox="0 0 220 148">
+                    <path class="fv-sedge" d="M102 28 52 78M102 28l56 50M52 78 26 118M52 78l28 40"/>
+                    <circle class="fv-snode is-active" cx="102" cy="28" r="18"/>
+                    <circle class="fv-snode" cx="52" cy="78" r="15"/>
+                    <circle class="fv-snode" cx="158" cy="78" r="15"/>
+                    <circle class="fv-snode" cx="26" cy="118" r="12"/>
+                    <circle class="fv-snode" cx="80" cy="118" r="12"/>
+                    <text class="is-active" x="102" y="32">50</text>
+                    <text x="52" y="82">30</text>
+                    <text x="158" y="82">70</text>
+                    <text x="26" y="122">20</text>
+                    <text x="80" y="122">40</text>
+                    <path class="fv-sleader" d="M124 28h6"/>
+                    <text class="fv-slabel" x="134" y="28">atual</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="fv-lesson">
+                <div class="fv-lesson-head">
+                  <span class="fv-lesson-label">Legenda do passo</span>
+                  <span class="fv-lesson-step">26 / 39</span>
+                </div>
+                <p class="fv-lesson-text"><span class="fv-lesson-op">Busca</span> No nó 50: 40 &lt; 50 — a busca segue para a esquerda.</p>
+                <div class="fv-keys">
+                  <div class="fv-key-row"><kbd>Espaço</kbd><span>reproduzir e pausar</span></div>
+                  <div class="fv-key-row"><kbd>←</kbd><kbd>→</kbd><span>passo a passo</span></div>
+                  <div class="fv-key-row"><kbd>Home</kbd><kbd>End</kbd><span>primeiro e último</span></div>
+                  <div class="fv-key-row"><kbd>F10</kbd><span>depuração linha a linha</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="points">
-        <div class="point">
-          <h3>Interpretador próprio</h3>
-          <p>O código roda em um subconjunto didático de JavaScript, com mensagens de erro em português e limites de laço e recursão.</p>
-        </div>
-        <div class="point">
-          <h3>Histórico completo antes do desenho</h3>
-          <p>O passo a passo é gravado de verdade. Voltar, avançar, dar zoom ou redimensionar nunca mudam o que aconteceu.</p>
-        </div>
-        <div class="point">
-          <h3>Serve à sala e ao estudo</h3>
-          <p>Playback por teclado, zoom e pan para projetar; o código do aluno fica no navegador, por aba.</p>
-        </div>
+    </div>
+  </section>
+
+  <section class="index-section" id="estruturas" aria-labelledby="estruturas-titulo">
+    <div class="site-wrap">
+      <div class="index-head">
+        <h2 id="estruturas-titulo" data-reveal="lines">
+          <span class="reveal-line"><span>Cinco estruturas.</span></span>
+          <span class="reveal-line"><span>Dezesseis exemplos.</span></span>
+        </h2>
+        <p data-reveal="lead">Cada bloco abre um exemplo executável no Visualizador. Comece pela pilha, o exemplo mais curto, e siga até a árvore.</p>
       </div>
-    </section>
+      <ol class="estruturas" role="list">
+        <li class="estrutura-item estrutura-item-larga" data-reveal="card">
+          <a class="estrutura-link" href="visualizador.html?exemplo=meu-array">
+            <div class="estrutura-art" aria-hidden="true">
+              <svg viewBox="0 0 360 170" focusable="false">
+                <rect class="ea-cell" x="45" y="54" width="270" height="46" rx="5"/>
+                <path class="ea-divider" d="M99 54v46M153 54v46M207 54v46M261 54v46"/>
+                <rect class="ea-cell ea-active" x="153" y="54" width="54" height="46"/>
+                <text class="ea-label ea-label-active" x="180" y="27" text-anchor="middle">O(1)</text>
+                <path class="ea-edge ea-edge-active" d="M180 32v16M176.5 44.5 180 48l3.5-3.5"/>
+                <text class="ea-value" x="72" y="82">10</text>
+                <text class="ea-value" x="126" y="82">20</text>
+                <text class="ea-value ea-value-active" x="180" y="82">30</text>
+                <text class="ea-value" x="234" y="82">40</text>
+                <text class="ea-value" x="288" y="82">50</text>
+                <text class="ea-index" x="72" y="120">0</text>
+                <text class="ea-index" x="126" y="120">1</text>
+                <text class="ea-index ea-index-active" x="180" y="120">2</text>
+                <text class="ea-index" x="234" y="120">3</text>
+                <text class="ea-index" x="288" y="120">4</text>
+                <path class="ea-bracket" d="M45 131v5h270v-5"/>
+                <text class="ea-label" x="180" y="152" text-anchor="middle">MEMÓRIA CONTÍGUA</text>
+              </svg>
+            </div>
+            <div class="estrutura-info">
+              <div class="estrutura-top">
+                <span class="estrutura-num">01</span>
+                <span class="estrutura-meta">1 exemplo · O(1) por índice</span>
+              </div>
+              <div class="estrutura-title">
+                <h3 class="estrutura-nome">Array</h3>
+                <svg class="estrutura-go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="estrutura-go-shaft" d="M3.5 8h9"/><path class="estrutura-go-head" d="M8.5 4l4 4-4 4"/></svg>
+              </div>
+              <p class="estrutura-desc">Valores lado a lado em memória contígua, cada um com um índice. Ler por índice é O(1); inserir no meio desloca os vizinhos.</p>
+            </div>
+          </a>
+        </li>
+        <li class="estrutura-item" data-reveal="card">
+          <a class="estrutura-link" href="visualizador.html?exemplo=pilha-array">
+            <div class="estrutura-art" aria-hidden="true">
+              <svg viewBox="0 0 360 170" focusable="false">
+                <rect class="ea-cell" x="92" y="99" width="128" height="34" rx="4"/>
+                <rect class="ea-cell" x="92" y="61" width="128" height="34" rx="4"/>
+                <rect class="ea-cell ea-active" x="92" y="23" width="128" height="34" rx="4"/>
+                <text class="ea-index ea-index-left" x="102" y="121">0</text>
+                <text class="ea-value" x="156" y="121">10</text>
+                <text class="ea-index ea-index-left" x="102" y="83">1</text>
+                <text class="ea-value" x="156" y="83">20</text>
+                <text class="ea-index ea-index-left" x="102" y="45">2</text>
+                <text class="ea-value ea-value-active" x="156" y="45">30</text>
+                <path class="ea-edge ea-edge-active" d="M246 40h-20M231 36l-5 4 5 4"/>
+                <text class="ea-label ea-label-active" x="252" y="44">TOPO</text>
+              </svg>
+            </div>
+            <div class="estrutura-info">
+              <div class="estrutura-top">
+                <span class="estrutura-num">02</span>
+                <span class="estrutura-start">comece aqui</span>
+                <span class="estrutura-meta">2 exemplos · LIFO</span>
+              </div>
+              <div class="estrutura-title">
+                <h3 class="estrutura-nome">Pilha</h3>
+                <svg class="estrutura-go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="estrutura-go-shaft" d="M3.5 8h9"/><path class="estrutura-go-head" d="M8.5 4l4 4-4 4"/></svg>
+              </div>
+              <p class="estrutura-desc">LIFO: o último que entra é o primeiro que sai. Empilhar e desempilhar acontecem sempre no topo.</p>
+            </div>
+          </a>
+        </li>
+        <li class="estrutura-item" data-reveal="card">
+          <a class="estrutura-link" href="visualizador.html?exemplo=fila-array">
+            <div class="estrutura-art" aria-hidden="true">
+              <svg viewBox="0 0 360 170" focusable="false">
+                <rect class="ea-cell ea-active" x="52" y="64" width="80" height="46" rx="4"/>
+                <rect class="ea-cell" x="140" y="64" width="80" height="46" rx="4"/>
+                <rect class="ea-cell" x="228" y="64" width="80" height="46" rx="4"/>
+                <text class="ea-value ea-value-active" x="92" y="92">Ana</text>
+                <text class="ea-value" x="180" y="92">Bruno</text>
+                <text class="ea-value" x="268" y="92">Carla</text>
+                <text class="ea-label ea-label-active" x="92" y="32" text-anchor="middle">FRENTE</text>
+                <path class="ea-edge ea-edge-active" d="M92 39v20M88.5 55 92 59l3.5-4"/>
+                <text class="ea-label" x="268" y="32" text-anchor="middle">FIM</text>
+                <path class="ea-edge" d="M268 39v20M264.5 55 268 59l3.5-4"/>
+                <text class="ea-index ea-index-active" x="92" y="130">0</text>
+                <text class="ea-index" x="180" y="130">1</text>
+                <text class="ea-index" x="268" y="130">2</text>
+              </svg>
+            </div>
+            <div class="estrutura-info">
+              <div class="estrutura-top">
+                <span class="estrutura-num">03</span>
+                <span class="estrutura-meta">4 exemplos · FIFO</span>
+              </div>
+              <div class="estrutura-title">
+                <h3 class="estrutura-nome">Fila</h3>
+                <svg class="estrutura-go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="estrutura-go-shaft" d="M3.5 8h9"/><path class="estrutura-go-head" d="M8.5 4l4 4-4 4"/></svg>
+              </div>
+              <p class="estrutura-desc">FIFO: o primeiro que entra é o primeiro que sai. Entra no fim e atende na frente; com índices, remover a frente não desloca os vizinhos.</p>
+            </div>
+          </a>
+        </li>
+        <li class="estrutura-item" data-reveal="card">
+          <a class="estrutura-link" href="visualizador.html?exemplo=lista-encadeada">
+            <div class="estrutura-art" aria-hidden="true">
+              <svg viewBox="0 0 360 170" focusable="false">
+                <text class="ea-label" x="59" y="29" text-anchor="middle">INÍCIO</text>
+                <path class="ea-edge" d="M59 35v16M55.5 47 59 51l3.5-4"/>
+                <rect class="ea-cell ea-active" x="34" y="58" width="76" height="44" rx="4"/>
+                <rect class="ea-cell" x="132" y="58" width="76" height="44" rx="4"/>
+                <rect class="ea-cell" x="230" y="58" width="76" height="44" rx="4"/>
+                <path class="ea-divider ea-divider-active" d="M84 58v44"/>
+                <path class="ea-divider" d="M182 58v44M280 58v44"/>
+                <text class="ea-value ea-value-active" x="59" y="85">10</text>
+                <text class="ea-value" x="157" y="85">20</text>
+                <text class="ea-value" x="255" y="85">30</text>
+                <circle class="ea-dot ea-dot-active" cx="97" cy="80" r="2.6"/>
+                <circle class="ea-dot" cx="195" cy="80" r="2.6"/>
+                <circle class="ea-dot" cx="293" cy="80" r="2.6"/>
+                <path class="ea-edge ea-edge-active" d="M114 80h15M125 76.5 129 80 125 83.5"/>
+                <path class="ea-edge" d="M212 80h15M223 76.5 227 80 223 83.5"/>
+                <path class="ea-edge" d="M310 80h15M321 76.5 325 80 321 83.5"/>
+                <text class="ea-null" x="331" y="84">null</text>
+                <text class="ea-label ea-label-part" x="59" y="130" text-anchor="middle">VALOR</text>
+                <text class="ea-label ea-label-part" x="104" y="130" text-anchor="middle">PRÓXIMO</text>
+              </svg>
+            </div>
+            <div class="estrutura-info">
+              <div class="estrutura-top">
+                <span class="estrutura-num">04</span>
+                <span class="estrutura-meta">3 exemplos · nós e ponteiros</span>
+              </div>
+              <div class="estrutura-title">
+                <h3 class="estrutura-nome">Lista encadeada</h3>
+                <svg class="estrutura-go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="estrutura-go-shaft" d="M3.5 8h9"/><path class="estrutura-go-head" d="M8.5 4l4 4-4 4"/></svg>
+              </div>
+              <p class="estrutura-desc">Cada nó guarda um valor e a referência do próximo. Inserir no início é O(1); chegar ao meio exige percorrer os nós.</p>
+            </div>
+          </a>
+        </li>
+        <li class="estrutura-item" data-reveal="card">
+          <a class="estrutura-link" href="visualizador.html?exemplo=arvore-bst">
+            <div class="estrutura-art" aria-hidden="true">
+              <svg viewBox="0 0 360 170" focusable="false">
+                <path class="ea-edge ea-edge-active" d="M165 43.5 C158 60 138 66 122 77"/>
+                <path class="ea-edge" d="M195 43.5 C202 60 222 66 238 77"/>
+                <path class="ea-edge" d="M96 102 C91 115 82 121 72 130"/>
+                <path class="ea-edge ea-edge-active" d="M120 102 C125 115 134 121 144 130"/>
+                <circle class="ea-cell ea-active" cx="180" cy="32" r="19"/>
+                <circle class="ea-cell ea-active" cx="108" cy="88" r="18"/>
+                <circle class="ea-cell" cx="252" cy="88" r="18"/>
+                <circle class="ea-cell" cx="62" cy="142" r="16"/>
+                <circle class="ea-cell ea-active" cx="154" cy="142" r="16"/>
+                <text class="ea-label" x="151" y="36" text-anchor="end">RAIZ</text>
+                <path class="ea-edge" d="M155 32h5"/>
+                <text class="ea-label ea-label-active" x="179" y="145.5">ALVO</text>
+                <path class="ea-edge ea-edge-active" d="M171 142h4"/>
+                <text class="ea-value ea-value-active" x="180" y="36.5">50</text>
+                <text class="ea-value ea-value-active" x="108" y="92.5">30</text>
+                <text class="ea-value" x="252" y="92.5">70</text>
+                <text class="ea-value" x="62" y="146.5">20</text>
+                <text class="ea-value ea-value-active" x="154" y="146.5">40</text>
+              </svg>
+            </div>
+            <div class="estrutura-info">
+              <div class="estrutura-top">
+                <span class="estrutura-num">05</span>
+                <span class="estrutura-meta">6 exemplos · BST e simples</span>
+              </div>
+              <div class="estrutura-title">
+                <h3 class="estrutura-nome">Árvore binária</h3>
+                <svg class="estrutura-go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="estrutura-go-shaft" d="M3.5 8h9"/><path class="estrutura-go-head" d="M8.5 4l4 4-4 4"/></svg>
+              </div>
+              <p class="estrutura-desc">Cada nó tem até dois filhos. Na árvore de busca (BST), cada comparação descarta um lado inteiro do caminho.</p>
+            </div>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-    <section class="closing">
-      <p>Já sabe o que quer testar? Abra o visualizador e rode o seu código.</p>
-      <a class="btn-site closing-cta" href="visualizador.html">Escrever meu código <span aria-hidden="true">→</span></a>
-    </section>
-
-  </div>
+  <section class="closing" id="comecar" aria-labelledby="closing-title">
+    <div class="site-wrap closing-inner" data-reveal="closing">
+      <img class="closing-mark" src="favicon.svg" width="96" height="96" alt="" loading="lazy">
+      <h2 id="closing-title"><span class="reveal-line"><span>Entenda a estrutura de vez.</span></span></h2>
+      <div class="closing-actions">
+        <a class="pill pill-primary" href="visualizador.html?exemplo=pilha-array">
+          <svg class="icon" aria-hidden="true"><use href="#hp-play"></use></svg>
+          <span>Abrir o Visualizador</span>
+        </a>
+        <a class="pill pill-outline" href="#estruturas">Ver os 16 exemplos</a>
+      </div>
+      <a class="closing-link" href="#como-funciona">
+        <svg class="icon" aria-hidden="true"><use href="#hp-book"></use></svg>
+        <span>Como o interpretador funciona</span>
+      </a>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="site-wrap">
-    <p>ED Viz · Visualizador de Estruturas de Dados</p>
-    <p><a href="guia/index.html">Guia</a> · <a href="visualizador.html">Visualizador</a></p>
+<footer class="site-footer" id="sobre">
+  <div class="site-wrap footer-grid" data-reveal="footer">
+    <div class="footer-brand-col">
+      <a class="site-brand" href="index.html" aria-label="ED Viz — página inicial">
+        <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#hp-mark"></use></svg>
+        <span>ED Viz</span>
+      </a>
+      <p>Visualizador de Estruturas de Dados. Código aberto, roda no navegador.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Produto</h2>
+      <a href="visualizador.html">Abrir o Visualizador</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#estruturas">Exemplos</a>
+    </div>
+    <div class="footer-col">
+      <h2>Estruturas</h2>
+      <a href="visualizador.html?exemplo=pilha-array">Pilha</a>
+      <a href="visualizador.html?exemplo=fila-array">Fila</a>
+      <a href="visualizador.html?exemplo=lista-encadeada">Lista encadeada</a>
+      <a href="visualizador.html?exemplo=arvore-bst">Árvore binária</a>
+      <a href="visualizador.html?exemplo=meu-array">Array</a>
+    </div>
+    <div class="footer-col">
+      <h2>Aprender</h2>
+      <a href="#sala">Para a sala de aula</a>
+      <a href="visualizador.html?exemplo=arvore-busca">Busca em árvore</a>
+      <a href="visualizador.html?exemplo=fila-indices">Fila com índices</a>
+    </div>
+    <div class="footer-col">
+      <h2>Projeto</h2>
+      <a href="https://github.com/ThiagoM22/ProjetoEstruturaDeDados" rel="noopener">Repositório</a>
+      <a href="https://github.com/ThiagoM22/ProjetoEstruturaDeDados/blob/main/LICENSE" rel="noopener">Licença MIT</a>
+    </div>
+  </div>
+  <div class="site-wrap footer-base" data-reveal="footer-base">
+    <p>ED Viz · feito para aprender Estruturas de Dados.</p>
+    <span>Sem conta. Sem instalação. O código fica no seu navegador.</span>
   </div>
 </footer>
 

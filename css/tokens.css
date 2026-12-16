@@ -276,5 +276,6 @@
   --ds-radius-sm: 6px;
   --ds-radius-md: 8px;
   --ds-radius-lg: 10px;
+  --ds-radius-xl: 12px;   /* janela de desktop: único raio acima de 10px */
   --ds-radius-full: 9999px;
 }
