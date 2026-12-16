@@ -1,7 +1,7 @@
 /* ==========================================================================
    ED Viz — Geist local
-   Usado pelo UI Kit e, desde a Etapa 4B, pelo Visualizador.
-   CSP de produção: font-src 'self' (ver vercel.json).
+   Usado pela Landing, pelo Guia, pelo UI Kit e, desde a Etapa 4B, pelo
+   Visualizador. CSP de produção: font-src 'self' (ver vercel.json).
    ========================================================================== */
 
 @font-face {

@@ -1,0 +1,109 @@
+{
+  "fontLoading": {
+    "documentFontsStatus": "loaded",
+    "checks": {
+      "Geist 16px": true,
+      "Geist 600 16px": true,
+      "Geist Mono 16px": true,
+      "Geist Mono 500 16px": true,
+      "Geist PT-BR glyphs": true,
+      "Geist Mono PT-BR glyphs": true
+    },
+    "responses": [
+      {
+        "file": "Geist-Variable.woff2",
+        "status": 200,
+        "contentType": "font/woff2"
+      },
+      {
+        "file": "GeistMono-Variable.woff2",
+        "status": 200,
+        "contentType": "font/woff2"
+      }
+    ],
+    "externalRequests": 0
+  },
+  "csp": {
+    "validated": true,
+    "fontSrc": "'self'",
+    "notes": "UI Kit servido com o mesmo CSP de vercel.json; nenhuma fonte externa foi solicitada."
+  },
+  "computedStyles": {
+    "bodyFont": "Geist, \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+    "monoFont": "\"Geist Mono\", \"JetBrains Mono\", \"Cascadia Code\", Consolas, \"Fira Code\", \"Courier New\", monospace",
+    "primary": {
+      "background": "rgb(53, 184, 200)",
+      "color": "rgb(9, 9, 13)",
+      "border": "transparent",
+      "radius": "6px",
+      "height": 36
+    },
+    "secondary": {
+      "background": "rgb(17, 17, 24)",
+      "color": "rgb(231, 229, 237)",
+      "border": "transparent",
+      "radius": "6px",
+      "height": 36
+    },
+    "ghost": {
+      "background": "transparent",
+      "color": "rgb(150, 150, 165)",
+      "border": "transparent",
+      "height": 36
+    },
+    "danger": {
+      "background": "transparent",
+      "color": "rgb(240, 116, 130)",
+      "border": "transparent",
+      "height": 36
+    },
+    "sizes": {
+      "sm": { "height": 30, "fontSize": "12px" },
+      "md": { "height": 36, "fontSize": "13px" },
+      "lg": { "height": 44, "fontSize": "14px" },
+      "icon": { "width": 36, "height": 36 }
+    },
+    "focus": {
+      "outline": "rgb(101, 212, 223) solid 2px",
+      "offset": "2px",
+      "keyboardVerified": true
+    },
+    "radiusTokens": {
+      "xs": "4px",
+      "sm": "6px",
+      "md": "8px",
+      "lg": "10px",
+      "full": "9999px"
+    }
+  },
+  "contrast": [
+    { "state": "primary repouso", "fg": "#09090D", "bg": "#35B8C8", "ratio": "8.37:1" },
+    { "state": "primary hover", "fg": "#09090D", "bg": "#65D4DF", "ratio": "11.39:1" },
+    { "state": "primary active", "fg": "#09090D", "bg": "#249DAC", "ratio": "6.15:1" },
+    { "state": "secondary repouso", "fg": "#E7E5ED", "bg": "#111118", "ratio": "15.06:1" },
+    { "state": "secondary hover", "fg": "#E7E5ED", "bg": "#15151D", "ratio": "14.55:1" },
+    { "state": "secondary active", "fg": "#E7E5ED", "bg": "#1E1E29", "ratio": "13.22:1" },
+    { "state": "ghost repouso", "fg": "#9696A5", "bg": "#09090D", "ratio": "6.82:1" },
+    { "state": "ghost hover", "fg": "#E7E5ED", "bg": "#15151D", "ratio": "14.55:1" },
+    { "state": "danger repouso", "fg": "#F07482", "bg": "#09090D", "ratio": "7.12:1" },
+    { "state": "danger hover", "fg": "#F58C98", "bg": "#411F29", "ratio": "6.26:1" }
+  ],
+  "overflow": {
+    "1440": 0,
+    "1024": 0,
+    "768": 0,
+    "390": 0,
+    "320": 14,
+    "note": "320px não é coberto pela suíte atual; o overflow está no chrome de navegação horizontal, fora dos componentes revisados."
+  },
+  "productRegression": {
+    "landing": {
+      "status": "idêntico ao baseline",
+      "sha256": "FEAD469817008E19C3C46B1DD5E11F0F44F3E368F1C781EEB97E57E0E96658B8"
+    },
+    "visualizadorInicial": {
+      "status": "idêntico ao baseline",
+      "sha256": "59D73F4F346D8E3B5DCE2D583659EC3200A5A23D2CDB10A2AA987CDF25E1AB02"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "fonts": {
+    "status": "loaded",
+    "checks": {
+      "Geist 16px": true,
+      "Geist 600 16px": true,
+      "Geist Mono 16px": true,
+      "Geist Mono 500 16px": true
+    },
+    "responses": [
+      { "file": "Geist-Variable.woff2", "status": 200, "contentType": "font/woff2" },
+      { "file": "GeistMono-Variable.woff2", "status": 200, "contentType": "font/woff2" }
+    ],
+    "externalRequests": 0,
+    "csp": "font-src 'self'"
+  },
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "overflow": {
+    "1440": 0,
+    "1024": 0,
+    "768": 0,
+    "390": 0,
+    "320": 0
+  },
+  "computed": {
+    "bodyFont": "Geist, \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+    "heroFontSize1440": "69.984px",
+    "heroLineCount1440": 3,
+    "heroLineCount390": 3,
+    "primaryButton": {
+      "background": "rgb(53, 184, 200)",
+      "color": "rgb(9, 9, 13)",
+      "radius": "6px",
+      "height": 44
+    },
+    "secondaryButton": {
+      "background": "rgb(17, 17, 24)",
+      "borderWidth": "0px",
+      "height": 44
+    },
+    "stage": {
+      "borderRadius": "10px",
+      "boxShadow": "none"
+    },
+    "cardRadius": "8px"
+  },
+  "contrast": [
+    { "pair": "texto principal sobre canvas", "fg": "#E7E5ED", "bg": "#09090D", "ratio": "15.93:1" },
+    { "pair": "texto secundário sobre canvas", "fg": "#C4C3CF", "bg": "#09090D", "ratio": "11.41:1" },
+    { "pair": "texto muted sobre canvas", "fg": "#9696A5", "bg": "#09090D", "ratio": "6.82:1" },
+    { "pair": "Ocean 400 sobre canvas", "fg": "#35B8C8", "bg": "#09090D", "ratio": "8.37:1" },
+    { "pair": "texto do CTA primário", "fg": "#09090D", "bg": "#35B8C8", "ratio": "8.37:1" },
+    { "pair": "texto do CTA secundário", "fg": "#E7E5ED", "bg": "#111118", "ratio": "15.06:1" },
+    { "pair": "texto muted sobre superfície", "fg": "#9696A5", "bg": "#0D0D12", "ratio": "6.65:1" }
+  ],
+  "keyboard": {
+    "navFocus": "2px solid rgb(101, 212, 223), offset 2px",
+    "buttonFocus": "2px solid rgb(101, 212, 223), offset 2px",
+    "cardFocus": "2px solid rgb(101, 212, 223), offset 2px"
+  },
+  "regressions": {
+    "guia": {
+      "status": "idêntico ao baseline",
+      "sha256": "5903E80FBBDFC6FF7B9CAC8482B0343683061FFEEEE5FA91DD1D5B08FC230C4C"
+    },
+    "visualizador": {
+      "status": "idêntico ao baseline",
+      "sha256": "59D73F4F346D8E3B5DCE2D583659EC3200A5A23D2CDB10A2AA987CDF25E1AB02"
+    }
+  },
+  "detector": {
+    "total": 33,
+    "warnings": 14,
+    "advisories": 19,
+    "note": "As ocorrências restantes são principalmente DESIGN.md ainda em âmbar/Segoe, Geist (exigido pelo brief), grid técnico do produto e painéis edge-to-edge intencionais."
+  }
+}

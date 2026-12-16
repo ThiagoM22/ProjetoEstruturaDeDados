@@ -1,0 +1,129 @@
+{
+  "url": "http://127.0.0.1:4180/uikit.html",
+  "fonts": {
+    "status": "loaded",
+    "checks": {
+      "sans": true,
+      "mono": true,
+      "sans600": true,
+      "mono500": true
+    },
+    "responses": [
+      {
+        "url": "/assets/Geist-Variable-BNK-hTUD.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      },
+      {
+        "url": "/assets/GeistMono-Variable-BoRIzn25.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      },
+      {
+        "url": "/assets/Geist-Variable-BNK-hTUD.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      },
+      {
+        "url": "/assets/GeistMono-Variable-BoRIzn25.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      },
+      {
+        "url": "/assets/Geist-Variable-BNK-hTUD.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      },
+      {
+        "url": "/assets/GeistMono-Variable-BoRIzn25.woff2",
+        "status": 200,
+        "type": "font/woff2"
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "captures": [
+    {
+      "file": "docs/etapa-2/uikit-hero-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "UI Kit — topo, 1440x900"
+    },
+    {
+      "file": "docs/etapa-2/uikit-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "note": "UI Kit completo, 1440x900"
+    },
+    {
+      "file": "docs/etapa-2/botoes-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "Seção de botões, sem chrome fixo, 1440x900"
+    },
+    {
+      "file": "docs/etapa-2/tipografia-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "Espécime tipográfico Geist, sem chrome fixo, 1440x900"
+    },
+    {
+      "file": "docs/etapa-2/raio-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "note": "Escala de raio, 1440x900"
+    },
+    {
+      "file": "docs/etapa-2/uikit-1024.png",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "fullPage": true,
+      "note": "UI Kit completo, 1024x768"
+    },
+    {
+      "file": "docs/etapa-2/uikit-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "note": "UI Kit completo, 390x844"
+    },
+    {
+      "file": "docs/etapa-2/botoes-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "note": "Seção de botões, sem chrome fixo, 390x844"
+    },
+    {
+      "file": "docs/etapa-2/tipografia-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "note": "Espécime tipográfico Geist, sem chrome fixo, 390x844"
+    }
+  ]
+}

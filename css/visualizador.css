@@ -1851,21 +1851,24 @@ kbd {
 
 /* ------------------------------------------------------------------ */
 /* Régua — a base da Prancha                                           */
-/* A explicação é uma legenda compacta do passo; o transporte mantém os */
-/* três grupos (navegação, progresso e configurações). O histórico sobe  */
-/* sobre o desenho, dentro da mesma largura da Prancha.                  */
+/* A legenda diz o que o desenho está fazendo; o transporte mantém os  */
+/* três grupos (navegação, progresso e configurações). O histórico sobe */
+/* sobre o desenho, dentro da mesma largura da Prancha.                 */
 
+/* A explicação é a voz do desenho: fala em frases completas e é o que o
+ * aluno projeta em sala. Fica um degrau acima do chrome — corpo de leitura,
+ * texto primary —, sem virar banner nem disputar com o transporte. */
 .step-explainer {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   flex: none;
-  padding: 7px 14px 5px;
+  padding: 9px 14px 6px;
   background: transparent;
   border: 0;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
 }
 
 
@@ -1878,7 +1881,6 @@ kbd {
   gap: 6px;
   flex: none;
   min-width: 84px;
-  padding-top: 1px;
   font: 600 11px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1931,7 +1933,8 @@ kbd {
   position: relative;
   z-index: 30;
   background: var(--bg-stage);
-  border-top: 1px solid var(--border-soft);
+  /* A Régua é a base da Prancha, não uma barra acoplada: legenda e
+   * transporte vivem na mesma superfície do desenho, sem linha divisória. */
 }
 
 
@@ -3101,7 +3104,7 @@ dialog.help form.help-foot {
   .viz-tools { gap: 6px; }
   .viz-tools-sep { display: none; }
   .stage-rail { width: 26px; }
-  .step-explainer { padding: 6px 12px 4px; gap: 8px; }
+  .step-explainer { padding: 7px 12px 4px; gap: 8px; font-size: 13px; line-height: 1.45; }
   .step-op { min-width: 74px; }
   .transport { padding: 0 10px 0 12px; gap: 8px; }
   .dock-head { gap: 12px; padding-left: 14px; }
@@ -3149,7 +3152,7 @@ dialog.help form.help-foot {
 
   .step-explainer {
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     padding: 6px 12px 5px;
     row-gap: 1px;
   }

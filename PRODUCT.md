@@ -38,8 +38,9 @@ Isso permite o que uma instrumentação genérica não entrega: mensagens de err
 
 - Visualiza pilha, fila (com e sem índices), lista simples e duplamente encadeada, árvore binária (BST e árvore simples) e array em dois modos (tamanho manual e por índice).
 - Playback completo: play/pause, velocidade 0,5×–4×, passo a passo, barra de progresso, atalhos de teclado e modo debug (`F10`).
-- Painéis de Comandos, Variáveis, Chamadas e Saída; dica de valor de variável no hover; pan e zoom no desenho.
+- Painéis de Comandos, Variáveis, Chamadas e Saída; dica de valor de variável no hover; objetos e arrays expansíveis no painel Variáveis; pan e zoom no desenho.
 - Explicação do passo em linguagem natural, derivada da comparação entre passos — não é texto roteirizado por exemplo.
+- Landing com demonstração interativa real: cinco estruturas selecionáveis, código com linha ativa, desenho, explicação e transporte (executar, reproduzir, pausar, passo a passo, trilha e velocidade) usando o mesmo interpretador e os mesmos renderizadores do app; o link leva ao Visualizador no exemplo e passo atuais.
 - Interpretador próprio de um subconjunto didático de JavaScript, com mensagens explícitas para o que não é suportado; proteções de 20.000 passos e 500 chamadas aninhadas.
 
 **Restrições técnicas confirmadas**

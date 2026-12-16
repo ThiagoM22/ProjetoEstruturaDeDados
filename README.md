@@ -13,12 +13,13 @@
 
 O ED Viz é uma aplicação **estática** (HTML/CSS/JS puro no runtime, build com Vite) para aprender
 estrutura de dados **vendo o próprio código executar**: você escreve `pilha.push(10)` ou uma classe
-de árvore e o portal desenha a estrutura a cada passo, sincronizada com o editor e com os painéis
-de depuração.
+de árvore e o portal desenha a estrutura a cada passo, sincronizada com o código, com o inspetor e
+com o console de reprodução.
 
 O site publicado não precisa de backend, banco nem conta. Para desenvolver, Node.js + npm.
-A **home** leva ao **guia** (conceito, custo, erros comuns e referências) e à **ferramenta**
-(`visualizador.html`), onde o código roda.
+A **home** abre com uma demonstração interativa real do visualizador (cinco estruturas, execução,
+passo a passo e trilha), apresenta os recursos do interpretador, lista as estruturas e leva à
+**ferramenta** (`visualizador.html`), onde o código roda.
 
 ## O que você vê
 
@@ -92,8 +93,11 @@ vai para o ar.
 | `Espaço` | Play / pause |
 | `←` / `→` | Passo anterior / próximo |
 | `Home` / `End` | Primeiro / último passo |
+| `←` / `→` com foco no painel Variáveis | Expandir / recolher objeto ou array |
 | `F10` | Entrar no modo debug (passo por tecla) |
-| `Esc` | Sair do debug e liberar o editor |
+| `Esc` | Sair do debug; no editor, devolver o foco aos controles |
+| `Tab` | No editor, inserir dois espaços |
+| `Ctrl+M` | Alternar o editor entre “Tab insere espaços” e “Tab move o foco” |
 
 ## Testes
 
@@ -114,11 +118,12 @@ Os testes cobrem precedência de operadores, classes e campos privados, recursã
 laço/recursão e erros com a linha correta; as quatro variantes de árvore (BST, remoção, árvore
 simples e promoção), as duas listas (invariantes de `head`/`tail`, setas nos dois sentidos,
 percurso reverso) e o `MeuArray` (`#items` × `#tamanho`, buracos do `delete`, deslocamentos);
-a dica de variável no hover, a lista de comandos, o enquadramento e os 16 exemplos. Na home e no
-guia: links internos, template das páginas, o contrato `?exemplo=&passo=` e o link contextual da
-ferramenta. No navegador: layout real, foco e teclado, persistência por aba, janela estreita,
-`prefers-reduced-motion` e acessibilidade (axe). O e2e roda contra o **build de produção** servido
-pelo `vite preview`.
+a dica de variável no hover, a lista de comandos, o enquadramento e os 16 exemplos. Na home:
+links internos, lista de estruturas, o contrato `?exemplo=&passo=`, a demonstração interativa
+(troca de estrutura, reprodução, pausa, trilha, teclado e menu móvel) e o link contextual no
+exemplo e passo atuais. No navegador: layout real, foco e teclado, persistência por aba, janela
+estreita, `prefers-reduced-motion` e acessibilidade (axe). O e2e roda contra o **build de produção**
+servido pelo `vite preview`.
 
 ## Subconjunto de JavaScript
 
@@ -186,17 +191,21 @@ São **16 exemplos prontos**, na ordem da disciplina:
 
 ## Interface
 
-- Tema escuro com tokens centralizados em `css/styles.css` (`--bg-primary`, `--border`,
-  `--accent`…), superfícies planas separadas por divisórias de 1px e **âmbar** (`#e5a66a`) como
+- Tema escuro com tokens centralizados em `css/tokens.css` (`--bg-primary`, `--border`,
+  `--accent`…), superfícies planas separadas por divisórias de 1px e **âmbar** (`#f0aa68`) como
   cor de destaque — usada só no botão de execução, na linha atual, no elemento afetado e na timeline.
 - Editor com **abas de arquivo** (feche pelo `×` ou com o clique do meio), syntax highlighting
   do VS Code Dark+, números de linha e a linha em execução destacada.
-- Área de visualização quase preta com grid pontilhado, **pan/zoom** e enquadramento automático
-  ao executar ou redimensionar.
-- Painel direito com **Comandos**, **Variáveis**, **Chamadas** e **Saída** em abas; os botões
-  **Código** e **Painéis** recolhem as laterais para dar espaço ao desenho.
+- Workspace **canvas-first**: o desenho ocupa a área inteira e as abas laterais **Código** e
+  **Inspetor** abrem gavetas sob demanda. Em telas largas as gavetas dividem espaço com o palco;
+  em telas estreitas uma cobre o desenho por vez, sem perder o passo nem a câmera.
+- Área de visualização quase preta com grid técnico, **pan/zoom** e enquadramento automático
+  ao executar, redimensionar ou abrir uma gaveta.
+- Inspetor com **Estrutura**, **Variáveis**, **Chamadas** e **Estado** em abas — uma seção por
+  vez, sem empilhar um debugger inteiro. **Comandos**, **Eventos** e **Saída** vivem no histórico
+  do rodapé, que abre por cima do palco.
 - Faixa de explicação acima dos controles com a operação atual (Inserção, Busca, Percurso…) e o
-  passo.
+  passo; transporte com a timeline e a velocidade na mesma faixa.
 
 <details>
 <summary><b>Detalhes do desenho de cada estrutura</b></summary>
@@ -258,12 +267,13 @@ execução sem "pulos para trás". Nós visitados por `atual`/`no`/`current` fic
 ## Estrutura do projeto
 
 ```
-index.html              home: apresentação, guia e visualizador
+index.html              home: apresentação, estruturas e visualizador
 visualizador.html       a ferramenta (editor, playback e painéis)
-guia/                   índice do guia e as 5 páginas de estrutura
+
 css/tokens.css          tokens compartilhados (cores, tipografia, espaçamento)
 css/styles.css          tema escuro e layout da ferramenta
-css/conteudo.css        home e guia (prosa, listas, tabelas)
+css/home.css            página inicial e demonstração interativa
+css/estruturas.css      regras dos desenhos (pilha, fila, lista, árvore, array)
 js/main.js              entrada do Vite: importa os módulos na ordem
 js/util.js              utilitários e formatação de valores
 js/tokenizer.js         tokenizador do subconjunto de JS
@@ -273,10 +283,11 @@ js/examples.js          os 16 exemplos prontos
 js/anim.js              animação FLIP (movimentos, entradas e saídas)
 js/views.js             detecção de estruturas + renderização (SVG/HTML animado)
 js/app.js               editor, playback e painéis
+js/home.js              demonstração interativa da página inicial
 js/rough.js             traço "à mão" determinístico (reservado, não usado na interface)
-vite.config.mjs         build multi-page (7 HTMLs) com saída em dist/
+vite.config.mjs         build multi-page (2 HTMLs) com saída em dist/
 iniciar.cmd             atalho Windows: instala e abre o npm run dev
-docs/img/               capturas de tela usadas neste README
+docs/img/               capturas do README
 tests/                  testes do núcleo, UI simulada, conteúdo e e2e (Playwright)
 playwright.config.js    configuração dos testes e2e (Chromium + Firefox)
 vercel.json             build, cabeçalhos de segurança e cache do deploy

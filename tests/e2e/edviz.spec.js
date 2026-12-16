@@ -307,7 +307,7 @@ test('topbar: menu Mais agrupa Guia e Como usar e fecha com Esc', async ({ page 
   await page.click('#btnTopMenu');
   await expect(page.locator('#linkGuia')).toBeVisible();
   await expect(page.locator('#btnHelp')).toBeVisible();
-  await expect(page.locator('#linkGuia')).toHaveAttribute('href', 'guia/pilha.html');
+  await expect(page.locator('#linkGuia')).toHaveAttribute('href', 'index.html#estruturas');
 
   await page.keyboard.press('Escape');
   await expect(page.locator('#linkGuia')).toBeHidden();
@@ -853,6 +853,34 @@ test('390: as folhas cobrem a largura e terminam no topo da Régua', async ({ pa
   const margem = await limites('sidePanel');
   expect(margem.largura).toBeGreaterThanOrEqual(380);
   expect(margem.base).toBeLessThanOrEqual(margem.topoRegua + 1);
+});
+
+test('Régua: a legenda do passo pertence ao desenho, sem divisória', async ({ page }) => {
+  await page.goto('/visualizador.html');
+  const medidas = await page.evaluate(() => {
+    const dock = getComputedStyle(document.getElementById('dock'));
+    const texto = getComputedStyle(document.getElementById('stepText'));
+    const titulo = getComputedStyle(document.getElementById('canvasTitle'));
+    const centro = (id) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      return (r.top + r.bottom) / 2;
+    };
+    return {
+      borda: dock.borderTopWidth,
+      tamanho: parseFloat(texto.fontSize),
+      cor: texto.color,
+      corDoTitulo: titulo.color,
+      centroDoRotulo: centro('stepOp'),
+      centroDaFrase: centro('stepText')
+    };
+  });
+  /* a legenda e o transporte vivem na mesma superfície do palco */
+  expect(medidas.borda).toBe('0px');
+  /* a explicação fala em corpo de leitura, não em metadado */
+  expect(medidas.tamanho).toBeGreaterThanOrEqual(13);
+  expect(medidas.cor).toBe(medidas.corDoTitulo);
+  /* rótulo e frase compartilham a mesma linha de centro */
+  expect(Math.abs(medidas.centroDoRotulo - medidas.centroDaFrase)).toBeLessThanOrEqual(1.5);
 });
 
 test('4D: seletor e banner pertencem à Prancha; erro preserva o desenho', async ({ page }) => {

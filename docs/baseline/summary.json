@@ -1,0 +1,210 @@
+[
+  {
+    "file": "docs/baseline/01-landing-1440.png",
+    "url": "/",
+    "title": "ED Viz — veja seu código de estrutura de dados rodar",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": true,
+    "note": "Home completa, 1440x900",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/02-guia-index-1440.png",
+    "url": "/guia/index.html",
+    "title": "Guia de estruturas de dados — ED Viz",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": true,
+    "note": "Guia de estruturas, 1440x900",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/03-guia-array-1440.png",
+    "url": "/guia/array.html",
+    "title": "Array — Guia de Estruturas de Dados — ED Viz",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": true,
+    "note": "Artigo Array, 1440x900",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/04-visualizador-inicial-1440.png",
+    "url": "/visualizador.html",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": false,
+    "note": "Primeiro contato: prévia da pilha com conteúdo",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/05-visualizador-vazio-1440.png",
+    "url": "/visualizador.html?exemplo=pilha-array&passo=1",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": false,
+    "note": "Pilha vazia no passo 1",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/06-visualizador-preenchido-1440.png",
+    "url": "/visualizador.html?exemplo=pilha-array&passo=5",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": false,
+    "note": "Pilha preenchida, passo 5, pausado",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/07-visualizador-executando-1440.png",
+    "url": "/visualizador.html?exemplo=pilha-array&passo=5",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": false,
+    "note": "Reprodução ativa a partir do passo 5",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/08-visualizador-codigo-1440.png",
+    "url": "/visualizador.html?exemplo=arvore-bst&passo=120",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": false,
+    "note": "Gaveta de código aberta, BST passo 120",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/09-visualizador-inspetor-1440.png",
+    "url": "/visualizador.html?exemplo=arvore-bst&passo=120",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": false,
+    "note": "Inspetor aberto, BST passo 120",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/10-visualizador-historico-1440.png",
+    "url": "/visualizador.html?exemplo=pilha-array&passo=5",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": false,
+    "note": "Histórico/console aberto",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/11-uikit-1440.png",
+    "url": "/uikit.html",
+    "title": "UI Kit — ED Viz Design System",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fullPage": true,
+    "note": "UI Kit interno completo, 1440x900",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/12-visualizador-1024-codigo.png",
+    "url": "/visualizador.html?exemplo=arvore-bst&passo=120",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "fullPage": false,
+    "note": "Visualizador 1024x768 com gaveta de código",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/13-landing-390.png",
+    "url": "/",
+    "title": "ED Viz — veja seu código de estrutura de dados rodar",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "fullPage": true,
+    "note": "Home em 390x844",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/14-guia-index-390.png",
+    "url": "/guia/index.html",
+    "title": "Guia de estruturas de dados — ED Viz",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "fullPage": true,
+    "note": "Guia em 390x844",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/15-visualizador-390.png",
+    "url": "/visualizador.html",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "fullPage": false,
+    "note": "Visualizador em 390x844, canvas visível",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "file": "docs/baseline/16-visualizador-codigo-390.png",
+    "url": "/visualizador.html",
+    "title": "ED Viz — Visualizador de Estruturas de Dados",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "fullPage": false,
+    "note": "Visualizador em 390x844 com gaveta de código",
+    "consoleErrors": [],
+    "pageErrors": []
+  }
+]
