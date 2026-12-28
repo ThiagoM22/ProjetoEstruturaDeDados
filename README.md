@@ -80,7 +80,8 @@ O **Guia de estruturas** é um hub (`guia/index.html`) com uma página própria 
   teclado;
 - **Exemplos (N)**: todos os exemplos daquela estrutura (1/2/4/3/6), cada um em um card com
   **miniplayer real** (passo anterior, play/pause, próximo e contagem) e o link **Abrir no
-  Visualizador**, que abre o exemplo no editor do app.
+  Visualizador**, que abre o exemplo no editor do app — clicar no card fora dos controles do
+  miniplayer também segue para o Visualizador.
 
 O **Visualizador** não tem seletor, abas nem prévia de exemplos: ele é o editor livre do
 usuário, com um único buffer em `edviz.code` (migrando `edviz.buffers`/`edviz.example` antigos).

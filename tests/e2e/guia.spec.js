@@ -172,6 +172,22 @@ test('guia: o card para o exemplo só oferece Abrir no Visualizador', async ({ p
   await expect(page.locator('#tabs')).toHaveCount(0);
 });
 
+test('guia: clicar no card abre o Visualizador e os controles do miniplayer não navegam', async ({ page }) => {
+  await page.goto('/guia/array.html');
+  const card = page.locator('#exemplo-meu-array');
+  await card.scrollIntoViewIfNeeded();
+  const mini = card.locator('[data-guia-mini="meu-array"]');
+  await expect(mini).toHaveAttribute('data-player-ready', 'true');
+  await mini.locator('[data-player-action="next"]').click();
+  await mini.locator('[data-player-action="play"]').click();
+  await expect(mini.locator('[data-player-action="play"]')).toHaveAttribute('aria-pressed', 'true');
+  await mini.locator('[data-player-action="play"]').click();
+  await expect(page).toHaveURL(/\/guia\/array\.html$/);
+  await card.locator('.guia-exemplo-obs').click();
+  await expect(page).toHaveURL(/\/visualizador\.html\?exemplo=meu-array$/);
+  await expect(page.locator('#code')).toHaveValue(/class MeuArray/);
+});
+
 test('guia: acessibilidade sem violações críticas ou sérias nas seis páginas', async ({ page }) => {
   for (const [url] of PAGINAS) {
     await page.goto(url);

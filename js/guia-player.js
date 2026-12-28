@@ -260,6 +260,23 @@
     miniPlayers.forEach(function (player) { player.pause(); });
   });
 
+  Array.prototype.forEach.call(document.querySelectorAll('.guia-exemplo-card'), function (card) {
+    var link = card.querySelector('.guia-exemplo-viz');
+    if (!link) return;
+    card.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var alvo = ev.target;
+      if (alvo && typeof alvo.closest === 'function' && alvo.closest('a, button, input, select, textarea, label, summary')) return;
+      if (typeof window.getSelection === 'function') {
+        var selecao = window.getSelection();
+        if (selecao && String(selecao).trim()) return;
+      }
+      if (typeof link.click === 'function') link.click();
+      else window.location.href = link.getAttribute('href');
+    });
+  });
+
   DSV.guiaPlayer = {
     getTrace: getTrace,
     previewIndex: previewIndex,
