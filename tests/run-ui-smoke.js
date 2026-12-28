@@ -158,18 +158,24 @@ function key(k, extra) {
 
 const $ = (id) => elements[id];
 
+function loadExample(id) {
+  const ex = DSV.EXAMPLES.filter((e) => e.id === id)[0];
+  assert(ex, 'exemplo conhecido: ' + id);
+  $('code').value = ex.code;
+  fire('code', 'input');
+  fire('btnRun', 'click');
+  if ($('btnPlay').textContent === '❚❚') fire('btnPlay', 'click');
+  if (!$('btnFirst').disabled) fire('btnFirst', 'click');
+}
+
 /* ------------------------------------------------------------------ */
 console.log('\n[integração da interface]');
 
-test('init executou: exemplo padrão renderiza a pilha', () => {
-  const html = $('structure').innerHTML;
-  assert($('canvasTitle').textContent.indexOf('Pilha') >= 0, 'título Pilha presente: ' + $('canvasTitle').textContent);
-  assert(html.indexOf('stack-cell') >= 0 || html.indexOf('empty') >= 0, 'células da pilha');
-  assert($('exampleSelect').value === DSV.DEFAULT_EXAMPLE, 'exemplo padrão selecionado');
-  assert($('code').value.length > 0, 'código carregado no editor');
-  assert($('vizRunStateText').textContent === 'prévia', 'primeiro contato é prévia: ' + $('vizRunStateText').textContent);
-  fire('btnNext', 'click');
-  assert($('vizRunStateText').textContent === 'pausado', 'navegar vira pausado: ' + $('vizRunStateText').textContent);
+test('init executou: editor vazio e palco orientam o primeiro uso', () => {
+  assert($('code').value === '', 'editor começa vazio');
+  assert($('stepLabel').textContent === '0 / 0', 'sem passos');
+  assert($('structure').innerHTML.indexOf('empty') >= 0, 'palco mostra estado vazio');
+  assert($('vizEmptyHint').hidden === false, 'dica visível');
 });
 
 test('markCurrentLineInGutter é seguro', () => {
@@ -182,9 +188,7 @@ function canvasHeaderText() {
 }
 
 function snapshotExample(exId) {
-  $('exampleSelect').value = exId;
-  fire('exampleSelect', 'change');
-  /* o exemplo abre em prévia; a varredura abaixo sempre começa no passo 0 */
+  loadExample(exId);
   if (parseInt($('slider').value, 10) > 0) fire('btnFirst', 'click');
   const total = parseInt($('slider').max, 10);
   assert(total > 0, 'exemplo ' + exId + ' gerou passos');
@@ -272,8 +276,7 @@ test('fila: retroceder restaura exatamente o desenho do passo', () => {
 });
 
 test('fila: comandos, variáveis e console acompanham o mesmo passo', () => {
-  $('exampleSelect').value = 'fila-array';
-  fire('exampleSelect', 'change');
+  loadExample('fila-array');
   const total = parseInt($('slider').max, 10);
   let encontrado = false;
   for (let i = 0; i < total && !encontrado; i++) {
@@ -323,8 +326,7 @@ test('fila com índices (#inicio/#fim): FRONT/REAR seguem a janela viva', () => 
 });
 
 test('fila: zoom (botões e roda) e pan funcionam durante a visualização', () => {
-  $('exampleSelect').value = 'fila-array';
-  fire('exampleSelect', 'change');
+  loadExample('fila-array');
   fire('btnNext', 'click');
   fire('btnNext', 'click');
 
@@ -413,8 +415,7 @@ test('lista longa: desenho usa o tamanho-base e continua navegável', () => {
 });
 
 test('lista simples: destaques de nó atual, visitado e referência alterada', () => {
-  $('exampleSelect').value = 'lista-simples';
-  fire('exampleSelect', 'change');
+  loadExample('lista-simples');
   const total = parseInt($('slider').max, 10);
   let viuAtivo = false;
   let viuVisitado = false;
@@ -460,8 +461,7 @@ test('lista simples: nova execução não deixa destaques da anterior', () => {
 });
 
 test('lista simples: zoom, pan e ajuste à tela funcionam', () => {
-  $('exampleSelect').value = 'lista-simples';
-  fire('exampleSelect', 'change');
+  loadExample('lista-simples');
   fire('btnNext', 'click');
   const z0 = $('btnZoomReset').textContent;
   fire('btnZoomIn', 'click');
@@ -482,8 +482,7 @@ test('lista simples: zoom, pan e ajuste à tela funcionam', () => {
 });
 
 test('lista simples: enquadramento acompanha o crescimento sem saltos por passo', () => {
-  $('exampleSelect').value = 'lista-simples';
-  fire('exampleSelect', 'change');
+  loadExample('lista-simples');
   const total = parseInt($('slider').max, 10);
   fire('btnLast', 'click');
   assert(parseInt($('slider').value, 10) === total, 'foi até o fim');
@@ -499,8 +498,7 @@ test('lista simples: enquadramento acompanha o crescimento sem saltos por passo'
 });
 
 test('lista simples: redimensionar a janela reenquadra sem quebrar', () => {
-  $('exampleSelect').value = 'lista-simples';
-  fire('exampleSelect', 'change');
+  loadExample('lista-simples');
   const total = parseInt($('slider').max, 10);
   let achou = false;
   for (let i = 0; i <= total && !achou; i++) {
@@ -533,8 +531,7 @@ test('lista dupla: percorre todos os passos com PREV/NEXT, HEAD/TAIL e setas nos
 });
 
 test('lista dupla: destaques de prev, next, HEAD, TAIL e do percurso reverso', () => {
-  $('exampleSelect').value = 'lista-dupla';
-  fire('exampleSelect', 'change');
+  loadExample('lista-dupla');
   const total = parseInt($('slider').max, 10);
   let prevChanged = false;
   let nextChanged = false;
@@ -634,8 +631,7 @@ test('array manual: retroceder restaura exatamente o desenho do passo', () => {
 });
 
 test('array manual: limpar não derruba a estrutura selecionada', () => {
-  $('exampleSelect').value = 'meu-array';
-  fire('exampleSelect', 'change');
+  loadExample('meu-array');
   fire('btnLast', 'click');
   const h = $('structure').innerHTML;
   assert(h.indexOf('ainda não existe') < 0, 'render sobrevive à troca do array interno');
@@ -730,8 +726,7 @@ test('árvore: retroceder restaura a seta exatamente como estava', () => {
 test('árvore: nova execução não deixa seta da operação anterior', () => {
   const snaps = snapshotExample('arvore-simples');
   assert(snaps.some((s) => s.indexOf('tree-arrow') >= 0), 'execução anterior tinha seta');
-  $('exampleSelect').value = 'arvore-busca';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-busca');
   const snapsBusca = snapshotExample('arvore-busca');
   assert(snapsBusca[0].indexOf('tree-arrow') < 0, 'primeiro passo da nova execução sem seta antiga');
   const comSeta = snapsBusca.findIndex((s) => s.indexOf('tree-arrow') >= 0);
@@ -762,8 +757,7 @@ test('árvore: vaga da inserção fica inteira dentro do palco', () => {
 });
 
 test('árvore simples: variáveis e console acompanham a remoção', () => {
-  $('exampleSelect').value = 'arvore-simples-remocao';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-simples-remocao');
   const total = parseInt($('slider').max, 10);
   let encontrado = false;
   for (let i = 0; i < total && !encontrado; i++) {
@@ -778,8 +772,7 @@ test('árvore simples: variáveis e console acompanham a remoção', () => {
 });
 
 test('árvore simples: seletor lista a estrutura e mantém o enquadramento', () => {
-  $('exampleSelect').value = 'arvore-simples';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-simples');
   const options = $('structureSelect').innerHTML;
   assert(options.indexOf('Árvore') >= 0, 'drop-down lista a árvore');
   fire('btnNext', 'click');
@@ -800,8 +793,7 @@ test('árvore simples: seletor lista a estrutura e mantém o enquadramento', () 
 });
 
 test('árvore: enquadramento automático mantém a árvore visível', () => {
-  $('exampleSelect').value = 'arvore-simples';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-simples');
   const total = parseInt($('slider').max, 10);
   let achou = false;
   for (let i = 0; i < total && !achou; i++) {
@@ -829,8 +821,7 @@ test('regressão: pilha e fila seguem funcionando depois dos exemplos de árvore
 });
 
 test('explicação do passo: operação e frase acompanham a execução da árvore', () => {
-  $('exampleSelect').value = 'arvore-simples';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-simples');
   assert(!$('stepExplainer').classList.contains('hidden'), 'faixa visível com execução');
   const total = parseInt($('slider').max, 10);
   let viuInsercao = false;
@@ -851,8 +842,7 @@ test('explicação do passo: operação e frase acompanham a execução da árvo
 });
 
 test('explicação do passo: remoção com promoção', () => {
-  $('exampleSelect').value = 'arvore-simples-remocao';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-simples-remocao');
   const total = parseInt($('slider').max, 10);
   let texto = '';
   let op = '';
@@ -900,8 +890,7 @@ test('BST: retroceder restaura exatamente o desenho do passo', () => {
 });
 
 test('BST: faixa explica comparação, direção, sucessor e substituição', () => {
-  $('exampleSelect').value = 'arvore-bst';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-bst');
   const total = parseInt($('slider').max, 10);
   let viuComparacao = false;
   let viuDirecao = false;
@@ -914,8 +903,7 @@ test('BST: faixa explica comparação, direção, sucessor e substituição', ()
   assert(viuComparacao, 'comparação numérica na faixa');
   assert(viuDirecao, 'direção da busca na faixa');
 
-  $('exampleSelect').value = 'arvore-bst-remocao';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-bst-remocao');
   const total2 = parseInt($('slider').max, 10);
   let viuSucessor = false;
   let viuSubstituicao = false;
@@ -930,8 +918,7 @@ test('BST: faixa explica comparação, direção, sucessor e substituição', ()
 });
 
 test('BST: seletor lista a estrutura e regressão das demais segue ok', () => {
-  $('exampleSelect').value = 'arvore-bst';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-bst');
   assert($('structureSelect').innerHTML.indexOf('arvore') >= 0, 'seletor lista a árvore');
   const pilha = percorrerExemplo('pilha-array');
   assert(pilha.indexOf('stack-cell') >= 0 || pilha.indexOf('A pilha está vazia neste passo.') >= 0, 'pilha desenha');
@@ -942,8 +929,7 @@ test('BST: seletor lista a estrutura e regressão das demais segue ok', () => {
 });
 
 test('painéis: inspetor alterna uma seção por vez e o histórico alterna comandos, eventos e saída', () => {
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
+  loadExample('pilha-array');
   /* o inspetor mostra uma aba por vez, sem empilhar um debugger inteiro */
   assert($('pageVars').classList.contains('is-active'), 'variáveis ativa por padrão');
   assert(!$('pageStructure').classList.contains('is-active'), 'estrutura recolhida');
@@ -1043,31 +1029,6 @@ test('painéis: abas laterais e botões do topo controlam as mesmas gavetas', ()
   assert($('layout').classList.contains('side-collapsed'), 'grade devolve a coluna do inspetor');
 });
 
-test('abas de código: clique do meio fecha a aba', () => {
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
-  $('exampleSelect').value = 'fila-array';
-  fire('exampleSelect', 'change');
-  assert($('tabs').innerHTML.indexOf('fila-array') >= 0, 'aba da fila aberta');
-  const target = {
-    closest(sel) { return sel === '.tab' ? this : null; },
-    getAttribute(name) { return name === 'data-tab' ? 'fila-array' : null; }
-  };
-  fire('tabs', 'auxclick', { button: 1, target, preventDefault() {} });
-  assert($('tabs').innerHTML.indexOf('fila-array') < 0, 'aba fechada com o botão do meio');
-  assert($('tabs').innerHTML.indexOf('pilha-array') >= 0, 'aba ativa voltou para a anterior');
-  assert($('exampleSelect').value === 'pilha-array', 'exemplo anterior recarregado');
-});
-
-test('abas de código: botão do meio não dispara rolagem automática', () => {
-  let prevented = false;
-  fire('tabs', 'mousedown', { button: 1, preventDefault() { prevented = true; } });
-  assert(prevented, 'mousedown do meio teve preventDefault');
-  prevented = false;
-  fire('tabs', 'mousedown', { button: 0, preventDefault() { prevented = true; } });
-  assert(!prevented, 'mousedown esquerdo segue livre');
-});
-
 test('erro de código mostra banner com a linha', () => {
   $('code').value = 'const a = 1;\nnull.x;';
   fire('btnRun', 'click');
@@ -1093,8 +1054,7 @@ test('explicação: sem execução mostra orientação breve (estado vazio)', ()
 });
 
 test('seleção manual de estrutura não quebra', () => {
-  $('exampleSelect').value = 'arvore-em-ordem';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-em-ordem');
   const options = $('structureSelect').innerHTML;
   assert(options.indexOf('Árvore') >= 0, 'drop-down lista a árvore');
   const valores = options.match(/value="([^"]+)"/g).map((s) => s.slice(7, -1));
@@ -1110,8 +1070,7 @@ test('seletor de estrutura: contextual, só ocupa o chrome quando há escolha re
   const oculto = () => $('vizStructureSlot').classList.contains('is-contextual-hidden') &&
     $('topbarStructureSlot').classList.contains('is-contextual-hidden');
 
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
+  loadExample('pilha-array');
   assert(oculto(), 'um único candidato não mostra o seletor');
 
   $('code').value = [
@@ -1165,15 +1124,6 @@ test('seletor de estrutura: ordem da disciplina e rótulos específicos', () => 
   ].join(' | '), 'ordem do seletor: ' + textos.join(' | '));
 });
 
-test('seletor de exemplos: ordem da disciplina (array → árvores binárias)', () => {
-  const order = DSV.EXAMPLE_MENU_ORDER;
-  assert(Array.isArray(order) && order.length === DSV.EXAMPLES.length, 'ordem definida com todos os exemplos');
-  const values = [...$('exampleSelect').innerHTML.matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]);
-  assert(values.join(',') === order.join(','), 'menu na ordem esperada: ' + values.join(', '));
-  const missing = DSV.EXAMPLES.filter((ex) => order.indexOf(ex.id) < 0).map((ex) => ex.id);
-  assert(missing.length === 0, 'exemplos fora da ordem: ' + missing.join(', '));
-});
-
 test('play/pause alterna o botão', () => {
   const before = $('btnPlay').textContent;
   fire('btnPlay', 'click');
@@ -1215,8 +1165,7 @@ test('Executar com erro não dispara o play', () => {
 console.log('\n[modo debug: passo a passo por tecla]');
 
 test('modo debug: ativa no primeiro passo e trava o editor', () => {
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
+  loadExample('pilha-array');
   fire('btnDebug', 'click');
   assert($('code').readOnly === true, 'editor travado (readonly)');
   assert(!$('debugBar').classList.contains('hidden'), 'barra de debug visível');
@@ -1276,19 +1225,18 @@ test('modo debug: erro de sintaxe não entra em debug', () => {
 });
 
 /* ------------------------------------------------------------------ */
-console.log('\n[edição, debug e buffer por aba]');
+console.log('\n[edição, debug e buffer de código]');
 
 test('modo debug: Tab/Enter não editam o código travado', () => {
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
+  loadExample('pilha-array');
   fire('btnDebug', 'click');
   assert($('code').readOnly === true, 'debug ativo');
   const antes = $('code').value;
-  const buffersAntes = storage['edviz.buffers'] || '';
+  const codeAntes = storage['edviz.code'] || '';
   fire('code', 'keydown', { key: 'Tab', preventDefault() {}, selectionStart: 3, selectionEnd: 3 });
   fire('code', 'keydown', { key: 'Enter', preventDefault() {}, selectionStart: 3, selectionEnd: 3 });
   assert($('code').value === antes, 'nenhuma tecla altera o código no debug');
-  assert((storage['edviz.buffers'] || '') === buffersAntes, 'localStorage intocado no debug');
+  assert((storage['edviz.code'] || '') === codeAntes, 'localStorage intocado no debug');
   const passoAntes = parseInt($('slider').value, 10);
   key('x');
   assert(parseInt($('slider').value, 10) === passoAntes + 1, 'o passo continua avançando com qualquer tecla');
@@ -1297,8 +1245,7 @@ test('modo debug: Tab/Enter não editam o código travado', () => {
 });
 
 test('edição depois da execução marca o trace como obsoleto', () => {
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
+  loadExample('pilha-array');
   fire('btnNext', 'click');
   $('code').value = 'let x = 1;\n';
   fire('code', 'input', {});
@@ -1312,18 +1259,12 @@ test('edição depois da execução marca o trace como obsoleto', () => {
   assert($('statusLine').textContent.indexOf('linha') === 0, 'depois de executar volta ao normal: ' + $('statusLine').textContent);
 });
 
-test('abas: cada exemplo guarda o próprio código', () => {
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
+test('edição persiste em um único buffer edviz.code', () => {
+  loadExample('pilha-array');
   $('code').value = 'const pilha = [1];\npilha.push(2);';
   fire('code', 'input', {});
-  $('exampleSelect').value = 'fila-array';
-  fire('exampleSelect', 'change');
-  assert($('code').value.indexOf('fila') >= 0, 'abriu o exemplo da fila');
-  $('exampleSelect').value = 'pilha-array';
-  fire('exampleSelect', 'change');
-  assert($('code').value === 'const pilha = [1];\npilha.push(2);', 'código editado da pilha foi restaurado');
-  assert((storage['edviz.buffers'] || '').indexOf('pilha') >= 0 || (storage['edviz.buffers'] || '').indexOf('const pilha = [1]') >= 0, 'buffers persistidos');
+  assert(storage['edviz.code'] === $('code').value, 'código salvo em edviz.code');
+  assert(!('edviz.buffers' in storage) && !('edviz.example' in storage), 'sem chaves antigas');
 });
 
 /* ------------------------------------------------------------------ */
@@ -1455,8 +1396,7 @@ test('hover: campo de objeto mostra o valor do campo, não a variável homônima
 console.log('\n[P2/P3/P5: comandos por operação, reenquadramento e legenda do array]');
 
 test('comandos: BST lista as operações em vez de vazio (P2)', () => {
-  $('exampleSelect').value = 'arvore-bst';
-  fire('exampleSelect', 'change');
+  loadExample('arvore-bst');
   const total = parseInt($('slider').max, 10);
   fire('btnLast', 'click');
   const html = $('commands').innerHTML;
@@ -1468,8 +1408,7 @@ test('comandos: BST lista as operações em vez de vazio (P2)', () => {
 });
 
 test('comandos: lista simples não mostra push do array auxiliar (P2)', () => {
-  $('exampleSelect').value = 'lista-simples';
-  fire('exampleSelect', 'change');
+  loadExample('lista-simples');
   fire('btnLast', 'click');
   const html = $('commands').innerHTML;
   assert(html.indexOf('push(') < 0, 'sem push do parts: ' + html.slice(0, 160));
@@ -1494,8 +1433,7 @@ test('executar reenquadra o canvas mesmo após pan/zoom (P3)', () => {
 });
 
 test('resize: cruzar o breakpoint reenquadra mesmo após pan (P3)', () => {
-  $('exampleSelect').value = 'lista-encadeada';
-  fire('exampleSelect', 'change');
+  loadExample('lista-encadeada');
   fire('btnLast', 'click');
   fire('btnZoomIn', 'click');
   const stage = $('structure').querySelector('.canvas-stage');
@@ -1531,7 +1469,7 @@ test('módulo de entrada carrega os scripts na ordem correta', () => {
   const html = read('visualizador.html');
   assert(html.indexOf('type="module" src="js/main.js"') >= 0, 'HTML não usa o módulo js/main.js');
   const main = read('js/main.js');
-  const order = ['util', 'tokenizer', 'parser', 'interpreter', 'examples', 'anim', 'rough', 'views', 'app'];
+  const order = ['util', 'tokenizer', 'parser', 'interpreter', 'anim', 'rough', 'views', 'app'];
   let last = -1;
   for (const name of order) {
     const needle = "import './" + name + ".js';";

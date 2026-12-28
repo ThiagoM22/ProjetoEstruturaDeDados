@@ -18,8 +18,11 @@ com o console de reprodução.
 
 O site publicado não precisa de backend, banco nem conta. Para desenvolver, Node.js + npm.
 A **home** abre com uma demonstração interativa real do visualizador (cinco estruturas, execução,
-passo a passo e trilha), apresenta os recursos do interpretador, lista as estruturas e leva à
-**ferramenta** (`visualizador.html`), onde o código roda.
+passo a passo e trilha), apresenta os recursos do interpretador, leva ao **Guia de estruturas** —
+um hub com uma página por estrutura, com explicação ilustrada, laboratório interativo, figura
+anotada e todos os exemplos em cards com miniplayer e link **Abrir no Visualizador** para abrir o
+exemplo no **Visualizador** (`visualizador.html`), que é o editor livre do usuário e também aceita
+`?exemplo=<id>` para carregar um exemplo do Guia no editor.
 
 ## O que você vê
 
@@ -62,6 +65,30 @@ A detecção é automática: arrays com `push/pop`, classes `Pilha`/`Stack`, nó
 `proximo`/`next`, raízes em `raiz`/`#root`, wrappers como `MeuArray`… Se o palpite não for ideal,
 o seletor **Visualização** permite trocar a estrutura exibida.
 
+## Guia de estruturas
+
+O **Guia de estruturas** é um hub (`guia/index.html`) com uma página própria para cada estrutura:
+`guia/array.html`, `guia/pilha.html`, `guia/fila.html`, `guia/lista-encadeada.html` e
+`guia/arvore-binaria.html`. Cada página traz:
+
+- **O que é / Como funciona / Erros comuns**, em linguagem simples, com ilustrações autorais e os
+  rótulos reais do Visualizador (`FRONT`/`REAR`, `HEAD`/`TAIL`, `PREV`/`NEXT`, `← topo`/`base`, `∅`);
+- **Experimente**: um laboratório real — botões e campos acrescentam instruções de verdade a um
+  pequeno programa, interpretado pelo mesmo motor e desenhado pelo mesmo renderizador do app, com
+  desfazer, limpar e validação de entrada;
+- **Como ler no desenho**: figura técnica interativa que destaca as partes do desenho por clique ou
+  teclado;
+- **Exemplos (N)**: todos os exemplos daquela estrutura (1/2/4/3/6), cada um em um card com
+  **miniplayer real** (passo anterior, play/pause, próximo e contagem) e o link **Abrir no
+  Visualizador**, que abre o exemplo no editor do app — clicar no card fora dos controles do
+  miniplayer também segue para o Visualizador.
+
+O **Visualizador** não tem seletor, abas nem prévia de exemplos: ele é o editor livre do
+usuário, com um único buffer em `edviz.code` (migrando `edviz.buffers`/`edviz.example` antigos).
+O link `visualizador.html?exemplo=<id>` (usado nos cards do Guia) carrega o exemplo no editor e
+abre já no passo de prévia — ou no passo pedido com `&passo=N` —, sem sobrescrever o código salvo
+até o usuário editar; um id desconhecido cai no editor salvo normal.
+
 ## Rodando localmente
 
 Pré-requisitos: **Node.js 20+ e npm**.
@@ -80,7 +107,7 @@ vai para o ar.
 
 ## Como usar
 
-1. Escolha um **exemplo** no seletor (cada um vira uma aba) ou escreva seu código no editor.
+1. No **Guia de estruturas**, escolha uma estrutura e use o laboratório, o miniplayer dos exemplos ou **Abrir no Visualizador**; no **Visualizador**, edite o código ou escreva o seu.
 2. Clique em **Executar ▶** (ou `Ctrl+Enter`). A execução começa a tocar do primeiro passo.
 3. Navegue pelos passos; a estrutura, as variáveis, as chamadas e o console acompanham.
 4. Segure o mouse sobre uma variável para ver o valor dela naquele passo.
@@ -119,11 +146,16 @@ laço/recursão e erros com a linha correta; as quatro variantes de árvore (BST
 simples e promoção), as duas listas (invariantes de `head`/`tail`, setas nos dois sentidos,
 percurso reverso) e o `MeuArray` (`#items` × `#tamanho`, buracos do `delete`, deslocamentos);
 a dica de variável no hover, a lista de comandos, o enquadramento e os 16 exemplos. Na home:
-links internos, lista de estruturas, o contrato `?exemplo=&passo=`, a demonstração interativa
-(troca de estrutura, reprodução, pausa, trilha, teclado e menu móvel) e o link contextual no
-exemplo e passo atuais. No navegador: layout real, foco e teclado, persistência por aba, janela
-estreita, `prefers-reduced-motion` e acessibilidade (axe). O e2e roda contra o **build de produção**
-servido pelo `vite preview`.
+links internos, cartões de estrutura, a demonstração interativa (troca de estrutura, reprodução,
+pausa, trilha, teclado e menu móvel) e o link da demo para a página da estrutura no Guia. O Guia é
+coberto por testes de conteúdo (as seis páginas, os 16 exemplos uma vez na página certa,
+contagens, rótulos reais, laboratório e link para o Visualizador) e no navegador (âncoras abaixo do
+cabeçalho, figura por teclado, laboratório real em todas as estruturas, miniplayers e link para o
+Visualizador, 360px, axe, leitura sem JavaScript, estado do índice e cabeçalho). O Visualizador livre
+tem testes próprios de estado vazio, carga de `?exemplo=` e `&passo=N`, preservação do código
+salvo, migração de `edviz.buffers` e persistência em `edviz.code`. No navegador: layout real, foco e teclado, janela
+estreita, `prefers-reduced-motion` e acessibilidade (axe). O e2e roda contra o **build de
+produção** servido pelo `vite preview`.
 
 ## Subconjunto de JavaScript
 
@@ -191,11 +223,13 @@ São **16 exemplos prontos**, na ordem da disciplina:
 
 ## Interface
 
-- Tema escuro com tokens centralizados em `css/tokens.css` (`--bg-primary`, `--border`,
-  `--accent`…), superfícies planas separadas por divisórias de 1px e **âmbar** (`#f0aa68`) como
-  cor de destaque — usada só no botão de execução, na linha atual, no elemento afetado e na timeline.
-- Editor com **abas de arquivo** (feche pelo `×` ou com o clique do meio), syntax highlighting
-  do VS Code Dark+, números de linha e a linha em execução destacada.
+- Tema escuro com tokens compartilhados em `css/tokens.css` e visualizador em One Dark Pro
+  (`css/visualizador.css` + `css/estruturas.css`), com acento azul `#61AFEF` para ação, foco e
+  linha atual.
+- Editor único de código próprio, sem seletor ou abas de exemplo; o texto persiste no navegador
+  (`edviz.code`) e o estado vazio orienta a escrever o código ou conhecer o Guia. O link
+  `visualizador.html?exemplo=<id>` carrega o exemplo do Guia no editor já na prévia (ou em
+  `&passo=N`) sem gravar por cima do código salvo até o usuário editar.
 - Workspace **canvas-first**: o desenho ocupa a área inteira e as abas laterais **Código** e
   **Inspetor** abrem gavetas sob demanda. Em telas largas as gavetas dividem espaço com o palco;
   em telas estreitas uma cobre o desenho por vez, sem perder o passo nem a câmera.
@@ -267,12 +301,19 @@ execução sem "pulos para trás". Nós visitados por `atual`/`no`/`current` fic
 ## Estrutura do projeto
 
 ```
-index.html              home: apresentação, estruturas e visualizador
-visualizador.html       a ferramenta (editor, playback e painéis)
+index.html              home: apresentação, demonstração e índice de estruturas
+guia/index.html         hub do guia de estruturas
+guia/array.html         guia da estrutura Array
+guia/pilha.html         guia da estrutura Pilha
+guia/fila.html          guia da estrutura Fila
+guia/lista-encadeada.html guia da estrutura Lista encadeada
+guia/arvore-binaria.html  guia da estrutura Árvore binária
+visualizador.html       a ferramenta (editor livre, playback e painéis)
 
 css/tokens.css          tokens compartilhados (cores, tipografia, espaçamento)
 css/styles.css          tema escuro e layout da ferramenta
 css/home.css            página inicial e demonstração interativa
+css/guia.css            leitura, figuras, laboratório e players do guia
 css/estruturas.css      regras dos desenhos (pilha, fila, lista, árvore, array)
 js/main.js              entrada do Vite: importa os módulos na ordem
 js/util.js              utilitários e formatação de valores
@@ -284,11 +325,19 @@ js/anim.js              animação FLIP (movimentos, entradas e saídas)
 js/views.js             detecção de estruturas + renderização (SVG/HTML animado)
 js/app.js               editor, playback e painéis
 js/home.js              demonstração interativa da página inicial
+js/guia.js              entrada das páginas de estrutura (importa motor + módulos do guia)
+js/guia-chrome.js       cabeçalho, índice ativo, menu móvel e figura anotada
+js/guia-lab-data.js     dados dos laboratórios (prelúdios, sementes e operações)
+js/guia-lab.js          controlador do laboratório real
+js/guia-player.js       trace e miniplayer compartilhado dos exemplos
 js/rough.js             traço "à mão" determinístico (reservado, não usado na interface)
-vite.config.mjs         build multi-page (2 HTMLs) com saída em dist/
+vite.config.mjs         build multi-page (8 HTMLs) com saída em dist/
 iniciar.cmd             atalho Windows: instala e abre o npm run dev
 docs/img/               capturas do README
 tests/                  testes do núcleo, UI simulada, conteúdo e e2e (Playwright)
+tests/e2e/_exemplos.js  helper dos testes e2e (carrega exemplo pelo editor)
+tests/e2e/guia.spec.js  testes do guia no navegador (Playwright)
+tests/e2e/visualizador-livre.spec.js  testes do Visualizador livre e de ?exemplo=
 playwright.config.js    configuração dos testes e2e (Chromium + Firefox)
 vercel.json             build, cabeçalhos de segurança e cache do deploy
 .vercelignore           o que não vai para o upload do deploy

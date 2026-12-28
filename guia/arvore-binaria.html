@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090D">
+<title>Árvore binária — Guia de estruturas de dados — ED Viz</title>
+<meta name="description" content="Cada nó tem até dois filhos; na BST, cada comparação descarta um lado inteiro do caminho. O que é, como funciona, como ler o desenho no Visualizador, erros comuns e todos os exemplos de Árvore binária.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ED Viz">
+<meta property="og:title" content="Árvore binária — Guia de estruturas de dados — ED Viz">
+<meta property="og:description" content="Cada nó tem até dois filhos; na BST, cada comparação descarta um lado inteiro do caminho. O que é, como funciona, como ler o desenho no Visualizador, erros comuns e todos os exemplos de Árvore binária.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/estruturas.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/guia.css">
+</head>
+<body class="site guia-page guia-estrutura" data-estrutura="arvore">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="hp-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#0B252A"/>
+    <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#35B8C8" stroke-opacity=".28"/>
+    <g transform="translate(5.1 5.1) scale(.21)">
+      <g fill="none" stroke="#1D7E8D" stroke-width="20" stroke-linecap="round">
+        <path d="M56 82v86"/>
+        <path d="m82.5 66 83.4 44.1"/>
+        <path d="m84.3 185.1 81.6-43.2"/>
+      </g>
+      <circle cx="56" cy="52" r="23" fill="none" stroke="#35B8C8" stroke-width="14"/>
+      <circle cx="56" cy="52" r="7" fill="#9CE6ED"/>
+      <path fill="#35B8C8" fill-rule="evenodd" d="M56 168a32 32 0 0 1 0 64 32 32 0 0 1 0-64Zm0 20a12 12 0 0 0 0 24 12 12 0 0 0 0-24Z"/>
+      <circle cx="196" cy="126" r="34" fill="#35B8C8"/>
+    </g>
+  </symbol>
+  <symbol id="hp-play" viewBox="0 0 16 16"><path d="M5 3.2 13 8l-8 4.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-pause" viewBox="0 0 16 16"><path d="M5 3.4v9.2M11 3.4v9.2" stroke-width="2.2"/></symbol>
+  <symbol id="hp-first" viewBox="0 0 16 16"><path d="M4 3.5v9"/><path d="M12.5 4 6.3 8l6.2 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-prev" viewBox="0 0 16 16"><path d="M11 3.8 4.8 8l6.2 4.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-next" viewBox="0 0 16 16"><path d="M5 3.8 11.2 8 5 12.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-last" viewBox="0 0 16 16"><path d="M12 3.5v9"/><path d="M3.5 4 9.7 8l-6.2 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-arrow-right" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="hp-arrow-up-right" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></symbol>
+  <symbol id="hp-chevron-right" viewBox="0 0 16 16"><path d="M6 3.8 10.2 8 6 12.2"/></symbol>
+  <symbol id="hp-menu" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></symbol>
+  <symbol id="hp-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="hp-code" viewBox="0 0 16 16"><path d="M5.6 4.4 2 8l3.6 3.6M10.4 4.4 14 8l-3.6 3.6"/></symbol>
+  <symbol id="hp-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4Z"/><path d="M9 2.5v3h3"/></symbol>
+  <symbol id="hp-tree" viewBox="0 0 16 16"><path d="M8 5.6v2.2M4.3 12.6V9.7L8 7.8l3.7 1.9v2.9"/><circle cx="8" cy="4.1" r="1.5"/><circle cx="4.3" cy="12.9" r="1.4"/><circle cx="11.7" cy="12.9" r="1.4"/></symbol>
+  <symbol id="hp-stack" viewBox="0 0 16 16"><rect x="3.2" y="2.8" width="9.6" height="2.9" rx=".6"/><rect x="3.2" y="6.55" width="9.6" height="2.9" rx=".6"/><rect x="3.2" y="10.3" width="9.6" height="2.9" rx=".6"/></symbol>
+  <symbol id="hp-queue" viewBox="0 0 16 16"><rect x="2.2" y="4.4" width="3.1" height="7.2" rx=".6"/><rect x="6.45" y="4.4" width="3.1" height="7.2" rx=".6"/><rect x="10.7" y="4.4" width="3.1" height="7.2" rx=".6"/></symbol>
+  <symbol id="hp-list" viewBox="0 0 16 16"><rect x="2" y="5.7" width="3.4" height="4.6" rx=".6"/><rect x="7.1" y="5.7" width="3.4" height="4.6" rx=".6"/><path d="M5.4 8h1.7M10.5 8h1.8M11.2 6.9 12.5 8l-1.3 1.1"/></symbol>
+  <symbol id="hp-array" viewBox="0 0 16 16"><rect x="2.2" y="4.8" width="11.6" height="6.4" rx=".8"/><path d="M6.1 4.8v6.4M10 4.8v6.4"/></symbol>
+  <symbol id="hp-book" viewBox="0 0 16 16"><path d="M2.5 3.5h4A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5h-4ZM13.5 3.5h-4A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h4Z"/></symbol>
+  <symbol id="hp-keyboard" viewBox="0 0 16 16"><rect x="1.8" y="3.8" width="12.4" height="8.4" rx="1.4"/><path d="M4.2 6.4h.01M6.7 6.4h.01M9.2 6.4h.01M11.7 6.4h.01M4.2 9.5h.01M6.7 9.5h4.5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="site-brand" href="../index.html" aria-label="ED Viz — página inicial">
+      <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#hp-mark"></use></svg>
+      <span>ED Viz</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Guia</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+      <a href="../index.html#sala">Sala de aula</a>
+    </nav>
+    <div class="header-actions">
+      <a class="nav-button nav-button-fill" href="../visualizador.html">Abrir o Visualizador</a>
+    </div>
+    <details class="site-menu">
+      <summary aria-label="Abrir menu"><svg class="icon ico-menu" aria-hidden="true"><use href="#hp-menu"></use></svg><svg class="icon ico-close" aria-hidden="true"><use href="#hp-close"></use></svg></summary>
+      <nav class="site-menu-panel" aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Guia</a>
+        <a href="../index.html#como-funciona">Como funciona</a>
+        <a href="../index.html#sala">Sala de aula</a>
+        <a href="../visualizador.html">Abrir o Visualizador</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="site-wrap">
+    <nav class="crumbs" aria-label="Trilha">
+      <a href="../index.html">Início</a> / <a href="index.html">Guia</a> / <span aria-current="page">Árvore binária</span>
+    </nav>
+
+    <header class="guia-hero">
+      <div class="guia-hero-copy">
+        <h1>Árvore binária</h1>
+        <p class="guia-lead">Cada nó tem até dois filhos; na BST, cada comparação descarta um lado inteiro do caminho.</p>
+        <p class="guia-hero-meta">6 exemplos · BST e árvore simples</p>
+        <div class="guia-hero-actions">
+          <a class="btn primary" href="#experimente">Experimentar</a>
+          <a class="btn" href="#exemplos">Exemplos</a>
+        </div>
+      </div>
+      <div class="estrutura-art guia-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 170" focusable="false">
+                <path class="ea-edge ea-edge-active" d="M165 43.5 C158 60 138 66 122 77"/>
+                <path class="ea-edge" d="M195 43.5 C202 60 222 66 238 77"/>
+                <path class="ea-edge" d="M96 102 C91 115 82 121 72 130"/>
+                <path class="ea-edge ea-edge-active" d="M120 102 C125 115 134 121 144 130"/>
+                <circle class="ea-cell ea-active" cx="180" cy="32" r="19"/>
+                <circle class="ea-cell ea-active" cx="108" cy="88" r="18"/>
+                <circle class="ea-cell" cx="252" cy="88" r="18"/>
+                <circle class="ea-cell" cx="62" cy="142" r="16"/>
+                <circle class="ea-cell ea-active" cx="154" cy="142" r="16"/>
+                <text class="ea-value ea-value-active" x="180" y="36.5">50</text>
+                <text class="ea-value ea-value-active" x="108" y="92.5">30</text>
+                <text class="ea-value" x="252" y="92.5">70</text>
+                <text class="ea-value" x="62" y="146.5">20</text>
+                <text class="ea-value ea-value-active" x="154" y="146.5">40</text>
+              </svg>
+      </div>
+    </header>
+
+    <div class="guia-layout">
+      <nav class="guia-toc" aria-labelledby="guia-toc-titulo">
+        <p class="guia-toc-title" id="guia-toc-titulo">Nesta página</p>
+        <ol>
+          <li><a href="#o-que-e"><span class="guia-toc-num">01</span> O que é</a></li>
+          <li><a href="#experimente"><span class="guia-toc-num">02</span> Experimente</a></li>
+          <li><a href="#como-funciona"><span class="guia-toc-num">03</span> Como funciona</a></li>
+          <li><a href="#como-ler"><span class="guia-toc-num">04</span> Como ler no desenho</a></li>
+          <li><a href="#erros-comuns"><span class="guia-toc-num">05</span> Erros comuns</a></li>
+          <li><a href="#exemplos"><span class="guia-toc-num">06</span> Exemplos</a></li>
+        </ol>
+      </nav>
+
+      <article class="guia-article">
+        <section class="guia-section" id="o-que-e" aria-labelledby="o-que-e-titulo">
+          <h2 id="o-que-e-titulo">O que é</h2>
+          <p>Uma árvore binária organiza os nós em níveis: cada nó tem até dois filhos, um à esquerda e outro à direita, e o nó do topo é a raiz. Pense em uma árvore genealógica ou em um diagrama de decisões: cada resposta leva a um dos dois ramos. Um nó sem filhos é uma folha.</p>
+        </section>
+
+        <section class="guia-section guia-lab" id="experimente" data-guia-lab="arvore" aria-labelledby="experimente-titulo">
+          <h2 id="experimente-titulo">Experimente</h2>
+          <p>Insira, busque e remova valores na árvore binária de busca. O desenho mostra o estado real depois de cada operação.</p>
+          <div class="guia-lab-app">
+            <div class="guia-viz guia-lab-stage structure" data-lab-stage role="img" aria-label="Desenho da estrutura do laboratório"></div>
+            <div class="guia-lab-panel">
+              <form class="guia-lab-controls" data-lab-form>
+              <div class="guia-lab-field">
+                <label for="lab-arvore-valor">Valor</label>
+                <input id="lab-arvore-valor" name="valor" type="text" value="60" inputmode="numeric" autocomplete="off">
+              </div>
+                <div class="guia-lab-btns">
+              <button type="button" class="btn" data-lab-op="inserir">Inserir</button>
+              <button type="button" class="btn" data-lab-op="buscar">Buscar</button>
+              <button type="button" class="btn" data-lab-op="remover">Remover</button>
+                </div>
+              </form>
+              <div class="guia-lab-actions">
+                <button type="button" class="btn" data-lab-undo>Desfazer</button>
+                <button type="button" class="btn" data-lab-reset>Limpar</button>
+              </div>
+              <p class="guia-lab-error" data-lab-error role="alert" hidden></p>
+              <div class="guia-lab-code-wrap">
+                <p class="guia-lab-code-title">Código gerado</p>
+                <pre class="guia-lab-code" tabindex="0"><code data-lab-code></code></pre>
+              </div>
+              <div class="guia-step-explain" aria-live="polite">
+                <span class="guia-step-op" data-lab-opname></span>
+                <span class="guia-step-text" data-lab-explain></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="guia-section" id="como-funciona" aria-labelledby="como-funciona-titulo">
+          <h2 id="como-funciona-titulo">Como funciona</h2>
+          <p>Na árvore binária de busca (BST), os valores menores que um nó ficam à esquerda e os maiores ou iguais ficam à direita; por isso cada comparação descarta um lado inteiro do caminho. Na árvore binária simples, a ordem dos valores não importa: a inserção por nível (BFS) procura a primeira vaga livre da esquerda para a direita. Na BST, a remoção cobre folha, nó com um filho, nó com dois filhos (usando o sucessor) e raiz; na árvore simples, a remoção promove os filhos pela regra do código.</p>
+            <p>Os percursos em-ordem, pré-ordem e pós-ordem visitam os nós em ordens diferentes e usam a pilha de chamadas da recursão. Os seis exemplos do Visualizador vão do percurso em-ordem à remoção com promoção, passando pela busca e pela árvore simples.</p>
+        </section>
+
+        <section class="guia-section" id="como-ler" aria-labelledby="como-ler-titulo">
+          <h2 id="como-ler-titulo">Como ler no desenho</h2>
+          <p>Os nós são círculos ligados por curvas, com a raiz no topo. O <code>nó ativo</code> na operação do passo fica em azul forte; os nós já <code>visitados</code> na mesma operação ficam em azul suave. A <code>vaga</code> da próxima inserção aparece pontilhada e a conexão nova é revelada aos poucos; quando o ponteiro muda de nó, uma <code>seta contextual</code> mostra o caminho real entre um passo e outro. Como a árvore não tem rótulos permanentes de esquerda e direita, use a comparação com o nó atual para saber para que lado a busca desceu.</p>
+          <div class="guia-figura" data-guia-figura>
+            <div class="estrutura-art guia-figura-art" aria-hidden="true">
+              <svg viewBox="0 0 360 170" focusable="false">
+                <path class="ea-edge ea-edge-active" d="M165 43.5 C158 60 138 66 122 77"/>
+                <path class="ea-edge" d="M195 43.5 C202 60 222 66 238 77"/>
+                <path class="ea-edge" d="M96 102 C91 115 82 121 72 130"/>
+                <path class="ea-edge ea-edge-active" d="M120 102 C125 115 134 121 144 130"/>
+                <circle class="ea-cell ea-active" cx="180" cy="32" r="19"/>
+                <circle class="ea-cell ea-active" cx="108" cy="88" r="18"/>
+                <circle class="ea-cell" cx="252" cy="88" r="18"/>
+                <circle class="ea-cell" cx="62" cy="142" r="16"/>
+                <circle class="ea-cell ea-active" cx="154" cy="142" r="16"/>
+                <text class="ea-value ea-value-active" x="180" y="36.5">50</text>
+                <text class="ea-value ea-value-active" x="108" y="92.5">30</text>
+                <text class="ea-value" x="252" y="92.5">70</text>
+                <text class="ea-value" x="62" y="146.5">20</text>
+                <text class="ea-value ea-value-active" x="154" y="146.5">40</text>
+                <g data-figura-part="ativo"><circle class="fig-box" cx="180" cy="32" r="23"/></g>
+                <g data-figura-part="visitados"><circle class="fig-box" cx="108" cy="88" r="22"/><circle class="fig-box" cx="154" cy="142" r="20"/></g>
+                <g data-figura-part="vaga"><circle class="fig-dash" cx="252" cy="142" r="16"/></g>
+                <g data-figura-part="seta"><path class="fig-arrow" d="M160 48 C151 62 137 68 124 78"/><path class="fig-arrow" d="M123 77l4-9M123 77l10 1"/></g>
+              </svg>
+            </div>
+            <ul class="guia-figura-legenda" role="list">
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="ativo" aria-pressed="false" aria-describedby="fig-ativo-desc">nó ativo</button>
+              <span id="fig-ativo-desc">O nó ativo é o que a operação do passo está examinando ou alterando; no Visualizador ele recebe o realce azul mais forte.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="visitados" aria-pressed="false" aria-describedby="fig-visitados-desc">visitados</button>
+              <span id="fig-visitados-desc">Os nós já visitados na mesma operação ficam em azul suave, mostrando o caminho ou o percurso que já passou por eles.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="vaga" aria-pressed="false" aria-describedby="fig-vaga-desc">vaga</button>
+              <span id="fig-vaga-desc">A vaga pontilhada aparece durante a inserção: é o primeiro espaço livre em ordem de nível, da esquerda para a direita.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="seta" aria-pressed="false" aria-describedby="fig-seta-desc">seta contextual</button>
+              <span id="fig-seta-desc">Quando o ponteiro muda de nó, uma seta curva mostra a transição real entre o nó anterior e o atual.</span>
+            </li>
+            </ul>
+            <p class="guia-figura-status" data-figura-status aria-live="polite">Selecione um rótulo para destacar a região correspondente no desenho.</p>
+          </div>
+        </section>
+
+        <section class="guia-section" id="erros-comuns" aria-labelledby="erros-comuns-titulo">
+          <h2 id="erros-comuns-titulo">Erros comuns</h2>
+          <ul>
+            <li>Achar que toda árvore binária é uma árvore de busca: na BST, menores à esquerda e maiores à direita; na árvore simples, a inserção é por nível e não ordena por valor.</li>
+            <li>Na BST, remover um nó com dois filhos sem achar o sucessor (o menor nó da subárvore direita) e religar os ponteiros corretamente.</li>
+            <li>Esquecer de religar o pai ao filho promovido na remoção: os nós abaixo continuam existindo, mas ficam fora da árvore.</li>
+            <li>Confundir os percursos: em-ordem visita esquerda → nó → direita; pré-ordem visita nó → esquerda → direita; pós-ordem visita esquerda → direita → nó.</li>
+          </ul>
+        </section>
+
+        <section class="guia-section guia-exemplos-secao" id="exemplos" aria-labelledby="exemplos-titulo">
+                    <h2 id="exemplos-titulo">Exemplos (6)</h2>
+          <p>Abra cada exemplo para entender o que observar. Use o miniplayer para navegar pelos passos ou abra no Visualizador para editar e executar.</p>
+          <ul class="guia-exemplos" role="list">
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-arvore-em-ordem" data-exemplo="arvore-em-ordem">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Árvore binária — percurso em-ordem</h3>
+                <p class="guia-exemplo-meta"><code>arvore-em-ordem.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">A recursão visita esquerda, nó e direita; acompanhe a pilha de chamadas e a ordem crescente.</p>
+              <div class="guia-mini" data-guia-mini="arvore-em-ordem">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Árvore binária — percurso em-ordem"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Árvore binária — percurso em-ordem">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=arvore-em-ordem" aria-label="Abrir no Visualizador: Árvore binária — percurso em-ordem">Abrir no Visualizador</a>
+            </article>
+          </li>
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-arvore-busca" data-exemplo="arvore-busca">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Árvore binária — busca iterativa</h3>
+                <p class="guia-exemplo-meta"><code>arvore-busca.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">O ponteiro atual desce pela árvore comparando o alvo com cada nó até encontrar 40.</p>
+              <div class="guia-mini" data-guia-mini="arvore-busca">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Árvore binária — busca iterativa"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Árvore binária — busca iterativa">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=arvore-busca" aria-label="Abrir no Visualizador: Árvore binária — busca iterativa">Abrir no Visualizador</a>
+            </article>
+          </li>
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-arvore-bst" data-exemplo="arvore-bst">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Árvore binária de busca — inserção, busca e percursos</h3>
+                <p class="guia-exemplo-meta"><code>arvore-bst.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">Menores à esquerda e maiores à direita; veja inserção, busca e os percursos em/pré/pós-ordem.</p>
+              <div class="guia-mini" data-guia-mini="arvore-bst">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Árvore binária de busca — inserção, busca e percursos"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Árvore binária de busca — inserção, busca e percursos">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=arvore-bst" aria-label="Abrir no Visualizador: Árvore binária de busca — inserção, busca e percursos">Abrir no Visualizador</a>
+            </article>
+          </li>
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-arvore-bst-remocao" data-exemplo="arvore-bst-remocao">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Árvore binária de busca — remoção (folha, um e dois filhos)</h3>
+                <p class="guia-exemplo-meta"><code>arvore-bst-remocao.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">Compare a remoção de folha, de nó com um filho e de nó com dois filhos usando o sucessor.</p>
+              <div class="guia-mini" data-guia-mini="arvore-bst-remocao">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Árvore binária de busca — remoção (folha, um e dois filhos)"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Árvore binária de busca — remoção (folha, um e dois filhos)">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=arvore-bst-remocao" aria-label="Abrir no Visualizador: Árvore binária de busca — remoção (folha, um e dois filhos)">Abrir no Visualizador</a>
+            </article>
+          </li>
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-arvore-simples" data-exemplo="arvore-simples">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Árvore binária simples — inserção por nível</h3>
+                <p class="guia-exemplo-meta"><code>arvore-simples.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">A inserção por nível (BFS) procura a primeira vaga livre da esquerda para a direita.</p>
+              <div class="guia-mini" data-guia-mini="arvore-simples">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Árvore binária simples — inserção por nível"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Árvore binária simples — inserção por nível">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=arvore-simples" aria-label="Abrir no Visualizador: Árvore binária simples — inserção por nível">Abrir no Visualizador</a>
+            </article>
+          </li>
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-arvore-simples-remocao" data-exemplo="arvore-simples-remocao">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Árvore binária simples — remoção com promoção</h3>
+                <p class="guia-exemplo-meta"><code>arvore-simples-remocao.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">A remoção promove os filhos pela regra do código; acompanhe folha, um filho, dois filhos e raiz.</p>
+              <div class="guia-mini" data-guia-mini="arvore-simples-remocao">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Árvore binária simples — remoção com promoção"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Árvore binária simples — remoção com promoção">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=arvore-simples-remocao" aria-label="Abrir no Visualizador: Árvore binária simples — remoção com promoção">Abrir no Visualizador</a>
+            </article>
+          </li>
+          </ul>
+        </section>
+
+        <nav class="guia-prevnext" aria-label="Outras estruturas">
+        <a class="guia-prevnext-link is-prev" href="lista-encadeada.html"><span class="guia-prevnext-dir">← anterior</span><span class="guia-prevnext-nome">Lista encadeada</span></a>
+        <a class="guia-prevnext-link is-hub" href="index.html">Guia</a>
+        <a class="guia-prevnext-link is-next" href="../index.html#estruturas"><span class="guia-prevnext-dir">voltar →</span><span class="guia-prevnext-nome">Início</span></a>
+      </nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="sobre">
+  <div class="site-wrap footer-grid">
+    <div class="footer-brand-col">
+      <a class="site-brand" href="../index.html" aria-label="ED Viz — página inicial">
+        <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#hp-mark"></use></svg>
+        <span>ED Viz</span>
+      </a>
+      <p>Visualizador de Estruturas de Dados. Código aberto, roda no navegador.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Produto</h2>
+      <a href="../visualizador.html">Abrir o Visualizador</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+      <a href="index.html">Guia de estruturas</a>
+    </div>
+    <div class="footer-col">
+      <h2>Estruturas</h2>
+      <a href="pilha.html">Pilha</a>
+      <a href="fila.html">Fila</a>
+      <a href="lista-encadeada.html">Lista encadeada</a>
+      <a href="arvore-binaria.html">Árvore binária</a>
+      <a href="array.html">Array</a>
+    </div>
+    <div class="footer-col">
+      <h2>Aprender</h2>
+      <a href="../index.html#sala">Para a sala de aula</a>
+      <a href="arvore-binaria.html#exemplo-arvore-busca">Busca em árvore</a>
+      <a href="fila.html#exemplo-fila-indices">Fila com índices</a>
+    </div>
+    <div class="footer-col">
+      <h2>Projeto</h2>
+      <a href="https://github.com/ThiagoM22/ProjetoEstruturaDeDados" rel="noopener">Repositório</a>
+      <a href="https://github.com/ThiagoM22/ProjetoEstruturaDeDados/blob/main/LICENSE" rel="noopener">Licença MIT</a>
+    </div>
+  </div>
+  <div class="site-wrap footer-base">
+    <p>ED Viz · feito para aprender Estruturas de Dados.</p>
+    <span>Sem conta. Sem instalação. O código fica no seu navegador.</span>
+  </div>
+</footer>
+<script type="module" src="../js/guia.js"></script>
+</body>
+</html>

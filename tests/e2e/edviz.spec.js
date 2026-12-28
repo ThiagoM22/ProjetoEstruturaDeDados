@@ -6,27 +6,15 @@
  */
 // @ts-check
 const { test, expect } = require('@playwright/test');
+const { carregarExemplo } = require('./_exemplos');
 
 test.beforeEach(async ({ page }) => {
   /* animações desligadas: passos determinísticos para os testes */
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-async function trocarExemplo(page, id) {
-  await page.evaluate((exId) => {
-    const sel = document.getElementById('exampleSelect');
-    sel.value = exId;
-    sel.dispatchEvent(new Event('change', { bubbles: true }));
-  }, id);
-}
-
 async function executarPausado(page, exemplo) {
-  await trocarExemplo(page, exemplo);
-  await page.click('#btnRun');
-  const play = page.locator('#btnPlay');
-  if ((await play.textContent()) === '❚❚') await play.click();
-  const first = page.locator('#btnFirst');
-  if (await first.isEnabled()) await first.click();
+  await carregarExemplo(page, exemplo);
 }
 
 /* O editor é uma gaveta: só existe na tela quando o aluno abre Código. */
@@ -35,35 +23,9 @@ async function abrirCodigo(page) {
   await expect(page.locator('#codePanel')).toBeVisible();
 }
 
-test('primeiro contato mostra a estrutura, não um palco vazio', async ({ page }) => {
-  await page.goto('/visualizador.html');
-  /* a primeira visita abre em um passo com conteúdo real do exemplo;
-   * Executar continua reiniciando do passo 1 */
-  const indice = await page.evaluate(() => parseInt(document.getElementById('slider').value, 10));
-  expect(indice).toBeGreaterThan(0);
-  await expect(page.locator('#canvasTitle')).toContainText('Pilha');
-  expect(await page.locator('#structure .stack-cell').count()).toBeGreaterThan(0);
-  await expect(page.locator('#structure')).not.toContainText('A pilha está vazia');
-  /* o passo é uma prévia, não uma reprodução que o aluno pausou */
-  await expect(page.locator('#vizRunStateText')).toHaveText('prévia');
-  await page.click('#btnNext');
-  await expect(page.locator('#vizRunStateText')).toHaveText('pausado');
-});
-
-test('trocar de exemplo abre em prévia, não em palco vazio', async ({ page }) => {
-  await page.goto('/visualizador.html');
-  await trocarExemplo(page, 'lista-dupla');
-  await expect(page.locator('#vizRunStateText')).toHaveText('prévia');
-  await expect(page.locator('#canvasTitle')).toContainText('Lista duplamente encadeada');
-  const passo = await page.evaluate(() => parseInt(document.getElementById('slider').value, 10));
-  expect(passo).toBeGreaterThan(0);
-  expect(await page.locator('#structure .list-node').count()).toBeGreaterThan(0);
-});
-
-test('carrega, executa e navega o exemplo padrão', async ({ page }) => {
+test('carrega código no editor, executa e navega os passos', async ({ page }) => {
   await page.goto('/visualizador.html');
   await expect(page).toHaveTitle(/ED Viz/);
-  await expect(page.locator('#canvasTitle')).toContainText('Pilha');
   await executarPausado(page, 'pilha-array');
   await expect(page.locator('#stepLabel')).toHaveText(/^1 \/ \d+$/);
   for (let i = 0; i < 3; i++) await page.click('#btnNext');
@@ -120,77 +82,6 @@ test('debug: Tab/Enter não editam o código travado (EU-01)', async ({ page }) 
   expect(await page.inputValue('#code')).toBe(antes);
   await page.keyboard.press('Escape');
   await expect(page.locator('#code')).toHaveJSProperty('readOnly', false);
-});
-
-test('persistência: código por aba sobrevive à troca e ao reload (EU-09)', async ({ page }) => {
-  await page.goto('/visualizador.html');
-  await abrirCodigo(page);
-  await page.fill('#code', 'const pilha = [1];\npilha.push(2);');
-  await trocarExemplo(page, 'fila-array');
-  await expect(page.locator('#code')).toHaveValue(/fila/);
-  await trocarExemplo(page, 'pilha-array');
-  await expect(page.locator('#code')).toHaveValue('const pilha = [1];\npilha.push(2);');
-  await page.reload();
-  await expect(page.locator('#code')).toHaveValue('const pilha = [1];\npilha.push(2);');
-});
-
-test('migração: edviz.code antigo vira o buffer da aba ativa', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('edviz.code', 'let antigo = 1;\n');
-    localStorage.setItem('edviz.example', 'pilha-array');
-  });
-  await page.goto('/visualizador.html');
-  await expect(page.locator('#code')).toHaveValue('let antigo = 1;\n');
-  await page.reload();
-  await expect(page.locator('#code')).toHaveValue('let antigo = 1;\n');
-});
-
-test('abas do editor: navegação por teclado (EU-08)', async ({ page }) => {
-  await page.goto('/visualizador.html');
-  await abrirCodigo(page);
-  await trocarExemplo(page, 'fila-array');
-  const nomes = page.locator('#tabs .tab .tab-name');
-  await expect(nomes).toHaveCount(2);
-  /* as setas movem o foco sem ativar a aba */
-  await nomes.first().focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(nomes.nth(1)).toBeFocused();
-  await expect(page.locator('#tabs .tab.active')).toHaveAttribute('data-tab', 'fila-array');
-  /* Enter ativa a aba focada */
-  await page.keyboard.press('ArrowLeft');
-  await expect(nomes.first()).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#tabs .tab.active')).toHaveAttribute('data-tab', 'pilha-array');
-  await expect(page.locator('#tabs .tab.active .tab-name')).toHaveAttribute('aria-current', 'true');
-});
-
-test('cabeçalho do roteiro comporta várias abas sem vazar sobre o editor', async ({ page }) => {
-  await page.goto('/visualizador.html');
-  await abrirCodigo(page);
-  /* nomes longos o bastante para o max-content das abas passar da largura
-   * disponível — o caso em que o flex-wrap criava uma terceira linha */
-  for (const id of ['fila-array', 'lista-encadeada', 'arvore-bst', 'lista-dupla', 'arvore-em-ordem']) {
-    await trocarExemplo(page, id);
-  }
-  const m = await page.evaluate(() => {
-    const head = document.querySelector('.code-head').getBoundingClientRect();
-    const actions = document.querySelector('.code-actions').getBoundingClientRect();
-    const tabs = document.getElementById('tabs').getBoundingClientRect();
-    return {
-      abas: document.querySelectorAll('#tabs .tab').length,
-      scrollH: document.querySelector('.code-head').scrollHeight,
-      clientH: document.querySelector('.code-head').clientHeight,
-      acoesAbaixo: Math.round(actions.bottom - head.bottom),
-      acoesAcima: Math.round(head.top - actions.top),
-      abasVisiveis: tabs.width > 0 && tabs.height > 0
-    };
-  });
-  expect(m.abas).toBeGreaterThan(1);
-  expect(m.abasVisiveis).toBe(true);
-  /* o cabeçalho não cresce nem deixa o cluster de ações descer sobre o código */
-  expect(m.scrollH).toBeLessThanOrEqual(m.clientH);
-  expect(m.acoesAbaixo).toBeLessThanOrEqual(0);
-  expect(m.acoesAcima).toBeLessThanOrEqual(0);
 });
 
 test('layout empilha em janela estreita', async ({ page }) => {
@@ -307,7 +198,7 @@ test('topbar: menu Mais agrupa Guia e Como usar e fecha com Esc', async ({ page 
   await page.click('#btnTopMenu');
   await expect(page.locator('#linkGuia')).toBeVisible();
   await expect(page.locator('#btnHelp')).toBeVisible();
-  await expect(page.locator('#linkGuia')).toHaveAttribute('href', 'index.html#estruturas');
+  await expect(page.locator('#linkGuia')).toHaveAttribute('href', 'guia/index.html');
 
   await page.keyboard.press('Escape');
   await expect(page.locator('#linkGuia')).toBeHidden();
@@ -603,7 +494,7 @@ test('Ampliar o editor cobre a tela inteira e restaura a largura anterior', asyn
   await expect.poll(largura).toBe(antes);
 });
 
-test('abas e divisória não avançam a execução', async ({ page }) => {
+test('divisória não avança a execução', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto('/visualizador.html');
   await executarPausado(page, 'arvore-bst');
@@ -621,11 +512,6 @@ test('abas e divisória não avançam a execução', async ({ page }) => {
   await page.locator('#inspTabVars').focus();
   await expect(page.locator('#inspTabVars')).toBeFocused();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#stepLabel')).toHaveText(passo);
-
-  /* o Roteiro já está em coluna no desktop; a aba ativa recebe o foco */
-  await page.locator('#tabs .tab.active .tab-name').focus();
-  await page.keyboard.press('ArrowLeft');
   await expect(page.locator('#stepLabel')).toHaveText(passo);
 
   await page.click('#btnDockToggle');
@@ -728,7 +614,7 @@ test('play fica indisponível quando a execução falhou', async ({ page }) => {
 test('Roteiro abre na largura da coluna e sinaliza a cauda da linha', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/visualizador.html');
-  await trocarExemplo(page, 'lista-dupla');
+  await carregarExemplo(page, 'lista-dupla');
   await abrirCodigo(page);
   const largura = await page.locator('#codePanel').evaluate((el) => el.getBoundingClientRect().width);
   expect(largura).toBeGreaterThanOrEqual(420);
@@ -749,6 +635,8 @@ test('Roteiro abre na largura da coluna e sinaliza a cauda da linha', async ({ p
 test('histórico dimensiona pelo conteúdo e não cobre metade do palco', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto('/visualizador.html');
+  await carregarExemplo(page, 'pilha-array');
+  await page.click('#btnLast');
   await expect(page.locator('#codePanel')).toBeVisible();
   const larguraCode = await page.evaluate(() => Math.round(document.getElementById('codePanel').getBoundingClientRect().width));
   expect(larguraCode).toBeGreaterThanOrEqual(340);
@@ -772,7 +660,7 @@ test('histórico dimensiona pelo conteúdo e não cobre metade do palco', async 
 test('lista dupla mantém PREV/NEXT legíveis no recorte de 1024', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto('/visualizador.html');
-  await trocarExemplo(page, 'lista-dupla');
+  await carregarExemplo(page, 'lista-dupla');
   /* vai ao passo com o maior número de nós já ligados (a lista cheia) */
   const cheio = await page.evaluate(() => {
     const s = document.getElementById('slider');
@@ -991,7 +879,8 @@ test('Margem aberta não trava a largura do Roteiro e o overflow aparece na hora
 test('1024: abrir a Margem fecha o Roteiro e a árvore cabe na área visível', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto('/visualizador.html');
-  await trocarExemplo(page, 'arvore-bst');
+  await carregarExemplo(page, 'arvore-bst');
+  await page.click('#btnLast');
   await expect(page.locator('#codePanel')).toBeVisible();
 
   await page.click('#btnToggleSide');
@@ -1049,7 +938,7 @@ test('exemplo de árvore no primeiro passo aguarda a raiz em vez de recomendar o
 test('390: inserção na lista dupla mostra o nó pendente e parte da lista existente', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/visualizador.html');
-  await trocarExemplo(page, 'lista-dupla');
+  await carregarExemplo(page, 'lista-dupla');
 
   const encontrado = await page.evaluate(() => {
     const s = document.getElementById('slider');
@@ -1098,7 +987,7 @@ test('rótulos funcionais respeitam o piso de 11px', async ({ page }) => {
   };
   conferir(await medir());
   for (const id of ['fila-array', 'lista-dupla', 'meu-array']) {
-    await trocarExemplo(page, id);
+    await carregarExemplo(page, id);
     conferir(await medir());
   }
 });

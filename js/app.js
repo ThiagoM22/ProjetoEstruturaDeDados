@@ -2,6 +2,42 @@
 (function () {
   'use strict';
 
+  function exemploDaUrl() {
+    try {
+      if (typeof URLSearchParams !== 'function') return null;
+      if (typeof window === 'undefined' || !window.location) return null;
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('exemplo');
+      if (!id || !DSV.EXAMPLES) return null;
+      var ex = DSV.EXAMPLES.filter(function (e) { return e.id === id; })[0] || null;
+      if (!ex) return null;
+      var passo = parseInt(params.get('passo'), 10);
+      return { example: ex, passo: isFinite(passo) && passo > 0 ? passo : 0 };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function irParaPreviaDoExemplo(info) {
+    var lista = steps();
+    if (!lista.length || (state.trace && state.trace.error)) return;
+    var alvo = 0;
+    if (info.passo) {
+      alvo = Math.max(0, Math.min(lista.length - 1, info.passo - 1));
+    } else {
+      var sticky = null;
+      var comConteudo = [];
+      for (var i = 0; i < lista.length && comConteudo.length < 3; i++) {
+        var res = DSV.chooseStructure(lista[i], { opsMap: state.opsMap, sticky: sticky });
+        sticky = res.sticky;
+        if (res.selection && DSV.candidateHasContent(lista[i], res.selection)) comConteudo.push(i);
+      }
+      if (comConteudo.length) alvo = comConteudo[Math.min(2, comConteudo.length - 1)];
+      else if (info.example.id === 'meu-array') alvo = Math.min(lista.length - 1, 67);
+    }
+    if (alvo > 0) goto(alvo);
+  }
+
   var DSV = window.DSV;
   var esc = DSV.escapeHtml;
   var $ = function (id) { return document.getElementById(id); };
@@ -14,8 +50,6 @@
     highlight: $('highlight'),
     gutter: $('gutterInner'),
     lineHilite: $('lineHilite'),
-    tabs: $('tabs'),
-    exampleSelect: $('exampleSelect'),
     btnRun: $('btnRun'),
     btnDebug: $('btnDebug'),
     roteiroRunSlot: $('roteiroRunSlot'),
@@ -24,6 +58,7 @@
     debugInfo: $('debugInfo'),
     btnExitDebug: $('btnExitDebug'),
     structure: $('structure'),
+    vizEmptyHint: $('vizEmptyHint'),
     structureSelect: $('structureSelect'),
     topbarStructureSlot: $('topbarStructureSlot'),
     vizStructureSlot: $('vizStructureSlot'),
@@ -52,7 +87,6 @@
     btnHelpClose: $('btnHelpClose'),
     sideHint: $('sideHint'),
     btnSideHintClose: $('btnSideHintClose'),
-    linkGuia: $('linkGuia'),
     helpDialog: $('helpDialog'),
     splitLeft: $('splitLeft'),
     layout: $('layout'),
@@ -139,9 +173,9 @@
   var CODE_ZOOM_MAX = 2;
   var CODE_ZOOM_STEP = 0.1;
   var HOVER_DELAY = 350;    /* tempo com o mouse parado sobre a variável */
-  var STORAGE_CODE = 'edviz.code';        /* legado: migrado para STORAGE_BUFFERS */
-  var STORAGE_EX = 'edviz.example';
-  var STORAGE_BUFFERS = 'edviz.buffers';  /* código guardado por aba (id do exemplo) */
+  var STORAGE_CODE = 'edviz.code';
+  var STORAGE_BUFFERS_LEGADO = 'edviz.buffers';
+  var STORAGE_EX_LEGADO = 'edviz.example';
   var STORAGE_WORKSPACE = 'edviz.workspace';
   var STORAGE_SIDE_HINT = 'edviz.sideHintSeen'; /* dica de primeiro uso da Margem */
 
@@ -170,14 +204,6 @@
     inspectorTab: 'vars'
   };
 
-  var GUIA = {
-    array:  { pagina: 'index.html#estruturas', nome: 'Array' },
-    pilha:  { pagina: 'index.html#estruturas', nome: 'Pilha' },
-    fila:   { pagina: 'index.html#estruturas', nome: 'Fila' },
-    lista:  { pagina: 'index.html#estruturas', nome: 'Lista encadeada' },
-    arvore: { pagina: 'index.html#estruturas', nome: 'Árvore binária' }
-  };
-
   var state = {
     trace: null,
     traceCode: null,   /* código que gerou o trace (o hover só vale para ele) */
@@ -187,7 +213,6 @@
     speed: 1,
     debug: false,      /* modo debug: cada tecla executa a próxima linha */
     stale: false,      /* o código foi editado depois da execução */
-    preview: false,    /* primeiro contato: passo de prévia, ainda sem ação do aluno */
     forced: null,      /* estrutura escolhida manualmente {type,id,label} */
     sticky: null,      /* última seleção automática */
     candidates: [],
@@ -195,9 +220,6 @@
     commands: [],      /* operações da execução (eventos + chamadas reconhecidas) */
     visit: { order: [], map: {} },
     errorLine: null,
-    tabs: [],          /* exemplos abertos como abas */
-    activeTab: null,   /* aba ativa (id do exemplo) */
-    buffers: {},       /* código guardado de cada aba, por id do exemplo */
     events: []         /* log de eventos da execução (pré-computado, como commands) */
   };
 
@@ -502,9 +524,8 @@
     syncScroll();
   }
 
-  /* Grava o código de todas as abas (por exemplo) no localStorage. */
-  function saveBuffers() {
-    try { localStorage.setItem(STORAGE_BUFFERS, JSON.stringify(state.buffers)); } catch (e) { /* ignora */ }
+  function saveCode() {
+    try { localStorage.setItem(STORAGE_CODE, els.code.value); } catch (e) { /* ignora */ }
   }
 
   /* O código foi editado depois da execução: nada na tela pode continuar
@@ -521,13 +542,12 @@
     }
   }
 
-  function onEdit() {
+  function onEdit(persistir) {
     hideVarTip();
     renderHighlight();
     renderGutter();
     syncScroll();
-    if (state.activeTab) state.buffers[state.activeTab] = els.code.value;
-    saveBuffers();
+    if (persistir !== false) saveCode();
     state.stale = !!(state.trace && els.code.value !== state.traceCode);
     if (state.stale) updateStaleUI();
     updateVizChrome();
@@ -835,31 +855,6 @@
     revealVizOnNarrow();
   }
 
-  /* Primeiro contato: o portal abre com a estrutura já visível em vez de um
-   * palco vazio. O passo escolhido é o primeiro em que o exemplo atual tem
-   * conteúdo; Executar continua começando do primeiro passo, e um link com
-   * ?passo=N manda mais que esta prévia. */
-  function previewFirstStructure() {
-    var st = steps();
-    if (!st.length || state.trace && state.trace.error) return false;
-    var sticky = null;
-    var withContent = [];
-    for (var i = 0; i < st.length && withContent.length < 3; i++) {
-      var res = DSV.chooseStructure(st[i], { opsMap: state.opsMap, sticky: sticky });
-      sticky = res.sticky;
-      if (res.selection && DSV.candidateHasContent(st[i], res.selection)) withContent.push(i);
-    }
-    if (!withContent.length) return false;
-    /* o terceiro passo com conteúdo costuma mostrar a estrutura já formada
-     * (três pushes, três nós, três células) sem pular para o fim do trace */
-    goto(withContent[Math.min(2, withContent.length - 1)]);
-    /* o passo é uma prévia até o aluno agir: não é uma reprodução pausada */
-    state.preview = true;
-    updateVizChrome();
-    updateStateInfo();
-    return true;
-  }
-
   /* No layout empilhado, executar rola até o desenho: o aluno acabou de pedir
    * para ver o código rodar, e as barras fixas do rodapé cobrem a parte de
    * baixo do painel se ele ficar na posição anterior. */
@@ -956,119 +951,6 @@
     els.structureSelect.innerHTML = html;
     els.structureSelect.value = 'auto';
     syncStructureVisibility();
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Abas do editor (exemplos abertos)                                   */
-  /* ------------------------------------------------------------------ */
-
-  function exampleById(id) {
-    return DSV.EXAMPLES.filter(function (e) { return e.id === id; })[0] || null;
-  }
-
-  /* O link "Guia" acompanha o exemplo ativo: abre a página da estrutura que
-   * está sendo visualizada, não o índice genérico. */
-  function updateGuiaLink() {
-    if (!els.linkGuia) return;
-    var ex = state.activeTab ? exampleById(state.activeTab) : null;
-    var est = ex && ex.estrutura ? GUIA[ex.estrutura] : null;
-    els.linkGuia.href = est ? est.pagina : 'index.html';
-    els.linkGuia.title = est ? 'Ler sobre ' + est.nome : 'Guia de estruturas de dados';
-    els.linkGuia.setAttribute('aria-label', est ? 'Guia: ' + est.nome : 'Guia de estruturas de dados');
-  }
-
-  function renderTabs() {
-    if (els.codePanel && els.codePanel.classList) {
-      els.codePanel.classList.toggle('has-multiple-tabs', state.tabs.length > 1);
-    }
-    if (els.tabs) els.tabs.hidden = state.tabs.length < 2;
-    var html = '';
-    state.tabs.forEach(function (id) {
-      var ex = exampleById(id);
-      var active = id === state.activeTab;
-      html += '<div class="tab' + (active ? ' active' : '') + '" data-tab="' + esc(id) + '" title="' + esc(ex ? ex.name : id) + '">' +
-        '<button type="button" class="tab-name"' + (active ? ' aria-current="true"' : '') + '>' + esc(id + '.js') + '</button>' +
-        '<button type="button" class="tab-close" data-close="' + esc(id) + '" title="Fechar aba" aria-label="Fechar ' + esc(id + '.js') + '">×</button>' +
-        '</div>';
-    });
-    els.tabs.innerHTML = html;
-    if (typeof els.tabs.querySelector === 'function') {
-      var active = els.tabs.querySelector('.tab.active');
-      if (active && typeof active.scrollIntoView === 'function') {
-        try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* ignora */ }
-      }
-    }
-  }
-
-  function loadExample(id) {
-    var ex = exampleById(id);
-    if (!ex) return;
-    /* cada aba mantém o próprio código: reabrir um exemplo restaura as edições */
-    var buffered = state.buffers[id];
-    els.code.value = buffered != null ? buffered : ex.code;
-    codeScrollHold = false;
-    codeScrollX = 0;
-    els.exampleSelect.value = ex.id;
-    els.exampleSelect.title = ex.name;
-    try { localStorage.setItem(STORAGE_EX, ex.id); } catch (e) { /* ignora */ }
-    updateGuiaLink();
-    onEdit();
-    fitCodeColumn();
-    run();
-    /* escolher um exemplo é o mesmo primeiro contato: abre na prévia com a
-     * estrutura formada, em vez de um passo 1 vazio com estado "pausado" */
-    previewFirstStructure();
-  }
-
-  function openTab(id) {
-    if (!exampleById(id)) return;
-    if (state.tabs.indexOf(id) < 0) {
-      state.tabs.push(id);
-      while (state.tabs.length > 4) state.tabs.shift();
-    }
-    state.activeTab = id;
-    renderTabs();
-    loadExample(id);
-  }
-
-  /* Link direto para um exemplo e um passo: `?exemplo=pilha-array&passo=4`.
-   * O passo é 1-based, igual ao rótulo da interface. Quando há passo, o link
-   * mostra o código original do exemplo (não o buffer editado pelo usuário),
-   * porque o número do passo só faz sentido sobre o código que o gerou; o
-   * buffer original continua salvo no localStorage. */
-  function applyDeepLink() {
-    var params;
-    try { params = new URLSearchParams(window.location.search); } catch (e) { return false; }
-    var ex = exampleById(params.get('exemplo'));
-    if (!ex) return false;
-
-    var passo = parseInt(params.get('passo'), 10);
-    var comPasso = isFinite(passo) && passo > 0;
-    var tinhaBuffer = Object.prototype.hasOwnProperty.call(state.buffers, ex.id);
-    var bufferAnterior = state.buffers[ex.id];
-
-    if (comPasso) state.buffers[ex.id] = ex.code;
-    openTab(ex.id);
-    if (!comPasso) return false;
-
-    if (tinhaBuffer) state.buffers[ex.id] = bufferAnterior;
-    else delete state.buffers[ex.id];
-    saveBuffers();
-    stopPlay();
-    goto(passo - 1);
-    revealVizOnNarrow();
-    return true;
-  }
-
-  function closeTab(id) {
-    var i = state.tabs.indexOf(id);
-    if (i < 0 || state.tabs.length <= 1) return;
-    state.tabs.splice(i, 1);
-    if (state.activeTab === id) {
-      openTab(state.tabs[Math.max(0, i - 1)]);
-    } else {
-      renderTabs();
-    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -2234,7 +2116,6 @@
      * já explicam a falha; Executar é o caminho para tentar de novo */
     if (state.trace && state.trace.error) return;
     if (state.playing) { stopPlay(); return; }
-    state.preview = false;
     var n = steps().length;
     if (!n) return;
     if (state.index >= n - 1) goto(0);
@@ -2278,7 +2159,7 @@
 
   function goto(i) {
     hideVarTip();
-    state.preview = false;
+    updateEmptyHint();
     var st = steps();
     if (!st.length) {
       els.stepLabel.textContent = '0 / 0';
@@ -2650,14 +2531,18 @@
     els.structureInfo.innerHTML = html;
   }
 
+  function updateEmptyHint() {
+    if (!els.vizEmptyHint) return;
+    var vazio = !steps().length && !(state.trace && state.trace.error);
+    els.vizEmptyHint.hidden = !vazio;
+  }
+
   function runState() {
     if (state.debug) return { mode: 'debug', label: 'depuração' };
     if (state.playing) return { mode: 'running', label: 'executando' };
     if (state.stale) return { mode: 'stale', label: 'editado' };
     /* a execução que parou em erro não é "pausada": o trace terminou mal */
     if (state.trace && state.trace.error) return { mode: 'error', label: 'falhou' };
-    /* primeiro contato: o passo já mostra conteúdo, mas nada foi reproduzido */
-    if (state.preview) return { mode: 'preview', label: 'prévia' };
     if (state.trace && steps().length) return { mode: 'paused', label: 'pausado' };
     return { mode: 'idle', label: 'pronto' };
   }
@@ -3073,53 +2958,6 @@
     }
   });
 
-  els.exampleSelect.addEventListener('change', function () {
-    openTab(this.value);
-  });
-
-  els.tabs.addEventListener('click', function (ev) {
-    var t = ev.target;
-    var closeId = t && typeof t.getAttribute === 'function' ? t.getAttribute('data-close') : null;
-    if (closeId) { closeTab(closeId); return; }
-    var tab = t && typeof t.closest === 'function' ? t.closest('.tab') : null;
-    if (tab) openTab(tab.getAttribute('data-tab'));
-  });
-
-  /* clicar na aba com a roda do mouse (botão do meio) fecha, como no VS Code */
-  els.tabs.addEventListener('mousedown', function (ev) {
-    if (ev.button !== 1) return;
-    if (typeof ev.preventDefault === 'function') ev.preventDefault(); /* sem rolagem automática */
-  });
-
-  els.tabs.addEventListener('auxclick', function (ev) {
-    if (ev.button !== 1) return;
-    var t = ev.target;
-    var tab = t && typeof t.closest === 'function' ? t.closest('.tab') : null;
-    if (!tab || typeof tab.getAttribute !== 'function') return;
-    if (typeof ev.preventDefault === 'function') ev.preventDefault();
-    closeTab(tab.getAttribute('data-tab'));
-  });
-
-  /* teclado nas abas: as setas movem o foco; Enter/Espaço ativam a aba
-   * focada (clique nativo do botão) */
-  els.tabs.addEventListener('keydown', function (ev) {
-    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
-    var t = ev.target;
-    if (!t || typeof t.closest !== 'function') return;
-    var tab = t.closest('.tab');
-    if (!tab || typeof tab.getAttribute !== 'function') return;
-    if (typeof ev.preventDefault === 'function') ev.preventDefault();
-    if (typeof ev.stopPropagation === 'function') ev.stopPropagation();
-    var id = tab.getAttribute('data-tab');
-    var i = state.tabs.indexOf(id);
-    if (i < 0) return;
-    var j = ev.key === 'ArrowLeft' ? (i - 1 + state.tabs.length) % state.tabs.length : (i + 1) % state.tabs.length;
-    if (typeof els.tabs.querySelector === 'function') {
-      var nt = els.tabs.querySelector('.tab[data-tab="' + state.tabs[j] + '"] .tab-name');
-      if (nt && typeof nt.focus === 'function') nt.focus();
-    }
-  });
-
   /* canvas: controles, roda do mouse e arrasto */
   els.btnZoomIn.addEventListener('click', function () { canvasZoomCenter(1.25); });
   els.btnZoomOut.addEventListener('click', function () { canvasZoomCenter(0.8); });
@@ -3303,60 +3141,45 @@
   /* Inicialização                                                       */
   /* ------------------------------------------------------------------ */
 
-  /* exemplos na ordem da disciplina (array → pilhas → filas → listas →
-   * árvores); ids fora da ordem (versões futuras) entram no fim, na ordem
-   * do próprio arquivo */
-  function orderedExamples() {
-    var order = DSV.EXAMPLE_MENU_ORDER || [];
-    var rank = {};
-    order.forEach(function (id, i) { rank[id] = i; });
-    return DSV.EXAMPLES.slice().sort(function (a, b) {
-      var ra = rank[a.id] == null ? order.length : rank[a.id];
-      var rb = rank[b.id] == null ? order.length : rank[b.id];
-      return ra - rb;
-    });
+  function loadCode() {
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_CODE); } catch (e) { /* ignora */ }
+    try {
+      var rawBuffers = localStorage.getItem(STORAGE_BUFFERS_LEGADO);
+      if (rawBuffers) {
+        if (saved == null) {
+          var buffers = JSON.parse(rawBuffers);
+          var lastEx = localStorage.getItem(STORAGE_EX_LEGADO);
+          var escolhido = null;
+          if (buffers && typeof buffers === 'object') {
+            if (lastEx && typeof buffers[lastEx] === 'string') escolhido = buffers[lastEx];
+            else {
+              for (var k in buffers) {
+                if (Object.prototype.hasOwnProperty.call(buffers, k) && typeof buffers[k] === 'string') {
+                  escolhido = buffers[k];
+                  break;
+                }
+              }
+            }
+          }
+          if (escolhido != null) {
+            saved = escolhido;
+            try { localStorage.setItem(STORAGE_CODE, saved); } catch (e) { /* ignora */ }
+          }
+        }
+        try {
+          localStorage.removeItem(STORAGE_BUFFERS_LEGADO);
+          localStorage.removeItem(STORAGE_EX_LEGADO);
+        } catch (e) { /* ignora */ }
+      }
+    } catch (e) { /* ignora */ }
+    els.code.value = saved != null ? saved : '';
   }
 
   function init() {
-    var options = '<button><selectedcontent></selectedcontent></button>';
-    orderedExamples().forEach(function (ex) {
-      options += '<option value="' + esc(ex.id) + '">' + esc(ex.name) + '</option>';
-    });
-    els.exampleSelect.innerHTML = options;
-
-    var savedEx = null;
-    var savedCode = null;
-    var savedBuffers = null;
-    try {
-      savedEx = localStorage.getItem(STORAGE_EX);
-      savedCode = localStorage.getItem(STORAGE_CODE);
-      savedBuffers = localStorage.getItem(STORAGE_BUFFERS);
-    } catch (e) { /* ignora */ }
-    var freshVisit = !savedEx && !savedCode && !savedBuffers;
-    if (savedBuffers) {
-      try { state.buffers = JSON.parse(savedBuffers) || {}; } catch (e) { state.buffers = {}; }
-    }
-
-    var example = null;
-    if (savedEx) {
-      example = exampleById(savedEx);
-    }
-    if (!example) {
-      example = exampleById(DSV.DEFAULT_EXAMPLE) || DSV.EXAMPLES[0];
-    }
-
-    els.exampleSelect.value = example.id;
-    els.exampleSelect.title = example.name;
-    state.tabs = [example.id];
-    state.activeTab = example.id;
-    /* migração: o código único salvo pelas versões anteriores vira o buffer da aba ativa */
-    if (savedCode && savedCode.trim() && state.buffers[example.id] == null) {
-      state.buffers[example.id] = savedCode;
-    }
-    renderTabs();
-    updateGuiaLink();
-    els.code.value = state.buffers[example.id] != null ? state.buffers[example.id] : example.code;
-
+    var exemploInicial = exemploDaUrl();
+    if (exemploInicial) els.code.value = exemploInicial.example.code;
+    else loadCode();
     loadWorkspace();
     collapsed.code = workspace.collapsed.code !== false;
     collapsed.side = workspace.collapsed.side !== false;
@@ -3379,11 +3202,10 @@
     if (els.layout && els.layout.classList) els.layout.classList.add('is-motion-ready');
     if (!collapsed.side) showSideHint();
     afterLayoutChange();
-    onEdit();
+    onEdit(!exemploInicial);
     fitCodeColumn();
     run();
-    var deepLinkStep = applyDeepLink();
-    if (freshVisit && !deepLinkStep) previewFirstStructure();
+    if (exemploInicial) irParaPreviaDoExemplo(exemploInicial);
     setupReguaHeight();
     setupVizResize();
     setupCodeOverflow();

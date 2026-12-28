@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090D">
+<title>Lista encadeada — Guia de estruturas de dados — ED Viz</title>
+<meta name="description" content="Nós ligados por referências: inserir no início é O(1); chegar ao meio exige caminhar. O que é, como funciona, como ler o desenho no Visualizador, erros comuns e todos os exemplos de Lista encadeada.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ED Viz">
+<meta property="og:title" content="Lista encadeada — Guia de estruturas de dados — ED Viz">
+<meta property="og:description" content="Nós ligados por referências: inserir no início é O(1); chegar ao meio exige caminhar. O que é, como funciona, como ler o desenho no Visualizador, erros comuns e todos os exemplos de Lista encadeada.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/estruturas.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/guia.css">
+</head>
+<body class="site guia-page guia-estrutura" data-estrutura="lista">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="hp-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#0B252A"/>
+    <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#35B8C8" stroke-opacity=".28"/>
+    <g transform="translate(5.1 5.1) scale(.21)">
+      <g fill="none" stroke="#1D7E8D" stroke-width="20" stroke-linecap="round">
+        <path d="M56 82v86"/>
+        <path d="m82.5 66 83.4 44.1"/>
+        <path d="m84.3 185.1 81.6-43.2"/>
+      </g>
+      <circle cx="56" cy="52" r="23" fill="none" stroke="#35B8C8" stroke-width="14"/>
+      <circle cx="56" cy="52" r="7" fill="#9CE6ED"/>
+      <path fill="#35B8C8" fill-rule="evenodd" d="M56 168a32 32 0 0 1 0 64 32 32 0 0 1 0-64Zm0 20a12 12 0 0 0 0 24 12 12 0 0 0 0-24Z"/>
+      <circle cx="196" cy="126" r="34" fill="#35B8C8"/>
+    </g>
+  </symbol>
+  <symbol id="hp-play" viewBox="0 0 16 16"><path d="M5 3.2 13 8l-8 4.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-pause" viewBox="0 0 16 16"><path d="M5 3.4v9.2M11 3.4v9.2" stroke-width="2.2"/></symbol>
+  <symbol id="hp-first" viewBox="0 0 16 16"><path d="M4 3.5v9"/><path d="M12.5 4 6.3 8l6.2 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-prev" viewBox="0 0 16 16"><path d="M11 3.8 4.8 8l6.2 4.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-next" viewBox="0 0 16 16"><path d="M5 3.8 11.2 8 5 12.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-last" viewBox="0 0 16 16"><path d="M12 3.5v9"/><path d="M3.5 4 9.7 8l-6.2 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hp-arrow-right" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="hp-arrow-up-right" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></symbol>
+  <symbol id="hp-chevron-right" viewBox="0 0 16 16"><path d="M6 3.8 10.2 8 6 12.2"/></symbol>
+  <symbol id="hp-menu" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></symbol>
+  <symbol id="hp-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="hp-code" viewBox="0 0 16 16"><path d="M5.6 4.4 2 8l3.6 3.6M10.4 4.4 14 8l-3.6 3.6"/></symbol>
+  <symbol id="hp-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4Z"/><path d="M9 2.5v3h3"/></symbol>
+  <symbol id="hp-tree" viewBox="0 0 16 16"><path d="M8 5.6v2.2M4.3 12.6V9.7L8 7.8l3.7 1.9v2.9"/><circle cx="8" cy="4.1" r="1.5"/><circle cx="4.3" cy="12.9" r="1.4"/><circle cx="11.7" cy="12.9" r="1.4"/></symbol>
+  <symbol id="hp-stack" viewBox="0 0 16 16"><rect x="3.2" y="2.8" width="9.6" height="2.9" rx=".6"/><rect x="3.2" y="6.55" width="9.6" height="2.9" rx=".6"/><rect x="3.2" y="10.3" width="9.6" height="2.9" rx=".6"/></symbol>
+  <symbol id="hp-queue" viewBox="0 0 16 16"><rect x="2.2" y="4.4" width="3.1" height="7.2" rx=".6"/><rect x="6.45" y="4.4" width="3.1" height="7.2" rx=".6"/><rect x="10.7" y="4.4" width="3.1" height="7.2" rx=".6"/></symbol>
+  <symbol id="hp-list" viewBox="0 0 16 16"><rect x="2" y="5.7" width="3.4" height="4.6" rx=".6"/><rect x="7.1" y="5.7" width="3.4" height="4.6" rx=".6"/><path d="M5.4 8h1.7M10.5 8h1.8M11.2 6.9 12.5 8l-1.3 1.1"/></symbol>
+  <symbol id="hp-array" viewBox="0 0 16 16"><rect x="2.2" y="4.8" width="11.6" height="6.4" rx=".8"/><path d="M6.1 4.8v6.4M10 4.8v6.4"/></symbol>
+  <symbol id="hp-book" viewBox="0 0 16 16"><path d="M2.5 3.5h4A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5h-4ZM13.5 3.5h-4A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h4Z"/></symbol>
+  <symbol id="hp-keyboard" viewBox="0 0 16 16"><rect x="1.8" y="3.8" width="12.4" height="8.4" rx="1.4"/><path d="M4.2 6.4h.01M6.7 6.4h.01M9.2 6.4h.01M11.7 6.4h.01M4.2 9.5h.01M6.7 9.5h4.5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="site-brand" href="../index.html" aria-label="ED Viz — página inicial">
+      <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#hp-mark"></use></svg>
+      <span>ED Viz</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Guia</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+      <a href="../index.html#sala">Sala de aula</a>
+    </nav>
+    <div class="header-actions">
+      <a class="nav-button nav-button-fill" href="../visualizador.html">Abrir o Visualizador</a>
+    </div>
+    <details class="site-menu">
+      <summary aria-label="Abrir menu"><svg class="icon ico-menu" aria-hidden="true"><use href="#hp-menu"></use></svg><svg class="icon ico-close" aria-hidden="true"><use href="#hp-close"></use></svg></summary>
+      <nav class="site-menu-panel" aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Guia</a>
+        <a href="../index.html#como-funciona">Como funciona</a>
+        <a href="../index.html#sala">Sala de aula</a>
+        <a href="../visualizador.html">Abrir o Visualizador</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="site-wrap">
+    <nav class="crumbs" aria-label="Trilha">
+      <a href="../index.html">Início</a> / <a href="index.html">Guia</a> / <span aria-current="page">Lista encadeada</span>
+    </nav>
+
+    <header class="guia-hero">
+      <div class="guia-hero-copy">
+        <h1>Lista encadeada</h1>
+        <p class="guia-lead">Nós ligados por referências: inserir no início é O(1); chegar ao meio exige caminhar.</p>
+        <p class="guia-hero-meta">3 exemplos · simples e duplamente encadeada</p>
+        <div class="guia-hero-actions">
+          <a class="btn primary" href="#experimente">Experimentar</a>
+          <a class="btn" href="#exemplos">Exemplos</a>
+        </div>
+      </div>
+      <div class="estrutura-art guia-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 170" focusable="false">
+                <text class="ea-label" x="59" y="29" text-anchor="middle">HEAD</text>
+                <path class="ea-edge" d="M59 35v16M55.5 47 59 51l3.5-4"/>
+                <text class="ea-label" x="268" y="29" text-anchor="middle">TAIL</text>
+                <path class="ea-edge" d="M268 35v16M264.5 47 268 51l3.5-4"/>
+                <rect class="ea-cell ea-active" x="34" y="58" width="76" height="44" rx="4"/>
+                <rect class="ea-cell" x="132" y="58" width="76" height="44" rx="4"/>
+                <rect class="ea-cell" x="230" y="58" width="76" height="44" rx="4"/>
+                <path class="ea-divider ea-divider-active" d="M84 58v44"/>
+                <path class="ea-divider" d="M182 58v44M280 58v44"/>
+                <text class="ea-value ea-value-active" x="59" y="85">10</text>
+                <text class="ea-value" x="157" y="85">20</text>
+                <text class="ea-value" x="255" y="85">30</text>
+                <circle class="ea-dot ea-dot-active" cx="97" cy="80" r="2.6"/>
+                <circle class="ea-dot" cx="195" cy="80" r="2.6"/>
+                <circle class="ea-dot" cx="293" cy="80" r="2.6"/>
+                <path class="ea-edge ea-edge-active" d="M114 80h15M125 76.5 129 80 125 83.5"/>
+                <path class="ea-edge" d="M212 80h15M223 76.5 227 80 223 83.5"/>
+                <path class="ea-edge" d="M310 80h15M321 76.5 325 80 321 83.5"/>
+                <text class="ea-null" x="331" y="84">∅</text>
+                <text class="ea-label ea-label-part" x="59" y="130" text-anchor="middle">VALUE</text>
+                <text class="ea-label ea-label-part" x="104" y="130" text-anchor="middle">NEXT</text>
+              </svg>
+      </div>
+    </header>
+
+    <div class="guia-layout">
+      <nav class="guia-toc" aria-labelledby="guia-toc-titulo">
+        <p class="guia-toc-title" id="guia-toc-titulo">Nesta página</p>
+        <ol>
+          <li><a href="#o-que-e"><span class="guia-toc-num">01</span> O que é</a></li>
+          <li><a href="#experimente"><span class="guia-toc-num">02</span> Experimente</a></li>
+          <li><a href="#como-funciona"><span class="guia-toc-num">03</span> Como funciona</a></li>
+          <li><a href="#como-ler"><span class="guia-toc-num">04</span> Como ler no desenho</a></li>
+          <li><a href="#erros-comuns"><span class="guia-toc-num">05</span> Erros comuns</a></li>
+          <li><a href="#exemplos"><span class="guia-toc-num">06</span> Exemplos</a></li>
+        </ol>
+      </nav>
+
+      <article class="guia-article">
+        <section class="guia-section" id="o-que-e" aria-labelledby="o-que-e-titulo">
+          <h2 id="o-que-e-titulo">O que é</h2>
+          <p>Uma lista encadeada guarda os elementos em nós espalhados pela memória, cada um com um valor e a referência para o próximo nó. Pense em uma caça ao tesouro: cada pista diz onde está a próxima, e a última aponta para o fim. O primeiro nó é a cabeça (<code>HEAD</code>), e o último não aponta para ninguém — o terminador vazio.</p>
+        </section>
+
+        <section class="guia-section guia-lab" id="experimente" data-guia-lab="lista" aria-labelledby="experimente-titulo">
+          <h2 id="experimente-titulo">Experimente</h2>
+          <p>Insira, remova e busque valores na lista ligada. Cada botão vira uma chamada real ao método correspondente.</p>
+          <div class="guia-lab-app">
+            <div class="guia-viz guia-lab-stage structure" data-lab-stage role="img" aria-label="Desenho da estrutura do laboratório"></div>
+            <div class="guia-lab-panel">
+              <form class="guia-lab-controls" data-lab-form>
+              <div class="guia-lab-field">
+                <label for="lab-lista-valor">Valor</label>
+                <input id="lab-lista-valor" name="valor" type="text" value="40" inputmode="numeric" autocomplete="off">
+              </div>
+                <div class="guia-lab-btns">
+              <button type="button" class="btn" data-lab-op="inserirNoInicio">Inserir no início</button>
+              <button type="button" class="btn" data-lab-op="inserirNoFim">Inserir no fim</button>
+              <button type="button" class="btn" data-lab-op="removerValor">Remover valor</button>
+              <button type="button" class="btn" data-lab-op="buscar">Buscar</button>
+                </div>
+              </form>
+              <div class="guia-lab-actions">
+                <button type="button" class="btn" data-lab-undo>Desfazer</button>
+                <button type="button" class="btn" data-lab-reset>Limpar</button>
+              </div>
+              <p class="guia-lab-error" data-lab-error role="alert" hidden></p>
+              <div class="guia-lab-code-wrap">
+                <p class="guia-lab-code-title">Código gerado</p>
+                <pre class="guia-lab-code" tabindex="0"><code data-lab-code></code></pre>
+              </div>
+              <div class="guia-step-explain" aria-live="polite">
+                <span class="guia-step-op" data-lab-opname></span>
+                <span class="guia-step-text" data-lab-explain></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="guia-section" id="como-funciona" aria-labelledby="como-funciona-titulo">
+          <h2 id="como-funciona-titulo">Como funciona</h2>
+          <p>Cada nó tem um valor e uma referência <code>proximo</code> (<code>next</code>); a lista começa em <code>head</code>. Para inserir no início, basta criar o nó e ligá-lo à antiga cabeça — custo <strong>O(1)</strong>. Para chegar ao meio, é preciso caminhar nó a nó a partir do início — custo <strong>O(n)</strong>. Na lista duplamente encadeada, cada nó também guarda <code>prev</code> (<code>anterior</code>), então dá para percorrer nos dois sentidos e remover um nó conhecido sem procurar o anterior.</p>
+            <p>Os três exemplos do Visualizador mostram a lista percorrendo os nós com um ponteiro, a versão em classe com operações de inserir e remover, e a lista dupla com <code>HEAD</code>/<code>TAIL</code> e as setas de volta. O nó recém-criado que ainda não foi ligado aparece tracejado, fora da lista, até a ligação acontecer.</p>
+        </section>
+
+        <section class="guia-section" id="como-ler" aria-labelledby="como-ler-titulo">
+          <h2 id="como-ler-titulo">Como ler no desenho</h2>
+          <p>Cada nó aparece dividido em regiões: <code>VALUE</code> guarda o valor, <code>NEXT</code> guarda a referência para o próximo e, na lista dupla, <code>PREV</code> aparece antes do valor e aponta para o anterior. As setas saem da região <code>NEXT</code>/<code>PREV</code> e terminam no nó seguinte. A etiqueta <code>HEAD</code> marca a cabeça, <code>TAIL</code> marca a cauda na lista dupla, e o terminador <code>∅</code> indica que não há próximo nó. O nó em destaque é o que o ponteiro do passo está acessando.</p>
+          <div class="guia-figura" data-guia-figura>
+            <div class="estrutura-art guia-figura-art" aria-hidden="true">
+              <svg viewBox="0 0 360 170" focusable="false">
+                <text class="ea-label" x="64" y="44" text-anchor="middle">HEAD</text>
+                <text class="ea-label" x="296" y="44" text-anchor="middle">TAIL</text>
+                <rect class="ea-cell" x="16" y="60" width="96" height="46" rx="4"/>
+                <rect class="ea-cell" x="132" y="60" width="96" height="46" rx="4"/>
+                <rect class="ea-cell" x="248" y="60" width="96" height="46" rx="4"/>
+                <path class="ea-divider" d="M40 60v46M78 60v46M156 60v46M194 60v46M272 60v46M310 60v46"/>
+                <text class="ea-value" x="59" y="89">10</text>
+                <text class="ea-value" x="175" y="89">20</text>
+                <text class="ea-value" x="291" y="89">30</text>
+                <text class="ea-label ea-label-part" x="28" y="56" text-anchor="middle">PREV</text>
+                <text class="ea-label ea-label-part" x="59" y="56" text-anchor="middle">VALUE</text>
+                <text class="ea-label ea-label-part" x="95" y="56" text-anchor="middle">NEXT</text>
+                <path class="ea-edge" d="M112 83h15M120 79.5 124 83 120 86.5"/>
+                <path class="ea-edge" d="M228 83h15M236 79.5 240 83 236 86.5"/>
+                <circle class="ea-dot" cx="103" cy="80" r="2.4"/>
+                <circle class="ea-dot" cx="219" cy="80" r="2.4"/>
+                <circle class="ea-dot" cx="335" cy="80" r="2.4"/>
+                <path class="ea-edge" d="M344 83h5"/>
+                <text class="ea-null" x="350" y="87">∅</text>
+                <g data-figura-part="head"><rect class="fig-box" x="10" y="32" width="108" height="80" rx="6"/></g>
+                <g data-figura-part="tail"><rect class="fig-box" x="242" y="32" width="108" height="80" rx="6"/></g>
+                <g data-figura-part="value"><rect class="fig-box" x="40" y="64" width="38" height="38" rx="3"/><rect class="fig-box" x="156" y="64" width="38" height="38" rx="3"/><rect class="fig-box" x="272" y="64" width="38" height="38" rx="3"/></g>
+                <g data-figura-part="next"><rect class="fig-box" x="78" y="64" width="30" height="38" rx="3"/><rect class="fig-box" x="194" y="64" width="30" height="38" rx="3"/><rect class="fig-box" x="310" y="64" width="30" height="38" rx="3"/></g>
+                <g data-figura-part="prev"><rect class="fig-box" x="16" y="64" width="24" height="38" rx="3"/><rect class="fig-box" x="132" y="64" width="24" height="38" rx="3"/><rect class="fig-box" x="248" y="64" width="24" height="38" rx="3"/></g>
+                <g data-figura-part="vazio"><rect class="fig-box" x="342" y="68" width="16" height="28" rx="4"/></g>
+              </svg>
+            </div>
+            <ul class="guia-figura-legenda" role="list">
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="head" aria-pressed="false" aria-describedby="fig-head-desc">HEAD</button>
+              <span id="fig-head-desc">Marca a cabeça da lista: o primeiro nó, por onde começam o percurso e as buscas.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="tail" aria-pressed="false" aria-describedby="fig-tail-desc">TAIL</button>
+              <span id="fig-tail-desc">Marca a cauda: na lista duplamente encadeada, é o último nó, que também pode percorrer a lista de trás para frente.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="value" aria-pressed="false" aria-describedby="fig-value-desc">VALUE</button>
+              <span id="fig-value-desc">É a região do nó que guarda o valor: o dado armazenado naquele elemento.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="next" aria-pressed="false" aria-describedby="fig-next-desc">NEXT</button>
+              <span id="fig-next-desc">É a região do nó que guarda a referência para o próximo nó; as setas de ida saem dela.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="prev" aria-pressed="false" aria-describedby="fig-prev-desc">PREV</button>
+              <span id="fig-prev-desc">Na lista duplamente encadeada, é a região que aponta para o nó anterior; as setas de volta saem dela.</span>
+            </li>
+            <li>
+              <button type="button" class="guia-figura-item" data-figura-item="vazio" aria-pressed="false" aria-describedby="fig-vazio-desc">∅</button>
+              <span id="fig-vazio-desc">O terminador indica que a referência não aponta para nenhum nó — o fim da lista (ou o início, no prev do primeiro nó).</span>
+            </li>
+            </ul>
+            <p class="guia-figura-status" data-figura-status aria-live="polite">Selecione um rótulo para destacar a região correspondente no desenho.</p>
+          </div>
+        </section>
+
+        <section class="guia-section" id="erros-comuns" aria-labelledby="erros-comuns-titulo">
+          <h2 id="erros-comuns-titulo">Erros comuns</h2>
+          <ul>
+            <li>Perder a referência do <code>next</code> ao inserir um nó no meio: o novo nó precisa apontar para o antigo próximo antes de sobrescrever o ponteiro.</li>
+            <li>Achar que a lista tem acesso por índice O(1): para chegar ao meio é preciso percorrer os nós desde o <code>HEAD</code>.</li>
+            <li>Esquecer de atualizar <code>HEAD</code>/<code>TAIL</code> ao inserir ou remover nas pontas — a lista fica com uma ponta apontando para um nó que não existe mais.</li>
+            <li>Na lista dupla, atualizar só o <code>NEXT</code> e deixar o <code>PREV</code> do vizinho desatualizado: o percurso reverso quebra.</li>
+          </ul>
+        </section>
+
+        <section class="guia-section guia-exemplos-secao" id="exemplos" aria-labelledby="exemplos-titulo">
+                    <h2 id="exemplos-titulo">Exemplos (3)</h2>
+          <p>Abra cada exemplo para entender o que observar. Use o miniplayer para navegar pelos passos ou abra no Visualizador para editar e executar.</p>
+          <ul class="guia-exemplos" role="list">
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-lista-encadeada" data-exemplo="lista-encadeada">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Lista encadeada (nós com proximo)</h3>
+                <p class="guia-exemplo-meta"><code>lista-encadeada.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">Siga o ponteiro atual atravessando os nós ligados por proximo, de HEAD até o terminador.</p>
+              <div class="guia-mini" data-guia-mini="lista-encadeada">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Lista encadeada (nós com proximo)"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Lista encadeada (nós com proximo)">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=lista-encadeada" aria-label="Abrir no Visualizador: Lista encadeada (nós com proximo)">Abrir no Visualizador</a>
+            </article>
+          </li>
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-lista-simples" data-exemplo="lista-simples">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Lista simplesmente encadeada (classe)</h3>
+                <p class="guia-exemplo-meta"><code>lista-simples.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">Acompanhe insertAtBeginning, insertAtEnd, removeByValue e find com VALUE/NEXT e HEAD.</p>
+              <div class="guia-mini" data-guia-mini="lista-simples">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Lista simplesmente encadeada (classe)"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Lista simplesmente encadeada (classe)">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=lista-simples" aria-label="Abrir no Visualizador: Lista simplesmente encadeada (classe)">Abrir no Visualizador</a>
+            </article>
+          </li>
+          <li>
+            <article class="guia-exemplo-card" id="exemplo-lista-dupla" data-exemplo="lista-dupla">
+              <header class="guia-exemplo-head">
+                <h3 class="guia-exemplo-nome">Lista duplamente encadeada (classe)</h3>
+                <p class="guia-exemplo-meta"><code>lista-dupla.js</code></p>
+              </header>
+              <p class="guia-exemplo-obs">Veja PREV e NEXT ligando os dois sentidos, HEAD/TAIL nas pontas e o percurso reverso.</p>
+              <div class="guia-mini" data-guia-mini="lista-dupla">
+                <div class="guia-viz guia-mini-viz structure" data-mini-stage role="img" aria-label="Desenho do exemplo Lista duplamente encadeada (classe)"></div>
+                <div class="guia-player-transport guia-mini-transport" role="group" aria-label="Reprodução do exemplo Lista duplamente encadeada (classe)">
+                  <button type="button" class="guia-tbtn" data-player-action="prev" aria-label="Passo anterior" title="Passo anterior"><svg class="icon" aria-hidden="true"><use href="#hp-prev"></use></svg></button>
+                  <button type="button" class="guia-tbtn guia-tbtn-play" data-player-action="play" aria-label="Reproduzir" title="Reproduzir" aria-pressed="false"><svg class="icon ico-play" aria-hidden="true"><use href="#hp-play"></use></svg><svg class="icon ico-pause" aria-hidden="true"><use href="#hp-pause"></use></svg></button>
+                  <button type="button" class="guia-tbtn" data-player-action="next" aria-label="Próximo passo" title="Próximo passo"><svg class="icon" aria-hidden="true"><use href="#hp-next"></use></svg></button>
+                  <span class="guia-player-step" data-player-step>0 / 0</span>
+                </div>
+              </div>
+              <a class="btn guia-exemplo-viz" href="../visualizador.html?exemplo=lista-dupla" aria-label="Abrir no Visualizador: Lista duplamente encadeada (classe)">Abrir no Visualizador</a>
+            </article>
+          </li>
+          </ul>
+        </section>
+
+        <nav class="guia-prevnext" aria-label="Outras estruturas">
+        <a class="guia-prevnext-link is-prev" href="fila.html"><span class="guia-prevnext-dir">← anterior</span><span class="guia-prevnext-nome">Fila</span></a>
+        <a class="guia-prevnext-link is-hub" href="index.html">Guia</a>
+        <a class="guia-prevnext-link is-next" href="arvore-binaria.html"><span class="guia-prevnext-dir">próxima →</span><span class="guia-prevnext-nome">Árvore binária</span></a>
+      </nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="sobre">
+  <div class="site-wrap footer-grid">
+    <div class="footer-brand-col">
+      <a class="site-brand" href="../index.html" aria-label="ED Viz — página inicial">
+        <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#hp-mark"></use></svg>
+        <span>ED Viz</span>
+      </a>
+      <p>Visualizador de Estruturas de Dados. Código aberto, roda no navegador.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Produto</h2>
+      <a href="../visualizador.html">Abrir o Visualizador</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+      <a href="index.html">Guia de estruturas</a>
+    </div>
+    <div class="footer-col">
+      <h2>Estruturas</h2>
+      <a href="pilha.html">Pilha</a>
+      <a href="fila.html">Fila</a>
+      <a href="lista-encadeada.html">Lista encadeada</a>
+      <a href="arvore-binaria.html">Árvore binária</a>
+      <a href="array.html">Array</a>
+    </div>
+    <div class="footer-col">
+      <h2>Aprender</h2>
+      <a href="../index.html#sala">Para a sala de aula</a>
+      <a href="arvore-binaria.html#exemplo-arvore-busca">Busca em árvore</a>
+      <a href="fila.html#exemplo-fila-indices">Fila com índices</a>
+    </div>
+    <div class="footer-col">
+      <h2>Projeto</h2>
+      <a href="https://github.com/ThiagoM22/ProjetoEstruturaDeDados" rel="noopener">Repositório</a>
+      <a href="https://github.com/ThiagoM22/ProjetoEstruturaDeDados/blob/main/LICENSE" rel="noopener">Licença MIT</a>
+    </div>
+  </div>
+  <div class="site-wrap footer-base">
+    <p>ED Viz · feito para aprender Estruturas de Dados.</p>
+    <span>Sem conta. Sem instalação. O código fica no seu navegador.</span>
+  </div>
+</footer>
+<script type="module" src="../js/guia.js"></script>
+</body>
+</html>

@@ -3218,3 +3218,40 @@ dialog.help form.help-foot {
     transition-delay: 0ms !important;
   }
 }
+
+
+.code-label {
+  color: var(--text-muted);
+  font-family: var(--font-mono, var(--ds-font-mono));
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+@media (min-width: 1200px) {
+  .viz-panel { position: relative; }
+}
+
+.viz-empty-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  z-index: 3;
+  width: min(420px, calc(100% - 32px));
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.viz-empty-hint a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
