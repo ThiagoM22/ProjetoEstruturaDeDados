@@ -52,7 +52,7 @@
         <svg class="ico" aria-hidden="true"><use href="#i-more"></use></svg>
       </summary>
       <div class="top-menu-panel">
-        <a id="linkGuia" class="menu-item" href="index.html#estruturas" title="Estruturas de dados">
+        <a id="linkGuia" class="menu-item" href="guia/index.html" title="Estruturas de dados">
           <svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg>
           <span>Guia de estruturas</span>
         </a>
@@ -70,9 +70,8 @@
   <section id="codePanel" class="panel code-panel" data-zone="roteiro" aria-label="Roteiro de código">
     <div class="code-head">
       <div class="code-head-top">
-        <select id="exampleSelect" class="select select-compact" title="Abrir exemplo" aria-label="Abrir exemplo"><button><selectedcontent></selectedcontent></button></select>
-        <div class="tabs" id="tabs" role="toolbar" aria-label="Arquivos abertos"></div>
-        <div class="code-actions">
+  <span class="code-label">JavaScript</span>
+                    <div class="code-actions">
           <div id="roteiroRunSlot" class="roteiro-run-slot">
             <button id="btnRun" class="btn primary small" title="Executar (Ctrl+Enter)" aria-label="Executar">
               <svg class="ico fill" aria-hidden="true"><use href="#i-play"></use></svg>
@@ -97,7 +96,7 @@
       <div class="code-viewport" id="codeViewport">
         <pre id="highlight" class="code-highlight" aria-hidden="true"></pre>
         <div id="lineHilite" class="line-hilite"></div>
-        <textarea id="code" class="code-input" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="Editor de código JavaScript" aria-describedby="statusHint"></textarea>
+        <textarea id="code" class="code-input" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="Editor de código JavaScript" aria-describedby="statusHint" placeholder="Escreva seu JavaScript aqui — Ctrl+Enter executa"></textarea>
         <div id="varTip" class="var-tip hidden" role="tooltip" aria-hidden="true"></div>
       </div>
     </div>
@@ -155,6 +154,7 @@
     </div>
     <div id="banner" class="banner hidden" role="alert" aria-live="assertive"></div>
     <div id="structure" class="structure"></div>
+    <div id="vizEmptyHint" class="viz-empty-hint" hidden><span>Escreva seu JavaScript no <b>Código</b> e clique em <b>Executar</b> — ou conheça as estruturas e os exemplos no <a href="guia/index.html">Guia de estruturas</a>.</span></div>
 
     <footer id="dock" class="dock regua" data-zone="regua" aria-label="Régua de reprodução">
       <div id="dockHistory" class="dock-history" hidden>
@@ -318,8 +318,8 @@
   </div>
   <div class="help-body">
     <ol>
-      <li>Escolha um exemplo ou abra o <b>Código</b> — no topo ou na aba lateral do desenho — e escreva seu JavaScript. No desktop, o código fica ao lado do desenho; em telas estreitas, abre como uma folha sobre ele e fecha pelo mesmo botão.</li>
-      <li>Clique em <b>Executar</b> (ou <b>Ctrl+Enter</b>) — a execução começa no primeiro passo e avança sozinha; pause quando quiser. Na primeira visita, o portal abre em prévia no terceiro passo com conteúdo; Executar reinicia do começo.</li>
+      <li>Abra o <b>Código</b> — no topo ou na aba lateral do desenho — e escreva seu JavaScript. No desktop, o código fica ao lado do desenho; em telas estreitas, abre como uma folha sobre ele e fecha pelo mesmo botão. Para conhecer as estruturas e ver exemplos, use o <a href="guia/index.html">Guia de estruturas</a> no menu.</li>
+      <li>Clique em <b>Executar</b> (ou <b>Ctrl+Enter</b>) — a execução começa no primeiro passo e avança sozinha; pause quando quiser.</li>
       <li>Navegue com os controles de reprodução, os botões de passo e a barra de progresso — a linha em execução fica destacada no código e os valores aparecem na estrutura. A legenda acima dos controles explica a operação do passo atual. Passe o mouse sobre uma variável do código para ver o valor dela naquele passo.</li>
       <li>Na visualização, <b>arraste</b> para mover o desenho e use a <b>roda do mouse</b> para dar zoom — ou os controles no topo do painel (100%, ajustar à tela, centralizar e grade).</li>
       <li>Precisa de contexto? Abra a <b>Margem</b> pela barra superior ou pela aba lateral direita. Ela abre uma seção por vez — estrutura, variáveis, chamadas ou estado — e recolhe quando você termina, devolvendo a área ao desenho. O botão <b>Histórico</b>, na base da prancha, abre comandos, eventos e saída.</li>

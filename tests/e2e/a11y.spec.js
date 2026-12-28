@@ -53,7 +53,7 @@ async function conferirEstruturaA11y(page) {
   }
   await expect(page.locator('#structureSelect')).toBeVisible();
   await expect(page.locator('#structureSelect')).toHaveAccessibleName('Estrutura exibida');
-  await expect(page.locator('#exampleSelect')).toHaveAccessibleName('Abrir exemplo');
+  await expect(page.locator('#exampleSelect')).toHaveCount(0);
   await expect(page.locator('#speedSelect')).toHaveAccessibleName('Velocidade de reprodução');
 }
 
@@ -66,9 +66,12 @@ test('acessibilidade: visualizador sem violações críticas/sérias', async ({ 
   await conferirEstruturaA11y(page);
 });
 
-test('acessibilidade: depois de executar um exemplo', async ({ page }) => {
+test('acessibilidade: depois de executar código do usuário', async ({ page }) => {
   await page.goto('/visualizador.html');
-  await page.click('#btnRun');
+  await page.evaluate(() => {
+    document.getElementById('code').value = 'const pilha = [];\npilha.push(10);\npilha.push(20);';
+    document.getElementById('btnRun').click();
+  });
   if ((await page.locator('#btnPlay').textContent()) === '❚❚') await page.click('#btnPlay');
   await page.click('#btnNext');
   const results = await analisar(page, 'execução');

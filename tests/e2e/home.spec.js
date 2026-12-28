@@ -12,7 +12,7 @@ test('home: demonstração interativa renderiza e reproduz passos reais', async 
   await expect(page.locator('#demoStep')).toHaveText('26 / 39');
   await expect(page.locator('#demoStructure .tree-node')).toHaveCount(5);
   await expect(page.locator('.demo-cline.is-current')).toHaveAttribute('data-line', '24');
-  await expect(page.locator('#demoOpen')).toHaveAttribute('href', 'visualizador.html?exemplo=arvore-busca&passo=26');
+  await expect(page.locator('#demoOpen')).toHaveAttribute('href', 'guia/arvore-binaria.html');
 
   const editor = await page.evaluate(() => {
     const view = document.querySelector('.demo-code-view');
@@ -32,7 +32,7 @@ test('home: demonstração interativa renderiza e reproduz passos reais', async 
   await expect(page.locator('#demoStep')).toHaveText('27 / 39');
   await expect(page.locator('#demoState')).toHaveText('pausado');
   await expect(page.locator('.demo-cline.is-current')).toHaveAttribute('data-line', '28');
-  await expect(page.locator('#demoOpen')).toHaveAttribute('href', 'visualizador.html?exemplo=arvore-busca&passo=27');
+  await expect(page.locator('#demoOpen')).toHaveAttribute('href', 'guia/arvore-binaria.html');
 
   await page.click('#demoPrev');
   await expect(page.locator('#demoStep')).toHaveText('26 / 39');
@@ -57,7 +57,7 @@ test('home: trocar estrutura atualiza desenho, código e link', async ({ page })
   await expect(page.locator('#demoStructure .stack-cell')).toHaveCount(3);
   await expect(page.locator('.demo-cline.is-current')).toHaveAttribute('data-line', '9');
   await expect(page.locator('#demoPanel')).toHaveAttribute('aria-labelledby', 'demoTab-pilha-array');
-  await expect(page.locator('#demoOpen')).toHaveAttribute('href', 'visualizador.html?exemplo=pilha-array&passo=5');
+  await expect(page.locator('#demoOpen')).toHaveAttribute('href', 'guia/pilha.html');
 
   await page.locator('.demo-pick[data-demo="pilha-array"]').focus();
   await page.keyboard.press('ArrowDown');
@@ -115,7 +115,7 @@ test('home: menu móvel e demonstração cabem na largura', async ({ page }) => 
   await expect(page.locator('.site-menu-panel a')).toHaveCount(4);
   await expect(page.locator('.site-menu summary .ico-close')).toBeVisible();
   await expect(page.locator('.site-menu summary .ico-menu')).toBeHidden();
-  await page.click('.site-menu-panel a[href="#estruturas"]');
+  await page.click('.site-menu-panel a[href="#como-funciona"]');
   await expect(page.locator('.site-menu')).not.toHaveAttribute('open', '');
   await expect(page.locator('.site-menu summary .ico-menu')).toBeVisible();
   await expect(page.locator('.site-menu summary .ico-close')).toBeHidden();
@@ -143,17 +143,17 @@ test('home: cabeçalho acompanha a rolagem e âncoras pousam abaixo dele', async
     scrolled: document.querySelector('.site-header').classList.contains('is-scrolled')
   }))).toEqual({ top: 0, scrolled: true });
 
-  await page.click('.site-nav a[href="#estruturas"]');
-  await expect.poll(async () => page.evaluate(() => Math.round(document.getElementById('estruturas').getBoundingClientRect().top))).toBe(72);
+  await page.click('.site-nav a[href="#como-funciona"]');
+  await expect.poll(async () => page.evaluate(() => Math.round(document.getElementById('como-funciona').getBoundingClientRect().top))).toBe(72);
   await expect.poll(async () => page.evaluate(() => Math.round(document.querySelector('.site-header').getBoundingClientRect().bottom))).toBe(72);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => window.scrollTo(0, 1200));
   await page.click('.site-menu summary');
   await expect(page.locator('.site-menu-panel')).toBeVisible();
-  await page.click('.site-menu-panel a[href="#estruturas"]');
+  await page.click('.site-menu-panel a[href="#como-funciona"]');
   await expect(page.locator('.site-menu')).not.toHaveAttribute('open', '');
-  await expect.poll(async () => page.evaluate(() => Math.round(document.getElementById('estruturas').getBoundingClientRect().top))).toBe(72);
+  await expect.poll(async () => page.evaluate(() => Math.round(document.getElementById('como-funciona').getBoundingClientRect().top))).toBe(72);
 });
 
 test('home: rolagem revela as seções e o cabeçalho assenta ao desacoplar', async ({ page }) => {
@@ -318,6 +318,53 @@ test('home: valores das árvores ilustradas ficam centrados nos nós', async ({ 
     expect(Math.abs(d.dx)).toBeLessThan(0.8);
     expect(Math.abs(d.dy)).toBeLessThan(0.8);
   }
+});
+
+test('home: menu Guia e cartões de estrutura levam ao Guia', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-nav a')).toHaveText(['Guia', 'Como funciona', 'Sala de aula']);
+  await page.click('.site-nav a[href="guia/index.html"]');
+  await expect(page).toHaveURL(/\/guia\/index\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Guia de estruturas de dados');
+
+  const destinos = [
+    ['guia/array.html', 'Array'],
+    ['guia/pilha.html', 'Pilha'],
+    ['guia/fila.html', 'Fila'],
+    ['guia/lista-encadeada.html', 'Lista encadeada'],
+    ['guia/arvore-binaria.html', 'Árvore binária']
+  ];
+  for (const [href, titulo] of destinos) {
+    await page.goto('/');
+    await expect(page.locator('.estrutura-link[href="' + href + '"]')).toHaveCount(1);
+    await page.click('.estrutura-link[href="' + href + '"]');
+    await expect(page).toHaveURL(new RegExp('/' + href.replace('.', '\\.') + '$'));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(titulo);
+  }
+});
+
+test('home: demo, CTAs e rodapé apontam para o Guia e para o Visualizador livre', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero-cta')).toHaveAttribute('href', 'guia/pilha.html');
+  const demoLink = page.locator('#demoOpen');
+  await expect(demoLink).toHaveAttribute('href', 'guia/arvore-binaria.html');
+  await page.click('.demo-pick[data-demo="pilha-array"]');
+  await expect(demoLink).toHaveAttribute('href', 'guia/pilha.html');
+  await expect(demoLink).toHaveAttribute('aria-label', 'Ler sobre Pilha no Guia');
+  await page.click('.demo-pick[data-demo="meu-array"]');
+  await expect(demoLink).toHaveAttribute('href', 'guia/array.html');
+  await expect(page.locator('.site-nav a[href="guia/index.html"]')).toHaveCount(1);
+  await expect(page.locator('.closing .pill-primary')).toHaveAttribute('href', 'visualizador.html');
+  await expect(page.locator('.closing .pill-outline')).toHaveAttribute('href', 'guia/index.html');
+
+  const busca = page.locator('.footer-col a[href="guia/arvore-binaria.html#exemplo-arvore-busca"]');
+  await busca.click();
+  await expect(page).toHaveURL(/\/guia\/arvore-binaria\.html#exemplo-arvore-busca$/);
+  await expect(page.locator('#exemplo-arvore-busca')).toBeVisible();
+  await page.goto('/');
+  await page.locator('.footer-col a[href="guia/fila.html#exemplo-fila-indices"]').click();
+  await expect(page).toHaveURL(/\/guia\/fila\.html#exemplo-fila-indices$/);
+  await expect(page.locator('#exemplo-fila-indices')).toBeVisible();
 });
 
 test('home: acessibilidade sem violações críticas ou sérias', async ({ page }) => {

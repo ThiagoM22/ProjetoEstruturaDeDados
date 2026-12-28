@@ -4,18 +4,11 @@
  */
 // @ts-check
 const { test, expect } = require('@playwright/test');
+const { carregarExemplo } = require('./_exemplos');
 
 async function preparar(page, exemplo) {
   await page.goto('/visualizador.html');
-  await page.evaluate((id) => {
-    const sel = document.getElementById('exampleSelect');
-    sel.value = id;
-    sel.dispatchEvent(new Event('change', { bubbles: true }));
-  }, exemplo);
-  await page.click('#btnRun');
-  if ((await page.locator('#btnPlay').textContent()) === '❚❚') await page.click('#btnPlay');
-  const first = page.locator('#btnFirst');
-  if (await first.isEnabled()) await first.click();
+  await carregarExemplo(page, exemplo);
 }
 
 function clonesPresos(page) {

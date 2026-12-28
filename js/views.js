@@ -721,7 +721,8 @@
     inserirNoInicio: 'Inserção no início',
     inserirNoFim: 'Inserção no final',
     removerNoInicio: 'Remoção no início',
-    removerNoFim: 'Remoção no final'
+    removerNoFim: 'Remoção no final',
+    removerValor: 'Remoção'
   };
   Object.keys(LIST_OP_NAMES).forEach(function (k) { OP_NAMES[k] = LIST_OP_NAMES[k]; });
 
@@ -739,7 +740,8 @@
     itemsDuplicados: 'Busca de ocorrências',
     inserirEm: 'Inserção em posição',
     removerPorIndice: 'Remoção em posição',
-    removerPorValor: 'Remoção por valor'
+    removerPorValor: 'Remoção por valor',
+    buscar: 'Busca'
   };
   Object.keys(ARRAY_OP_NAMES).forEach(function (k) { OP_NAMES[k] = ARRAY_OP_NAMES[k]; });
 
@@ -774,6 +776,7 @@
     if (/\.inserirNoFim\s*\(/.test(line)) return 'Inserção no final';
     if (/\.removerNoInicio\s*\(/.test(line)) return 'Remoção no início';
     if (/\.removerNoFim\s*\(/.test(line)) return 'Remoção no final';
+    if (/\.removerValor\s*\(/.test(line)) return 'Remoção';
     if (/\.percorrer\s*\(/.test(line)) return 'Percurso';
     /* chamadas da lista simplesmente encadeada (o passo da chamada já
      * rodou a operação; a pilha não tem mais o frame do método) */
@@ -1065,7 +1068,7 @@
     }
 
     /* busca que chegou a uma referência null */
-    if (op === 'Busca' && /return\s+false/.test(lineText)) {
+    if (op === 'Busca' && /return\s+(?:false|null)/.test(lineText)) {
       return 'O valor não está na árvore — a busca chegou a uma referência null.';
     }
     if (op === 'Remoção' && /return\s+null/.test(lineText)) {
@@ -1185,7 +1188,12 @@
     }
 
     if (searching) {
-      if (aid != null && map[aid]) return 'Comparando o nó ' + valText(map[aid]) + ' com o valor procurado.';
+      if (aid != null && map[aid]) {
+        if (/\breturn\s+(?:atual|node|no|cur|current|encontrado)\b/.test(lineText)) {
+          return 'Encontrei o nó ' + valText(map[aid]) + ': o valor procurado é igual ao valor do nó.';
+        }
+        return 'Comparando o nó ' + valText(map[aid]) + ' com o valor procurado.';
+      }
       return 'A busca percorre a lista do início ao fim.';
     }
     if (op === 'Verificação') return chain.nodes.length ? 'A lista não está vazia.' : 'A lista está vazia.';
@@ -2002,7 +2010,7 @@
     return null;
   }
 
-  var ARRAY_SEARCH_FRAMES = { obterIndice: true, itemsDuplicados: true };
+  var ARRAY_SEARCH_FRAMES = { obterIndice: true, itemsDuplicados: true, buscar: true };
 
   function arraySearchFrame(step) {
     var stack = (step && step.stack) || [];

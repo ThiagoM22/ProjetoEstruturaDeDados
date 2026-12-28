@@ -27,6 +27,7 @@ Isso permite o que uma instrumentação genérica não entrega: mensagens de err
 ## Operating Context
 
 - Disciplina de Estruturas de Dados: pilha, fila, listas, árvore binária e array, na ordem em que o conteúdo é ensinado; 16 exemplos prontos seguem essa ordem.
+- O percurso editorial é Landing → Guia → Visualizador: o Guia é um hub (`guia/index.html`) com uma página por estrutura, onde estão a explicação, o laboratório e todos os exemplos da estrutura (em cards com miniplayer e link para abrir o exemplo no Visualizador); o Visualizador é o editor livre do usuário, sem seletor ou abas de exemplos, que aceita `?exemplo=<id>` para receber um exemplo do Guia.
 - O aluno escreve nomes comuns da matéria (`Pilha`, `Fila`, `No`, `raiz`, `inicio`, `proximo`, `#items`, `#tamanho`) e espera que a estrutura seja reconhecida sem configuração.
 - Uso individual em casa/laboratório e uso coletivo em sala com projeção; por isso o playback é operável por teclado e o desenho precisa ser legível de longe.
 - Desenvolvimento com Vite (`npm run dev`); o build (`dist/`) é servido por HTTP. O código do usuário fica no `localStorage`, por aba.
@@ -40,7 +41,9 @@ Isso permite o que uma instrumentação genérica não entrega: mensagens de err
 - Playback completo: play/pause, velocidade 0,5×–4×, passo a passo, barra de progresso, atalhos de teclado e modo debug (`F10`).
 - Painéis de Comandos, Variáveis, Chamadas e Saída; dica de valor de variável no hover; objetos e arrays expansíveis no painel Variáveis; pan e zoom no desenho.
 - Explicação do passo em linguagem natural, derivada da comparação entre passos — não é texto roteirizado por exemplo.
-- Landing com demonstração interativa real: cinco estruturas selecionáveis, código com linha ativa, desenho, explicação e transporte (executar, reproduzir, pausar, passo a passo, trilha e velocidade) usando o mesmo interpretador e os mesmos renderizadores do app; o link leva ao Visualizador no exemplo e passo atuais.
+- Landing com demonstração interativa real: cinco estruturas selecionáveis, código com linha ativa, desenho, explicação e transporte (executar, reproduzir, pausar, passo a passo, trilha e velocidade) usando o mesmo interpretador e os mesmos renderizadores do app; o link leva à página da estrutura no Guia.
+- Guia de estruturas em páginas por estrutura (`guia/index.html` + `guia/array.html`, `guia/pilha.html`, `guia/fila.html`, `guia/lista-encadeada.html`, `guia/arvore-binaria.html`): explicação ilustrada de cada estrutura (o que é, como funciona, como ler o desenho com os rótulos reais do Visualizador e erros comuns), figura técnica interativa, laboratório real com operações executadas pelo interpretador e todos os exemplos da estrutura em cards com miniplayer real e link "Abrir no Visualizador".
+- Visualizador livre de exemplos: o usuário escreve ou cola o próprio JavaScript em um editor único persistido no navegador; não há seletor, abas nem prévia de exemplos, mas um link `?exemplo=<id>` (dos cards do Guia) carrega o exemplo no editor e abre no passo de prévia (ou `&passo=N`) sem sobrescrever o código salvo até o usuário editar.
 - Interpretador próprio de um subconjunto didático de JavaScript, com mensagens explícitas para o que não é suportado; proteções de 20.000 passos e 500 chamadas aninhadas.
 
 **Restrições técnicas confirmadas**

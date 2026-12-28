@@ -15,11 +15,11 @@ import './views.js';
   var $ = function (id) { return document.getElementById(id); };
 
   var DEMOS = {
-    'arvore-busca': { start: 26, file: 'arvore-busca.js' },
-    'pilha-array': { start: 5, file: 'pilha-array.js' },
-    'fila-array': { start: 5, file: 'fila-array.js' },
-    'lista-encadeada': { start: 21, file: 'lista-encadeada.js' },
-    'meu-array': { start: 68, file: 'meu-array.js' }
+    'arvore-busca': { start: 26, file: 'arvore-busca.js', pagina: 'guia/arvore-binaria.html', nome: 'Árvore binária' },
+    'pilha-array': { start: 5, file: 'pilha-array.js', pagina: 'guia/pilha.html', nome: 'Pilha' },
+    'fila-array': { start: 5, file: 'fila-array.js', pagina: 'guia/fila.html', nome: 'Fila' },
+    'lista-encadeada': { start: 21, file: 'lista-encadeada.js', pagina: 'guia/lista-encadeada.html', nome: 'Lista encadeada' },
+    'meu-array': { start: 68, file: 'meu-array.js', pagina: 'guia/array.html', nome: 'Array' }
   };
 
   var BASE_INTERVAL = 760;
@@ -279,7 +279,10 @@ import './views.js';
     els.prev.disabled = i <= 0;
     els.next.disabled = i >= total - 1;
     els.last.disabled = i >= total - 1;
-    els.open.href = 'visualizador.html?exemplo=' + encodeURIComponent(d.id) + '&passo=' + (i + 1);
+    var alvo = DEMOS[d.id];
+    els.open.href = alvo.pagina;
+    els.open.title = 'Ler sobre ' + alvo.nome + ' no Guia';
+    els.open.setAttribute('aria-label', 'Ler sobre ' + alvo.nome + ' no Guia');
     updatePlayUi();
   }
 

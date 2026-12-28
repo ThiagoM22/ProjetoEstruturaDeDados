@@ -1,0 +1,12 @@
+import './util.js';
+import './tokenizer.js';
+import './parser.js';
+import './interpreter.js';
+import './examples.js';
+import './anim.js';
+import './rough.js';
+import './views.js';
+import './guia-lab-data.js';
+import './guia-lab.js';
+import './guia-player.js';
+import './guia-chrome.js';
